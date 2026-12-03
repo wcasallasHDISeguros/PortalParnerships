@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/20/2026 3:02:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="WDBANAL-DWHP01"
+  DTS:CreatorName="HDICOLOMBIA\marioa.caycedo"
+  DTS:DTSID="{D84E59DD-2995-4194-BCD1-AEBA3C1C2328}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="IPA - 15 Revaluo Reaseguros 2 Genera IPA"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{3171A9A3-6B4D-47E0-B6AB-218A2DF4DE16}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\15_1 Cargue IPA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{726FBA6D-3AE2-4773-811E-18554DA6DC01}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="15_1 Cargue IPA"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="declare @periodo int&#xA;declare @fecha_cargue_fuente varchar(20)&#xA;&#xA;select @periodo = year(dateadd(d, -10, getdate())) * 100 + month(dateadd(d, -10, getdate()))&#xA;&#xA;select @fecha_cargue_fuente = convert(varchar, dateadd(d, -1, dateadd(m, 1, convert(varchar, @periodo * 100 + 1))), 112) + '_123458'&#xA;&#xA;exec liberty.ipa.pro_revaluo_reaseguros @periodo, @fecha_cargue_fuente&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\15_2 Publica interfaces"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{B43FF288-B07C-410A-A83E-5FDA59DE9894}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="15_2 Publica interfaces"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\IPA_genera_interfaz.py&quot; revaluoreaseguros"
+          WorkingDirectory="G:\Archivos\_Python\financiero\" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{894CA4D2-D1BC-4FB3-9F25-E991BE0E842E}"
+      DTS:From="Package\15_1 Cargue IPA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\15_2 Publica interfaces" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="162.666666666667,42"
+          Id="Package\15_1 Cargue IPA"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="190.666666666667,42.6666666666667"
+          Id="Package\15_2 Publica interfaces"
+          TopLeft="68.791671164952,132.578948772185" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="141.333333333333,102">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="22.791671164952,30.578948772185"
+              Start="0,0"
+              End="22.791671164952,23.078948772185">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.2894743860925" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.2894743860925"
+                    Point2="0,15.2894743860925"
+                    Point3="4,15.2894743860925" />
+                  <mssgle:LineSegment
+                    End="18.791671164952,15.2894743860925" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.791671164952,15.2894743860925"
+                    Point2="22.791671164952,15.2894743860925"
+                    Point3="22.791671164952,19.2894743860925" />
+                  <mssgle:LineSegment
+                    End="22.791671164952,23.078948772185" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

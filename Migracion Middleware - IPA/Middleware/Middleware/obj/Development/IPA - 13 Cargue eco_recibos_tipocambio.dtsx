@@ -1,0 +1,757 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/2/2026 12:00:00 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="WDBANAL-CDPSP01"
+  DTS:CreatorName="HDICOLOMBIA\a1022397417"
+  DTS:Description="Paso 0.3 de IPA.PRO_REVALUO_CARTERA migrado: copia completa de axis.eco_recibos_tipocambio (IAXIS) en stg_liberty.as400.eco_recibos_tipocambio. Vacía, extrae, carga con script_carga y valida el conteo. La lee también la provisión del cierre de reservas."
+  DTS:DTSID="{E4CE1CD2-FB73-4804-B3D7-3647CC78AD63}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="IPA - 13 Cargue eco_recibos_tipocambio"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{EA5D50B5-733A-47D9-AE5E-7707433C633A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_eco_recibos_tipocambio]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{6BE7A301-76ED-4E0E-838E-0F96833918D1}"
+      DTS:ObjectName="CM_eco_recibos_tipocambio">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x007E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="D:\Archivos\files\stg_liberty.as400.eco_recibos_tipocambio.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="130"
+              DTS:ObjectName="SSEGURO"
+              DTS:DTSID="{D0E08987-A4A9-4F43-A140-07CE1E8AAA0C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="130"
+              DTS:ObjectName="NRECIBO"
+              DTS:DTSID="{EA3EAA31-56F5-4A89-A459-F3EC98DC91C1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="12"
+              DTS:DataType="130"
+              DTS:ObjectName="NMOVIMI"
+              DTS:DTSID="{117DD264-4367-404B-8FCD-F4FEF202C1F9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="130"
+              DTS:ObjectName="FCAMBIO"
+              DTS:DTSID="{B06DAA9A-5963-4A4B-9842-A0691C50D4CB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="25"
+              DTS:DataType="130"
+              DTS:ObjectName="ITASA"
+              DTS:DTSID="{BC06FC30-B081-469E-90E0-8E5D00BC0165}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="12"
+              DTS:DataType="130"
+              DTS:ObjectName="INDTRM_MANUAL"
+              DTS:DTSID="{7887C868-74EE-4A17-A8BD-A8F84D002198}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="9"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CMONORI"
+              DTS:DTSID="{6C15985B-A49F-401E-A7A5-EEA6003E028E}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B0BD37A9-4F45-4C23-BDEA-69F6AB9139B4}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FilasEcoRecibos">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar eco_recibos_tipocambio"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{02F47531-6AB5-4CBE-956C-0B0A8756E744}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar eco_recibos_tipocambio"
+      DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="C:\Program Files\Python312\python.exe"
+          Arguments="-X utf8 &quot;D:\Archivos\Procesador\script_carga.py&quot; &quot;D:\Archivos\files\stg_liberty.as400.eco_recibos_tipocambio.csv&quot; &quot;stg_liberty&quot; &quot;sp IPA_PRO_REVALUO_CARTERA&quot;" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Devolver textos vacios a nulo"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{22587B11-BE7C-4BDE-92DF-87E1EE26760D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Devolver textos vacios a nulo"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}"
+          SQLTask:SqlStatementSource="UPDATE as400.eco_recibos_tipocambio SET cmonori = NULLIF(cmonori, '');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extraer eco_recibos_tipocambio de IAXIS"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{9CD24553-7AC1-4D32-A40E-8A18D9D9B1E8}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extraer eco_recibos_tipocambio de IAXIS"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Destination"
+              localeId="1033"
+              name="Archivo de carga"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_eco_recibos_tipocambio]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_eco_recibos_tipocambio]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[SSEGURO]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="SSEGURO"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[SSEGURO]"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[SSEGURO]" />
+                    <inputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[NRECIBO]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="NRECIBO"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[NRECIBO]"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[NRECIBO]" />
+                    <inputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[NMOVIMI]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="NMOVIMI"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[NMOVIMI]"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[NMOVIMI]" />
+                    <inputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[FCAMBIO]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="FCAMBIO"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[FCAMBIO]"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[FCAMBIO]" />
+                    <inputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[ITASA]"
+                      cachedDataType="wstr"
+                      cachedLength="25"
+                      cachedName="ITASA"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[ITASA]"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[ITASA]" />
+                    <inputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[INDTRM_MANUAL]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="INDTRM_MANUAL"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[INDTRM_MANUAL]"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[INDTRM_MANUAL]" />
+                    <inputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[CMONORI]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="CMONORI"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CMONORI]"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[CMONORI]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[SSEGURO]"
+                      dataType="wstr"
+                      length="20"
+                      name="SSEGURO" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[NRECIBO]"
+                      dataType="wstr"
+                      length="20"
+                      name="NRECIBO" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[NMOVIMI]"
+                      dataType="wstr"
+                      length="12"
+                      name="NMOVIMI" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[FCAMBIO]"
+                      dataType="wstr"
+                      length="10"
+                      name="FCAMBIO" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[ITASA]"
+                      dataType="wstr"
+                      length="25"
+                      name="ITASA" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[INDTRM_MANUAL]"
+                      dataType="wstr"
+                      length="12"
+                      name="INDTRM_MANUAL" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CMONORI]"
+                      dataType="wstr"
+                      length="9"
+                      name="CMONORI" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server."
+              name="Consulta de tipo de cambio de recibos en IAXIS"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement used by the component to extract data."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select to_char(to_number(sseguro)) sseguro
+     , to_char(to_number(nrecibo)) nrecibo
+     , to_char(to_number(nmovimi)) nmovimi
+     , to_char(fcambio, 'YYYY-MM-DD') fcambio
+     , to_char(round(itasa, 2), 'FM999999999999999990.00', 'NLS_NUMERIC_CHARACTERS=''.,''') itasa
+     , to_char(to_number(indtrm_manual)) indtrm_manual
+     , to_char(cmonori) cmonori
+from axis.eco_recibos_tipocambio</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="The Source database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the mode to retrieve external column information"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Connections[IDbConnection]"
+                  connectionManagerID="{6A6A8063-3313-40A9-83C9-8AD15E2AFA18}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cnx_adonet_iaxis]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output]"
+                  name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[SSEGURO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[SSEGURO]"
+                      length="20"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[SSEGURO]"
+                      name="SSEGURO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[NRECIBO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[NRECIBO]"
+                      length="20"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[NRECIBO]"
+                      name="NRECIBO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[NMOVIMI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[NMOVIMI]"
+                      length="12"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[NMOVIMI]"
+                      name="NMOVIMI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[FCAMBIO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[FCAMBIO]"
+                      length="10"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[FCAMBIO]"
+                      name="FCAMBIO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[ITASA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[ITASA]"
+                      length="25"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[ITASA]"
+                      name="ITASA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[INDTRM_MANUAL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[INDTRM_MANUAL]"
+                      length="12"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[INDTRM_MANUAL]"
+                      name="INDTRM_MANUAL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[CMONORI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CMONORI]"
+                      length="9"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].Columns[CMONORI]"
+                      name="CMONORI"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[SSEGURO]"
+                      dataType="wstr"
+                      length="20"
+                      name="SSEGURO" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[NRECIBO]"
+                      dataType="wstr"
+                      length="20"
+                      name="NRECIBO" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[NMOVIMI]"
+                      dataType="wstr"
+                      length="12"
+                      name="NMOVIMI" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[FCAMBIO]"
+                      dataType="wstr"
+                      length="10"
+                      name="FCAMBIO" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[ITASA]"
+                      dataType="wstr"
+                      length="25"
+                      name="ITASA" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[INDTRM_MANUAL]"
+                      dataType="wstr"
+                      length="12"
+                      name="INDTRM_MANUAL" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CMONORI]"
+                      dataType="wstr"
+                      length="9"
+                      name="CMONORI" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output]"
+                  isErrorOut="true"
+                  name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[SSEGURO]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[SSEGURO]"
+                      name="SSEGURO" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[NRECIBO]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[NRECIBO]"
+                      name="NRECIBO" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[NMOVIMI]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[NMOVIMI]"
+                      name="NMOVIMI" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[FCAMBIO]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[FCAMBIO]"
+                      name="FCAMBIO" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[ITASA]"
+                      dataType="wstr"
+                      length="25"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[ITASA]"
+                      name="ITASA" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[INDTRM_MANUAL]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[INDTRM_MANUAL]"
+                      name="INDTRM_MANUAL" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[CMONORI]"
+                      dataType="wstr"
+                      length="9"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[CMONORI]"
+                      name="CMONORI" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Contar filas extraidas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow."
+              name="Contar filas extraidas">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::FilasEcoRecibos</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraer eco_recibos_tipocambio de IAXIS\Contar filas extraidas.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Extraer eco_recibos_tipocambio de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extraer eco_recibos_tipocambio de IAXIS.Paths[ADO NET Source Output]"
+              endId="Package\Extraer eco_recibos_tipocambio de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]"
+              name="ADO NET Source Output"
+              startId="Package\Extraer eco_recibos_tipocambio de IAXIS\Consulta de tipo de cambio de recibos en IAXIS.Outputs[ADO NET Source Output]" />
+            <path
+              refId="Package\Extraer eco_recibos_tipocambio de IAXIS.Paths[Row Count Output 1]"
+              endId="Package\Extraer eco_recibos_tipocambio de IAXIS\Archivo de carga.Inputs[Flat File Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Extraer eco_recibos_tipocambio de IAXIS\Contar filas extraidas.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Vaciar eco_recibos_tipocambio"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{9278CC9C-67B4-48C5-A15C-FF3B741B1A8A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Vaciar eco_recibos_tipocambio"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE as400.eco_recibos_tipocambio;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar carga de eco_recibos_tipocambio"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F217323B-DBD0-41CB-B663-9406AE2972A2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar carga de eco_recibos_tipocambio"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"SELECT 1 / (CASE WHEN COUNT(*) = " + (DT_WSTR, 12) @[User::FilasEcoRecibos] + " AND COUNT(*) &gt; 0 THEN 1 ELSE 0 END) AS carga_ok FROM as400.eco_recibos_tipocambio"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}"
+          SQLTask:SqlStatementSource="SELECT 1 / (CASE WHEN COUNT(*) = 0 AND COUNT(*) &gt; 0 THEN 1 ELSE 0 END) AS carga_ok FROM as400.eco_recibos_tipocambio" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Paso 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{E762624F-4292-4243-8006-2EED65782B98}"
+      DTS:From="Package\Vaciar eco_recibos_tipocambio"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Paso 1"
+      DTS:To="Package\Extraer eco_recibos_tipocambio de IAXIS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Paso 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{E253475B-1D97-490F-8C4A-5EFCDC884EAB}"
+      DTS:From="Package\Extraer eco_recibos_tipocambio de IAXIS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Paso 2"
+      DTS:To="Package\Cargar eco_recibos_tipocambio" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Paso 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{E3D88653-9F36-46A6-B4E9-ACD28E096C71}"
+      DTS:From="Package\Cargar eco_recibos_tipocambio"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Paso 3"
+      DTS:To="Package\Validar carga de eco_recibos_tipocambio" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Paso 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{2B9EC10F-DACF-4B31-9B1E-87A392064997}"
+      DTS:From="Package\Validar carga de eco_recibos_tipocambio"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Paso 4"
+      DTS:To="Package\Devolver textos vacios a nulo" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="230.666666666667,42.6666666666667"
+          Id="Package\Cargar eco_recibos_tipocambio"
+          TopLeft="28.8333333333334,210.833333333334" />
+        <NodeLayout
+          Size="218.666666666667,42.6666666666667"
+          Id="Package\Devolver textos vacios a nulo"
+          TopLeft="34.8333333333334,416.166666666667" />
+        <NodeLayout
+          Size="277.333333333334,42.6666666666667"
+          Id="Package\Extraer eco_recibos_tipocambio de IAXIS"
+          TopLeft="5.5,108.166666666667" />
+        <NodeLayout
+          Size="228,42.6666666666667"
+          Id="Package\Vaciar eco_recibos_tipocambio"
+          TopLeft="30.1666666666667,5.50000000000004" />
+        <NodeLayout
+          Size="274.666666666667,42.6666666666667"
+          Id="Package\Validar carga de eco_recibos_tipocambio"
+          TopLeft="6.83333333333334,313.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Paso 1]"
+          TopLeft="144.166666666667,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Paso 2]"
+          TopLeft="144.166666666667,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Paso 3]"
+          TopLeft="144.166666666667,253.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Paso 4]"
+          TopLeft="144.166666666667,356.166666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

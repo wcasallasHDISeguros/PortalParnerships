@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="cnx_adonet_iaxis"
+  DTS:DTSID="{6A6A8063-3313-40A9-83C9-8AD15E2AFA18}"
+  DTS:CreationName="ADO.NET:System.Data.OleDb.OleDbConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=COSIAXIS_PRO;User ID=DWH;Provider=OraOLEDB.Oracle.1;Persist Security Info=True;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAp/1K8HAhXUaMAGBv/U9/PQAAAAACAAAAAAADZgAAwAAAABAAAADEsbjIiNBKtGhIuRI/hzIRAAAAAASAAACgAAAAEAAAALgZgRnBVo0lZrLiLt+njYF4AAAAesk5hZ37NoCsjyCCe7rdAGQsIB7zwmZX86pMJOBo+u8CAdgZWsbJ/v3T8+zWqSlbct0j0kGFItm9jCbJs4YZWpSSdZapZftzBpf3HLWKD/Se99abtv1AfrWm63ldVDzFCKvXFgMYHvdjMcc7llVvSW8k0XOLaCweFAAAAJsS3PZaQ9ZAFNlH+3f+vfqPUR3Q</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

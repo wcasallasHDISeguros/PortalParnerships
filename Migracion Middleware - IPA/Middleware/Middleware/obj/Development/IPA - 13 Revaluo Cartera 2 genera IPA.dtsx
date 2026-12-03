@@ -1,0 +1,274 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/19/2026 2:42:16 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="WDBANAL-DWHP01"
+  DTS:CreatorName="HDICOLOMBIA\marioa.caycedo"
+  DTS:DTSID="{9F466012-A9F8-4CB3-B5F5-EA6419D711D0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="IPA - 13 Revaluo Cartera 2 Genera IPA"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{AAB27992-13BD-4787-80C8-D6AC51DB4909}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\13_1 Cargue IPA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{A3FAEFA3-194B-4AC3-9100-6EBADE318076}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="13_1 Cargue IPA"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="declare @periodo int&#xA;declare @fecha_cargue_fuente date&#xA;&#xA;select @periodo = year(dateadd(d, -10, getdate())) * 100 + month(dateadd(d, -10, getdate()))&#xA;&#xA;select @fecha_cargue_fuente = dateadd(d, -1, dateadd(m, 1, convert(varchar, @periodo * 100 + 1)))&#xA;&#xA;exec liberty.ipa.pro_revaluo_cartera @periodo, @fecha_cargue_fuente&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\13_2 Publica archivo tecnico"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{B3FD8744-5810-4253-B0D0-52AA2F4E8348}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="13_2 Publica archivo tecnico"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\Revaluo_Cartera_Tecnico.py&quot;"
+          WorkingDirectory="G:\Archivos\_Python\financiero\" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\13_3 Publica archivo contable"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{e6cf57f2-6df1-431e-a66f-9945e31c289e}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="13_3 Publica archivo contable"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\Revaluo_Cartera_Contable.py&quot;"
+          WorkingDirectory="G:\Archivos\_Python\financiero\" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\13_4 Envia correo archivos"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{97E488A4-56EB-4DC0-A1F5-3CA381C4D1A5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="13_4 Envia correo archivos"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="declare @email varchar(600) = (select parametro_texto from liberty.ifrs17.parametros where parametro = 'EMAIL Revaluo Cartera' )&#xA;declare @v_subject varchar(200) = 'REVALUO Cartera: Archivo de Validación ' + convert(varchar, (select year(dateadd(dd, -10, getdate())) * 100 + month(dateadd(dd, -10, getdate()))))&#xA;&#xA;exec msdb.dbo.sp_send_dbmail&#xA;&#x9;@profile_name = 'Liberty'&#xA;&#x9;,@recipients = @email&#xA;&#x9;,@subject = @v_subject&#xA;&#x9;,@body_format = 'HTML' &#xA;&#x9;,@body = 'Hola&lt;p&gt;&lt;p&gt;Se publican en la &lt;a href=&quot;https://hdiseguroscom.sharepoint.com/:f:/r/teams/SiniestrosBPMSIRDWHySoporteiaxis-DWH/Shared%20Documents/DWH/_Compartida/Financiero/Revaluo/Cartera?csf=1&amp;web=1&amp;e=OjX66G&quot;&gt;carpeta&lt;/a&gt; los archivos de soporte tecnico para el revaluo del mes.&lt;p&gt;Saludos'&#xA;go&#xA;&#xA;declare @v_subject varchar(200) = 'REVALUO CONTABLE Cartera: Archivo de Validación ' + convert(varchar, (select year(dateadd(dd, -10, getdate())) * 100 + month(dateadd(dd, -10, getdate()))))&#xA;declare @email varchar(600) = (select parametro_texto from liberty.ifrs17.parametros where parametro = 'EMAIL Revaluo CONTABLE' )&#xA;&#xA;exec msdb.dbo.sp_send_dbmail&#xA;&#x9;@profile_name = 'Liberty'&#xA;&#x9;,@recipients = @email&#xA;&#x9;,@subject = @v_subject&#xA;&#x9;,@body_format = 'HTML' &#xA;&#x9;,@body = 'Hola&lt;p&gt;&lt;p&gt;Se publican en la &lt;a href=&quot;https://hdiseguroscom.sharepoint.com/:f:/r/teams/SiniestrosBPMSIRDWHySoporteiaxis-DWH/Shared%20Documents/DWH/_Compartida/Financiero/Revaluo/Validacion%20Contable?csf=1&amp;web=1&amp;e=cpHEVU&quot;&gt;carpeta&lt;/a&gt; los archivos de soporte contable para el revaluo del mes.&lt;p&gt;Saludos'&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\13_5 Publica interfaces"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{B8ABE1D1-A28E-4B70-B326-6DA45E0CC949}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="13_5 Publica interfaces"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\IPA_genera_interfaz.py&quot; revaluo_cartera"
+          WorkingDirectory="G:\Archivos\_Python\financiero\" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{A95BFB5F-243D-44CB-8B86-87877FF8E1DF}"
+      DTS:From="Package\13_1 Cargue IPA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\13_2 Publica archivo tecnico" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{DA662A4E-B21F-4227-9BE4-D788641DA017}"
+      DTS:From="Package\13_2 Publica archivo tecnico"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\13_3 Publica archivo contable" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{25C56A22-8897-4EAD-B358-30BED4F068EE}"
+      DTS:From="Package\13_4 Envia correo archivos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\13_5 Publica interfaces" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{54A52378-8E06-47D3-A882-994F6AEC9DC0}"
+      DTS:From="Package\13_3 Publica archivo contable"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\13_4 Envia correo archivos" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="163,42"
+          Id="Package\13_1 Cargue IPA"
+          TopLeft="61,61" />
+        <NodeLayout
+          Size="215,43"
+          Id="Package\13_2 Publica archivo tecnico"
+          TopLeft="71,140.578948772185" />
+        <NodeLayout
+          Size="221,43"
+          Id="Package\13_3 Publica archivo contable"
+          TopLeft="65.3749999348075,211.842103189709" />
+        <NodeLayout
+          Size="208,43"
+          Id="Package\13_4 Envia correo archivos"
+          TopLeft="72.1250001024456,288.526317154602" />
+        <NodeLayout
+          Size="191,43"
+          Id="Package\13_5 Publica interfaces"
+          TopLeft="72.9166712673976,367.105265926787" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="142.333333333333,103">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="36,37.578948772185"
+              Start="0,0"
+              End="36,30.078948772185">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.7894743860925" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.7894743860925"
+                    Point2="0,18.7894743860925"
+                    Point3="4,18.7894743860925" />
+                  <mssgle:LineSegment
+                    End="32,18.7894743860925" />
+                  <mssgle:CubicBezierSegment
+                    Point1="32,18.7894743860925"
+                    Point2="36,18.7894743860925"
+                    Point3="36,22.7894743860925" />
+                  <mssgle:LineSegment
+                    End="36,30.078948772185" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="177.187499967404,183.245615438852">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.5964877508573"
+              Start="0,0"
+              End="0,21.0964877508573">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.0964877508573" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="172.187502351588,331.192983821268">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.9122821055183"
+              Start="0,0"
+              End="0,28.4122821055183">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.4122821055183" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="176.08333335196,254.508769856376">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.0175472982261"
+              Start="0,0"
+              End="0,26.5175472982261">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.5175472982261" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

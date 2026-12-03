@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/24/2025 11:19:50 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="WDBANAL-DWHP01"
+  DTS:CreatorName="HDICOLOMBIA\marioa.caycedo"
+  DTS:DTSID="{3DE5F18C-E084-4573-B34B-CFC994A8A0F7}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{4E6D6396-5A2C-4703-86C2-C3105A2D6B09}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\08_1 Cargue IPA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{80f49d32-8e66-404b-a929-424e6a6f5421}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="08_1 Cargue IPA"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="/*-------------------------------------------------------------------------------&#xA;1.Generar listado de procedimientos a ejecutar&#xA;-------------------------------------------------------------------------------*/&#xA;drop table if exists #sqls&#xA;;&#xA;select distinct&#xA; b.periodo_contable&#xA; ,b.fecha_cargue_fuente&#xA; ,'exec ipa.pro_investment ' + convert(varchar, b.periodo_contable) + ', ''' + b.fecha_cargue_fuente + '''' sql&#xA;into #sqls&#xA;from (&#xA;  select distinct &#xA;   left(replace(nombre_archivo, 'COLINVESTMENT', ''), 8) + '_' + right(left(replace(nombre_archivo, 'COLINVESTMENT', ''), 14), 6) fecha_cargue_fuente&#xA;   ,convert(int, format(dateadd(dd, -3, convert(date, left(replace(nombre_archivo, 'COLINVESTMENT', ''), 8))), 'yyyyMM')) periodo_contable&#xA;  from liberty.middleware.base_investment_h &#xA;  where datediff(d, fecha_cargue, getdate()) &lt;= 0&#xA; ) b&#xA;left join liberty.ipa.secuencia_extract_id e&#xA; on b.periodo_contable = e.periodo_contable&#xA; and b.fecha_cargue_fuente = e.fecha_cargue_fuente&#xA; and e.interfaz = 'COLINVESTMENT'&#xA;&#xA;/*-------------------------------------------------------------------------------&#xA;2.Ejecutar procedimientos de cargue&#xA;-------------------------------------------------------------------------------*/&#xA;declare @sql nvarchar(4000)&#xA;&#xA;while exists(select * from #sqls)&#xA;begin&#xA; select top 1 @sql = sql&#xA; from #sqls&#xA;&#xA; print(@sql)&#xA; exec (@sql)&#xA;&#xA; delete a&#xA; from #sqls a&#xA; where a.sql = @sql&#xA;end&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\08_2 Publica interfaces"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{c378b78d-45b5-4345-bf8c-fbceb887b233}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="08_2 Publica interfaces"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\IPA_genera_interfaz.py&quot; Investment"
+          WorkingDirectory="G:\Archivos\_Python\financiero\" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 17]"
+      DTS:CreationName=""
+      DTS:DTSID="{8eb4cf3d-ac8d-48ea-86fe-1e597cfeeba7}"
+      DTS:From="Package\08_1 Cargue IPA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 17"
+      DTS:To="Package\08_2 Publica interfaces" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="176.666666666667,43.3333333333334"
+          Id="Package\08_1 Cargue IPA"
+          TopLeft="61.6666666004393,61.7333333471086" />
+        <NodeLayout
+          Size="203.333333333334,43.3333333333334"
+          Id="Package\08_2 Publica interfaces"
+          TopLeft="68.7916711649519,134.578948772185" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 17]"
+          TopLeft="150.066666600439,104.933333347109">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20.3250045645126,29.6456154250764"
+              Start="0,0"
+              End="20.3250045645126,22.1456154250764">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.8228077125382" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.8228077125382"
+                    Point2="0,14.8228077125382"
+                    Point3="4,14.8228077125382" />
+                  <mssgle:LineSegment
+                    End="16.3250045645126,14.8228077125382" />
+                  <mssgle:CubicBezierSegment
+                    Point1="16.3250045645126,14.8228077125382"
+                    Point2="20.3250045645126,14.8228077125382"
+                    Point3="20.3250045645126,18.8228077125382" />
+                  <mssgle:LineSegment
+                    End="20.3250045645126,22.1456154250764" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,1449 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/14/2022 5:34:56 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="COAWSPRODSQL04"
+  DTS:CreatorName="LM\n0345595"
+  DTS:DTSID="{F9D870FE-A04C-4427-84AB-01E0385D730A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="IPA - 01 Middleware 2 Genera IPA"
+  DTS:PackageType="5"
+  DTS:VersionBuild="115"
+  DTS:VersionGUID="{94A1D4E2-5A95-4F73-BEAD-EFB8E67A954A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cnx_ff_csv_validacion_dia]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{56BB6F59-C3C4-4588-8897-0A2AA6FF1A92}"
+      DTS:ObjectName="cnx_ff_csv_validacion_dia">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::var_path_validacion] + "csv_validacion_dia.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="9226"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="G:\Archivos\Middleware\Interfaz\Archivos\validacion\csv_validacion_dia.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="origen"
+              DTS:DTSID="{A05669F3-57FB-4259-A465-59484DF998B7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sistema"
+              DTS:DTSID="{9595CDA5-6BAF-4796-BC15-CD77B651A8FC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="interface"
+              DTS:DTSID="{11FFF808-FA1C-4F39-A0E6-BE222085FCB2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="periodo_contable"
+              DTS:DTSID="{B44EAFA7-4AB2-4332-94E7-5A5F9202B777}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="fecha_contabilizacion"
+              DTS:DTSID="{6DC7A323-B5CA-4BAE-9C1F-CA63D6460442}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="compania"
+              DTS:DTSID="{194F2E33-688C-4554-8E16-55D4D834F2E1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ramo_contable"
+              DTS:DTSID="{EE95855E-E325-46B5-888C-951672CEBF1E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sucursal_lider"
+              DTS:DTSID="{D8FA3F53-5B1F-44FD-9BC9-AE9D07FDF13B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sucursal_contable"
+              DTS:DTSID="{6A260A77-188E-43D5-A2A3-9F838CC780BB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="unidad_negocio"
+              DTS:DTSID="{866C120E-C501-48E6-868C-76C7B71A5892}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="libro"
+              DTS:DTSID="{43BB34BE-2B26-4BA0-A319-A84093FA9950}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cuenta_local"
+              DTS:DTSID="{A7B20BD9-F34F-43C4-9B54-D5E72454E537}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="subcuenta_local"
+              DTS:DTSID="{3433A832-9EB3-479A-AB41-D5777125C7D8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="naturaleza_apunte_contable"
+              DTS:DTSID="{969FE0DE-17C2-49C8-8329-7FFFF8D2834C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ramo_producto_tecnico"
+              DTS:DTSID="{8CDD1694-1299-4CCC-8AE1-4BFA27787A1F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="modalidad"
+              DTS:DTSID="{E38AE78D-E4F7-4DC6-9488-6059391148C4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="131"
+              DTS:DataPrecision="38"
+              DTS:DataScale="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="valor_apunte_absoluto"
+              DTS:DTSID="{7CD8908D-4DEE-464E-BC55-CEB4B6DAAD99}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6FC0D7EA-57A4-4270-BF33-B7CA1989BEA8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_cuenta">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C416D43D-E2FF-4DE5-ADDE-D3EFCEB74E71}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_fecha">
+      <DTS:VariableValue
+        DTS:DataType="8">20220101</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E1AADF74-4D35-40E8-B225-4E4F11CF772D}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_fecha_dwh">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4F2F3C99-71A3-4C06-B33D-33E986D1B808}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_hora">
+      <DTS:VariableValue
+        DTS:DataType="8">123456</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A6E227BE-6D3D-468C-99C1-FD35F15F5F16}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_interfaz">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BD341ABC-36BE-4A0F-BE5E-2FA07B9FF6C2}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_listaControl">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C54762F6-57B7-4030-A342-B011B9E54EE5}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::param_path_out] + &quot;validacion&quot; + &quot;\\&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_path_validacion">
+      <DTS:VariableValue
+        DTS:DataType="8">G:\Archivos\Middleware\Interfaz\Archivos\validacion\</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7FA71938-99F0-4581-8FF4-4C4B1FB5F13E}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_periodo">
+      <DTS:VariableValue
+        DTS:DataType="8">202201</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\07_10 SQL Envio Correo y Archivos"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{15840969-75f3-48a4-9d58-0d376c2bdcd9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="07_10 SQL Envio Correo y Archivos"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="declare     &#xA;     @param_recipients nvarchar(max) = ?&#xA;    , @param_copy_recipients nvarchar(max) = ?&#xA;    , @param_subject nvarchar(max) = 'Middleware: Interfaz: Fecha: ' + format(getdate(), 'yyyMMdd')&#xA;    , @param_mensaje nvarchar(max) = 'Se adjuntan archivos de la ultima carga.'&#xA;    , @var_style nvarchar(max)&#xA;    , @var_body nvarchar(max)&#xA;    , @var_mensaje nvarchar(max)&#xA;    , @var_firma nvarchar(max);&#xA;&#xA;set @var_style = '&lt;style type=''text/css''&gt;&#xA;    p {font-family: Calibri, Candara, Segoem Arial, Helvetica, sans-serif; color: #1F497D;}&#xA;    hr {height: 1px; border: 0; border-top: 1px; background-color: #FFC000; padding: 0}      &#xA;    h1 {font-family: Calibri, Arial; color: #1A1446; font-weight: bold; font-size: 20px; margin: 0; line-height: 5px;}&#xA;    h2 {font-family: Calibri, Arial; color: #1A1446; font-weight: normal; font-size: 16px; margin: 0; line-height: 0px;}&#xA;&lt;/style&gt;';&#xA;&#xA; &#xA;&#xA;set @var_mensaje = '&lt;p&gt; Buen día,&lt;/br&gt;&lt;/br&gt;' + @param_mensaje + '&lt;/p&gt;';&#xA;set @var_firma = '&lt;p&gt;Cordialmente,&lt;/p&gt;&lt;h1&gt;Equipo DWH&lt;/h1&gt;&lt;h2&gt;Información y Tecnología&lt;/h2&gt;&lt;hr width=&quot;200&quot; align=&quot;left&quot; &gt;&lt;h2&gt;Liberty Seguros&lt;/h2&gt;&lt;h2&gt;Calle 72 # 10- 07, Bogotá, Colombia&lt;/h2&gt;';&#xA;&#xA;set @var_body = concat(@var_mensaje, @var_style, @var_firma)&#xA;&#xA; &#xA;&#xA;exec msdb.dbo.sp_send_dbmail&#xA;    @profile_name = 'Liberty'&#xA;    , @recipients = @param_recipients&#xA;    , @copy_recipients = @param_copy_recipients&#xA;    , @subject = @param_subject&#xA;    , @body_format = 'HTML' &#xA;    , @body = @var_body&#xA;    , @importance = 'HIGH'&#xA;    , @file_attachments = 'G:\Archivos\Middleware\Interfaz\Archivos\Validacion\csv_validacion_dia.zip'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::param_mailto"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="$Project::param_mailtoc"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\07_2 Validacion Dia"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{579701d2-fa26-4d56-a7d5-d2ec2a6fb0c0}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="07_2 Validacion Dia"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\07_2 Validacion Dia\D Validaciones"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Destination"
+              localeId="9226"
+              name="D Validaciones"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\07_2 Validacion Dia\D Validaciones.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[cnx_ff_csv_validacion_dia]"
+                  connectionManagerRefId="Package.ConnectionManagers[cnx_ff_csv_validacion_dia]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[origen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="origen"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[origen]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[origen]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[sistema]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="sistema"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[sistema]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[sistema]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[interface]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="interface"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[interface]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[interface]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[periodo_contable]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="periodo_contable"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[periodo_contable]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[periodo_contable]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[fecha_contabilizacion]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="fecha_contabilizacion"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[fecha_contabilizacion]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[fecha_contabilizacion]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[compania]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="compania"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[compania]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[compania]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[ramo_contable]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="ramo_contable"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[ramo_contable]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[ramo_contable]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[sucursal_lider]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="sucursal_lider"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[sucursal_lider]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[sucursal_lider]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[sucursal_contable]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="sucursal_contable"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[sucursal_contable]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[sucursal_contable]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[unidad_negocio]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="unidad_negocio"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[unidad_negocio]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[unidad_negocio]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[libro]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="libro"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[libro]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[libro]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[cuenta_local]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="cuenta_local"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[cuenta_local]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[cuenta_local]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[subcuenta_local]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="subcuenta_local"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[subcuenta_local]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[subcuenta_local]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[naturaleza_apunte_contable]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="naturaleza_apunte_contable"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[naturaleza_apunte_contable]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[naturaleza_apunte_contable]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[ramo_producto_tecnico]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="ramo_producto_tecnico"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[ramo_producto_tecnico]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[ramo_producto_tecnico]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[modalidad]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="modalidad"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[modalidad]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[modalidad]" />
+                    <inputColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].Columns[valor_apunte_absoluto]"
+                      cachedDataType="numeric"
+                      cachedName="valor_apunte_absoluto"
+                      cachedPrecision="38"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[valor_apunte_absoluto]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[valor_apunte_absoluto]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="origen" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[sistema]"
+                      dataType="wstr"
+                      length="500"
+                      name="sistema" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[interface]"
+                      dataType="wstr"
+                      length="500"
+                      name="interface" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[periodo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="periodo_contable" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[fecha_contabilizacion]"
+                      dataType="wstr"
+                      length="500"
+                      name="fecha_contabilizacion" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[compania]"
+                      dataType="wstr"
+                      length="500"
+                      name="compania" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[ramo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="ramo_contable" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[sucursal_lider]"
+                      dataType="wstr"
+                      length="500"
+                      name="sucursal_lider" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[sucursal_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="sucursal_contable" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[unidad_negocio]"
+                      dataType="wstr"
+                      length="500"
+                      name="unidad_negocio" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[libro]"
+                      dataType="wstr"
+                      length="500"
+                      name="libro" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[cuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      name="cuenta_local" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[subcuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      name="subcuenta_local" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[naturaleza_apunte_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="naturaleza_apunte_contable" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[ramo_producto_tecnico]"
+                      dataType="wstr"
+                      length="500"
+                      name="ramo_producto_tecnico" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[modalidad]"
+                      dataType="wstr"
+                      length="500"
+                      name="modalidad" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input].ExternalColumns[valor_apunte_absoluto]"
+                      dataType="numeric"
+                      name="valor_apunte_absoluto"
+                      precision="38"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\07_2 Validacion Dia\O Validaciones"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="O Validaciones"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select case d.interfaz 
+		when 'COLPRODUCCION' then 'Producción'
+		when 'COLSINIESTROS' then 'Siniestros'
+		when 'COLGENERICA'	 then 'Generica'
+		when 'COLCOMISIONES' then 'Comisiones'
+		when 'COLRECAUDO'	 then 'Recaudos'
+	end origen
+	,b.mdss as sistema
+	,b.mdint as interface
+	,b.mdpek as periodo_contable
+	,b.mdcnt as fecha_contabilizacion
+	,b.mdco as compania
+	,b.mdrc as ramo_contable
+	,b.mdsul as sucursal_lider
+	,b.mdsuc as sucursal_contable
+	,b.mdmcu as unidad_negocio
+	,b.mdlt as libro
+	,b.mdobj as cuenta_local
+	,b.mdsct as subcuenta_local
+	,b.mdnat as naturaleza_apunte_contable
+	,b.mdprt as ramo_producto_tecnico
+	,b.mdmod as modalidad
+	,sum(cast(mdaag as numeric(18,0))) as valor_apunte_absoluto
+from stg_liberty.middleware.base b
+join liberty.ipa.homologa_mdss d
+	on b.mdss = d.mdss
+group by case d.interfaz 
+		when 'COLPRODUCCION' then 'Producción'
+		when 'COLSINIESTROS' then 'Siniestros'
+		when 'COLGENERICA'	 then 'Generica'
+		when 'COLCOMISIONES' then 'Comisiones'
+		when 'COLRECAUDO'	 then 'Recaudos'
+	end 
+	,b.mdss
+	,b.mdint
+	,b.mdpek
+	,b.mdcnt
+	,b.mdco
+	,b.mdrc
+	,b.mdsul
+	,b.mdsuc
+	,b.mdmcu
+	,b.mdlt
+	,b.mdobj
+	,b.mdsct
+	,b.mdnat
+	,b.mdprt
+	,b.mdmod
+;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\07_2 Validacion Dia\O Validaciones.Connections[OleDbConnection]"
+                  connectionManagerID="{256332C2-FCE1-4091-9818-B793EF7ADC6C}:invalid"
+                  connectionManagerRefId="{256332C2-FCE1-4091-9818-B793EF7ADC6C}:invalid"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[origen]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[origen]"
+                      length="100"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[origen]"
+                      name="origen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[sistema]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[sistema]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[sistema]"
+                      name="sistema"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[interface]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[interface]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[interface]"
+                      name="interface"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[periodo_contable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[periodo_contable]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[periodo_contable]"
+                      name="periodo_contable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[fecha_contabilizacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[fecha_contabilizacion]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[fecha_contabilizacion]"
+                      name="fecha_contabilizacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[compania]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[compania]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[compania]"
+                      name="compania"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[ramo_contable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[ramo_contable]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[ramo_contable]"
+                      name="ramo_contable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[sucursal_lider]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[sucursal_lider]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[sucursal_lider]"
+                      name="sucursal_lider"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[sucursal_contable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[sucursal_contable]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[sucursal_contable]"
+                      name="sucursal_contable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[unidad_negocio]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[unidad_negocio]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[unidad_negocio]"
+                      name="unidad_negocio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[libro]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[libro]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[libro]"
+                      name="libro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[cuenta_local]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[cuenta_local]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[cuenta_local]"
+                      name="cuenta_local"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[subcuenta_local]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[subcuenta_local]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[subcuenta_local]"
+                      name="subcuenta_local"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[naturaleza_apunte_contable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[naturaleza_apunte_contable]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[naturaleza_apunte_contable]"
+                      name="naturaleza_apunte_contable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[ramo_producto_tecnico]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[ramo_producto_tecnico]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[ramo_producto_tecnico]"
+                      name="ramo_producto_tecnico"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[modalidad]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[modalidad]"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[modalidad]"
+                      name="modalidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[valor_apunte_absoluto]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[valor_apunte_absoluto]"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].Columns[valor_apunte_absoluto]"
+                      name="valor_apunte_absoluto"
+                      precision="38"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="origen" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[sistema]"
+                      dataType="wstr"
+                      length="500"
+                      name="sistema" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[interface]"
+                      dataType="wstr"
+                      length="500"
+                      name="interface" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[periodo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="periodo_contable" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[fecha_contabilizacion]"
+                      dataType="wstr"
+                      length="500"
+                      name="fecha_contabilizacion" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[compania]"
+                      dataType="wstr"
+                      length="500"
+                      name="compania" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[ramo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="ramo_contable" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[sucursal_lider]"
+                      dataType="wstr"
+                      length="500"
+                      name="sucursal_lider" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[sucursal_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="sucursal_contable" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[unidad_negocio]"
+                      dataType="wstr"
+                      length="500"
+                      name="unidad_negocio" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[libro]"
+                      dataType="wstr"
+                      length="500"
+                      name="libro" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[cuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      name="cuenta_local" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[subcuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      name="subcuenta_local" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[naturaleza_apunte_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="naturaleza_apunte_contable" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[ramo_producto_tecnico]"
+                      dataType="wstr"
+                      length="500"
+                      name="ramo_producto_tecnico" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[modalidad]"
+                      dataType="wstr"
+                      length="500"
+                      name="modalidad" />
+                    <externalMetadataColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output].ExternalColumns[valor_apunte_absoluto]"
+                      dataType="numeric"
+                      name="valor_apunte_absoluto"
+                      precision="38" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[origen]"
+                      name="origen" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[sistema]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[sistema]"
+                      name="sistema" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[interface]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[interface]"
+                      name="interface" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[periodo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[periodo_contable]"
+                      name="periodo_contable" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[fecha_contabilizacion]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[fecha_contabilizacion]"
+                      name="fecha_contabilizacion" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[compania]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[compania]"
+                      name="compania" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[ramo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[ramo_contable]"
+                      name="ramo_contable" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[sucursal_lider]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[sucursal_lider]"
+                      name="sucursal_lider" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[sucursal_contable]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[sucursal_contable]"
+                      name="sucursal_contable" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[unidad_negocio]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[unidad_negocio]"
+                      name="unidad_negocio" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[libro]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[libro]"
+                      name="libro" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[cuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[cuenta_local]"
+                      name="cuenta_local" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[subcuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[subcuenta_local]"
+                      name="subcuenta_local" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[naturaleza_apunte_contable]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[naturaleza_apunte_contable]"
+                      name="naturaleza_apunte_contable" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[ramo_producto_tecnico]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[ramo_producto_tecnico]"
+                      name="ramo_producto_tecnico" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[modalidad]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[modalidad]"
+                      name="modalidad" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[valor_apunte_absoluto]"
+                      dataType="numeric"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[valor_apunte_absoluto]"
+                      name="valor_apunte_absoluto"
+                      precision="38" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\07_2 Validacion Dia.Paths[OLE DB Source Output]"
+              endId="Package\07_2 Validacion Dia\D Validaciones.Inputs[Flat File Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\07_2 Validacion Dia\O Validaciones.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\07_9 ST Comprimir Archivos"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{cefc8ab1-a7bd-4960-bdc0-f93269f46c1e}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="07_9 ST Comprimir Archivos"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\comprimir.py&quot; &quot;G:\Archivos\Middleware\Interfaz\Archivos\Validacion\csv_validacion_dia.csv&quot;" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\08_1 Cargue IPA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{0d247526-ca5e-4f19-91c5-d567be312220}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="08_1 Cargue IPA"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="/*-------------------------------------------------------------------------------&#xA;1.Generar listado de procedimientos a ejecutar&#xA;-------------------------------------------------------------------------------*/&#xA;drop table if exists #sqls&#xA;;&#xA;select b.periodo_contable&#xA; ,b.fecha_cargue_fuente&#xA; ,'exec ' + b.procedimiento + ' ' + convert(varchar, b.periodo_contable) + ', ''' + b.fecha_cargue_fuente + '''' sql&#xA;into #sqls&#xA;from (&#xA;  select distinct&#xA;   isnull(b.mdfcg + '_' + right('0' + b.mdhcg, 6), b.mdpek) fecha_cargue_fuente&#xA;   ,b.mdpek periodo_contable&#xA;   ,d.interfaz&#xA;   ,d.procedimiento&#xA;  from stg_liberty.middleware.base b&#xA;  join liberty.ipa.homologa_mdss d&#xA;   on b.mdss = d.mdss&#xA;&#xA; ) b&#xA;&#xA;--select *from #sqls&#xA;&#xA;/*-------------------------------------------------------------------------------&#xA;2.Ejecutar procedimientos de cargue&#xA;-------------------------------------------------------------------------------*/&#xA;declare @sql nvarchar(4000)&#xA;&#xA;while exists(select * from #sqls)&#xA;begin&#xA; select top 1 @sql = sql&#xA; from #sqls&#xA;&#xA; print(@sql)&#xA; exec (@sql)&#xA;&#xA; delete a&#xA; from #sqls a&#xA; where a.sql = @sql&#xA;end&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\08_2 Publica interfaces"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{81b1101a-932e-4025-bc0d-cb95db6ed347}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="08_2 Publica interfaces"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\IPA_genera_interfaz.py&quot; pro_rec_com_sin_gen"
+          WorkingDirectory="G:\Archivos\_Python\financiero\" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\08_3 Publica validacion"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{dafbc3e4-e026-4a75-9803-cbac20686c4c}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="08_3 Publica validacion"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\IPA_genera_validacion.py&quot; pro_rec_com_sin_gen"
+          WorkingDirectory="G:\Archivos\_Python\financiero\" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{fe13a927-6fde-41df-9b1a-d0ea0580b96a}"
+      DTS:From="Package\07_10 SQL Envio Correo y Archivos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\08_1 Cargue IPA" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 10]"
+      DTS:CreationName=""
+      DTS:DTSID="{e183090b-9b7c-4ba6-a376-c83515ba383f}"
+      DTS:From="Package\07_2 Validacion Dia"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 10"
+      DTS:To="Package\07_9 ST Comprimir Archivos" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 15]"
+      DTS:CreationName=""
+      DTS:DTSID="{04b87fd8-c111-4c15-b38f-13c1b7b5cf30}"
+      DTS:From="Package\07_9 ST Comprimir Archivos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 15"
+      DTS:To="Package\07_10 SQL Envio Correo y Archivos" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 17]"
+      DTS:CreationName=""
+      DTS:DTSID="{8b55f2d2-d14f-4c7f-802d-7c4194967888}"
+      DTS:From="Package\08_1 Cargue IPA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 17"
+      DTS:To="Package\08_2 Publica interfaces" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 18]"
+      DTS:CreationName=""
+      DTS:DTSID="{2134a70a-55fc-46d6-b29f-c3cb5e95fb58}"
+      DTS:From="Package\08_2 Publica interfaces"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 18"
+      DTS:To="Package\08_3 Publica validacion" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="254.666666666667,42"
+          Id="Package\07_10 SQL Envio Correo y Archivos"
+          TopLeft="64.833333337473,249.894737009527" />
+        <NodeLayout
+          Size="177.333333333334,42"
+          Id="Package\07_2 Validacion Dia"
+          TopLeft="65,60" />
+        <NodeLayout
+          Size="218.666666666667,42"
+          Id="Package\07_9 ST Comprimir Archivos"
+          TopLeft="60,149.5" />
+        <NodeLayout
+          Size="162.666666666667,42"
+          Id="Package\08_1 Cargue IPA"
+          TopLeft="76.666666004393,356.656141871484" />
+        <NodeLayout
+          Size="193.333333333334,42"
+          Id="Package\08_2 Publica interfaces"
+          TopLeft="85.458337169345,431.235090643669" />
+        <NodeLayout
+          Size="194.666666666667,42"
+          Id="Package\08_3 Publica validacion"
+          TopLeft="83.500006676547,507.866671033436" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="192.333333337473,291.894737009527">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-34.16666733308,64.761404861957"
+              Start="0,0"
+              End="-34.16666733308,57.261404861957">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.3807024309785" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.3807024309785"
+                    Point2="0,32.3807024309785"
+                    Point3="-4,32.3807024309785" />
+                  <mssgle:LineSegment
+                    End="-30.16666733308,32.3807024309785" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-30.16666733308,32.3807024309785"
+                    Point2="-34.16666733308,32.3807024309785"
+                    Point3="-34.16666733308,36.3807024309785" />
+                  <mssgle:LineSegment
+                    End="-34.16666733308,57.261404861957" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 10]"
+          TopLeft="153.5,102">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="16,47.5"
+              Start="0,0"
+              End="16,40">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.75"
+                    Point2="0,23.75"
+                    Point3="4,23.75" />
+                  <mssgle:LineSegment
+                    End="12,23.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="12,23.75"
+                    Point2="16,23.75"
+                    Point3="16,27.75" />
+                  <mssgle:LineSegment
+                    End="16,40" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 15]"
+          TopLeft="169.5,191.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="22.833333337473,58.394737009527"
+              Start="0,0"
+              End="22.833333337473,50.894737009527">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.1973685047635" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.1973685047635"
+                    Point2="0,29.1973685047635"
+                    Point3="4,29.1973685047635" />
+                  <mssgle:LineSegment
+                    End="18.833333337473,29.1973685047635" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.833333337473,29.1973685047635"
+                    Point2="22.833333337473,29.1973685047635"
+                    Point3="22.833333337473,33.1973685047635" />
+                  <mssgle:LineSegment
+                    End="22.833333337473,50.894737009527" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 17]"
+          TopLeft="158.166666004395,398.656141871484">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="23.791671164952,32.578948772185"
+              Start="0,0"
+              End="23.791671164952,25.078948772185">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.2894743860925" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.2894743860925"
+                    Point2="0,16.2894743860925"
+                    Point3="4,16.2894743860925" />
+                  <mssgle:LineSegment
+                    End="19.791671164952,16.2894743860925" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19.791671164952,16.2894743860925"
+                    Point2="23.791671164952,16.2894743860925"
+                    Point3="23.791671164952,20.2894743860925" />
+                  <mssgle:LineSegment
+                    End="23.791671164952,25.078948772185" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 18]"
+          TopLeft="181.479171922945,473.235090643669">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.631580389767"
+              Start="0,0"
+              End="0,27.131580389767">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.131580389767" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\07_2 Validacion Dia">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="158,42"
+          Id="Package\07_2 Validacion Dia\D Validaciones"
+          TopLeft="546,239" />
+        <NodeLayout
+          Size="154,42"
+          Id="Package\07_2 Validacion Dia\O Validaciones"
+          TopLeft="500.375000009313,105.368421078389" />
+        <EdgeLayout
+          Id="Package\07_2 Validacion Dia.Paths[OLE DB Source Output]"
+          TopLeft="577.375000009313,147.368421078389">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="47.6249999906867,91.631578921611"
+              Start="0,0"
+              End="47.6249999906867,84.131578921611">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.8157894608055" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,41.8157894608055"
+                    Point2="0,45.8157894608055"
+                    Point3="4,45.8157894608055" />
+                  <mssgle:LineSegment
+                    End="43.6249999906867,45.8157894608055" />
+                  <mssgle:CubicBezierSegment
+                    Point1="43.6249999906867,45.8157894608055"
+                    Point2="47.6249999906867,45.8157894608055"
+                    Point3="47.6249999906867,49.8157894608055" />
+                  <mssgle:LineSegment
+                    End="47.6249999906867,84.131578921611" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\07_2 Validacion Dia\O Validaciones">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

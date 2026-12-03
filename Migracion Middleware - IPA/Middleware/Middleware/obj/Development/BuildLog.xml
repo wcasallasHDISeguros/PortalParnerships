@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<BuildLog xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ProjectInfo>
+    <Name>Middleware</Name>
+    <LastWriteTime>2026-12-02T20:02:42.7622219Z</LastWriteTime>
+    <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+  </ProjectInfo>
+  <LastBuildInfos>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 01 Middleware 1 validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:23.2211415Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 06 SobreComisiones 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:25.0714909Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 07 Reaseguro middleware 1 validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:25.3585441Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 07 Reaseguro middleware 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:25.4782209Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 08 Reserva middleware 1 validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:25.907126Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 08 Reserva middleware 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:26.0538197Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 09 Provision 1 Validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:26.2515121Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 09 Provision 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:26.377163Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 10 Payroll 1 Validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:26.5478369Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 10 Payroll 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:26.6574703Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 11 Gastos Bancarios 1 Validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:26.8012913Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 11 Gastos Bancarios 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:26.9529085Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 12 Investment 1 Validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:27.1372664Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 12 Investment 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:27.2292852Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 01 Middleware 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:23.4778463Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 13 Revaluo Cartera 2 genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:27.4118955Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 14 Revaluo Provision Cartera 1 Validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:27.5575121Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 15 Revaluo Reaseguros 1 Validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:27.8275724Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 15 Revaluo Reaseguros 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:27.9135675Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 17 Revaluo Reaseguros Siniestros 1 Validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:28.3386855Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 17 Revaluo Reaseguros SIniestros 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:28.4306827Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 16 Revaluo Siniestros 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:28.1700648Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 16 Revaluo Siniestros 1 Validacion.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:28.0892912Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 14 Revaluo Provision Cartera 2 Genera IPA.dtsx</Name>
+      <LastWriteTime>2026-12-02T13:43:27.6341305Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>IPA - 13 Cargue eco_recibos_tipocambio.dtsx</Name>
+      <LastWriteTime>2026-12-02T20:02:41.8609044Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+  </LastBuildInfos>
+</BuildLog>

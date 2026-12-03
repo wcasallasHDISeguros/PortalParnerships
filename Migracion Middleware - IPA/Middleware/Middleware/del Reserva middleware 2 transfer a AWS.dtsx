@@ -1,0 +1,2993 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/13/2021 2:46:57 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="COAWSPRODSQL04"
+  DTS:CreatorName="LM\n0345595"
+  DTS:DTSID="{AD5DF0E0-0C59-4AD1-9ED8-E09120E75361}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Reserva middleware 2 transfer a AWS"
+  DTS:PackageType="5"
+  DTS:VersionBuild="42"
+  DTS:VersionGUID="{2A8DEF48-9D80-4A70-B8B3-27507C8AC31F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cnx_ff_COLReserva]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{5B4CA203-36EF-4DAC-8037-B5FCBF10C160}"
+      DTS:ObjectName="cnx_ff_COLReserva">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Package::param_directorio_local] + "COLReserva"+ @[User::var_fecha] + @[User::var_hora] + ".csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="G:\Archivos\Middleware\Interfaz\Archivos\Generados\COLReserva.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SISTEMA"
+              DTS:DTSID="{E492D6AF-94FF-491B-A7A6-99856FA56D31}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="INTERFACE"
+              DTS:DTSID="{AB7BDA8D-FD50-42AE-854C-1C5C73E63D27}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PERIODO_CONTABLE"
+              DTS:DTSID="{B240B697-71C6-40DF-9916-1AE082FE411D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FECHA_CONTABILIZACION"
+              DTS:DTSID="{61BD9B59-A0A0-4A16-AB2B-F2824ACB6993}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="COMPANIA"
+              DTS:DTSID="{A90198F8-F3CF-415F-AC10-E1D3F2D0CB91}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RAMO_CONTABLE"
+              DTS:DTSID="{78ACB300-77B5-4AFB-9036-9DA223199D9F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SUCURSAL_LIDER"
+              DTS:DTSID="{63F254E9-2C9C-4811-AB82-416763F6BF8E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SUCURSAL_CONTABLE"
+              DTS:DTSID="{80E293A0-4AE2-48D3-A268-152ADB78636F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="UNIDAD_NEGOCIO"
+              DTS:DTSID="{90D35BD0-382E-43D2-A87B-E285AB4A6981}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TIPO_DOCUMENTO_CONTABLE"
+              DTS:DTSID="{17DC057E-BD8F-43C5-AE10-7DE48CE770D3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TIPO_BATCH"
+              DTS:DTSID="{1B17C921-CE47-4B70-826F-A1E2E2BF7F75}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LIBRO"
+              DTS:DTSID="{91B509A7-1D86-46B1-B927-EBC9F3B36315}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CUENTA_LOCAL"
+              DTS:DTSID="{DCED6A1D-1CCF-4D4B-8E8D-2B8101694754}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SUBCUENTA_LOCAL"
+              DTS:DTSID="{5CDD76E7-F48B-46BD-8F1E-B9EA5089C5C5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DESCRIPCION_CUENTA_SUBCUENTA"
+              DTS:DTSID="{157C3C6A-C677-4194-8A95-2A8E8AFAA5AF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NATURALEZA_APUNTE_CONTABLE"
+              DTS:DTSID="{52025D06-A071-4DD9-A404-2299B6AE5D6B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RAMO_PRODUCTO_TECNICO"
+              DTS:DTSID="{57CCDFD7-9217-45D5-8F1F-60B7DC469A9F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="POLIZA"
+              DTS:DTSID="{8C9274E3-2865-4E9B-B1D5-1C27551EF5F6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CERTIFICADO"
+              DTS:DTSID="{2F400414-CEE3-4D02-98F5-99BED241F856}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DOCUMENTO_RECIBO"
+              DTS:DTSID="{ECF7396B-F760-453C-9179-D70A69CDEB23}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MARCA_TERCERO_CUENTA_CONTABLE"
+              DTS:DTSID="{D3BBEDE9-9EB4-4BD8-8BE0-E2BF8F108E7A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TIPO_IDENTIFICACION_TERCERO"
+              DTS:DTSID="{475C6EF4-7BFB-438D-99CE-E52C7A07F818}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NRO_IDENTIFICACION_TERCERO"
+              DTS:DTSID="{9879CACD-2114-4964-A0FD-221DD0582E60}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DIGITO_VERIFICACION"
+              DTS:DTSID="{A5463518-E30F-4FCC-9698-9A48B8D5AA4F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TIPO_MOVIMIENTO_POLIZA"
+              DTS:DTSID="{A6CF1650-DA8C-4266-BFF5-C499D1748644}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AGENTE_LIDER"
+              DTS:DTSID="{EB89E11A-74F7-422E-A9A6-5FA3F64A23E0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AGENTE_CO_CORRETAJE"
+              DTS:DTSID="{87C57D63-E850-46DA-A9A7-1302E62A696D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FECHA_EXPEDICION"
+              DTS:DTSID="{04CD34C2-D305-4B9E-994C-0C31A3B5856C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FECHA_INICIO_POLIZA_CERTIFICADO"
+              DTS:DTSID="{5C67DB84-6535-4D0A-95B3-111B564D30D1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FECHA_FIN_POLIZA_CERTIFICADO"
+              DTS:DTSID="{841542A1-29DA-46EF-BAD6-40DA7BEA370B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FECHA_INICIO_DOCUMENTO_RECIBO"
+              DTS:DTSID="{3D054E6C-AE22-429D-94A3-DA9722EC1F0C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FECHA_FIN_DOCUMENTO_RECIBO"
+              DTS:DTSID="{0BB2AF9F-F01A-476B-ADF3-A5496409CCE3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FECHA_SINIESTRO"
+              DTS:DTSID="{56CF48E7-B30E-4DAD-9764-02C4F3EEE165}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FECHA_MOVIMIENTO_PAGO"
+              DTS:DTSID="{A428EBE3-7130-4F8A-B454-3E0B6C6186E1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NUMERO_SINIESTRO"
+              DTS:DTSID="{A042E9EC-2BAF-4235-97E9-34F769955EED}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TIPO_NOVEDAD"
+              DTS:DTSID="{3C3122EF-4F9D-4275-AB4A-994E264ACBAF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TIPO_RESERVA"
+              DTS:DTSID="{16D96F5B-1F25-46AC-8482-5D997CADA38C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ORDEN_PAGO"
+              DTS:DTSID="{115B8FE7-9DDD-462A-840A-119C2784B6C5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CONCEPTO_PAGO"
+              DTS:DTSID="{F2CBE857-3CFE-4CF8-B968-1577BAFF4A6C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MARCA_CATASTROFICA"
+              DTS:DTSID="{51E58BDD-6637-420E-9D59-20241B4A92D1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MONEDA"
+              DTS:DTSID="{6B7663F2-CA74-489D-8D46-3572FF9E42B6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="VALOR_APUNTE_ABSOLUTO"
+              DTS:DTSID="{4AAB1A23-24ED-4D41-A323-DBAC834C1CE9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FECHA_GENERACION"
+              DTS:DTSID="{2FB2E799-F3CC-43F4-912D-C281ECE235D7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="HORA_GENERACION"
+              DTS:DTSID="{2C519F93-AE25-486D-8C14-C71C502F1930}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PROGRAMA"
+              DTS:DTSID="{4670AB78-D626-4A94-8C07-4BD47460AF12}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="USUARIO"
+              DTS:DTSID="{9BBE524E-7C7F-452B-AF24-B95432D1E31F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MODALIDAD"
+              DTS:DTSID="{92121780-AF8E-4980-925D-4358FF82D334}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cnx_ff_COLReserva_Control]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{AC83D5B4-A2DE-4062-A51A-9DFC529CFC88}"
+      DTS:ObjectName="cnx_ff_COLReserva_Control">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Package::param_directorio_local] + "COLReserva"+ @[User::var_fecha] + @[User::var_hora] + ".csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="G:\Archivos\Middleware\Interfaz\Archivos\Generados\COLReserva.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="interfaz"
+              DTS:DTSID="{3E9563B2-F4CD-446A-9786-289CDA46CB7C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="periodo"
+              DTS:DTSID="{8B9831B7-7E2C-4060-9F00-D042CB5C9C2C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cantidad"
+              DTS:DTSID="{E2C0ED69-2104-4EE1-A721-DA19B95CE939}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{6711D631-C765-4525-BA8F-AB5AA84249D1}"
+      DTS:ObjectName="param_directorio_local">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">G:\Archivos\Middleware\Interfaz\Archivos\Generados\</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{D5B8BE37-87AC-43F2-83D7-ED45D77E6018}"
+      DTS:ObjectName="param_nombre_reservas">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">COLReserva20210801123905.csv</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A81DCCD5-95DD-4EE3-A496-3D67768C6DC9}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_fecha">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{22237B5B-2774-4D4B-8834-CA4D00E73DB7}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_hora">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0B93D9ED-1050-4019-A35C-D322BABB9ADC}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_rutaColReservas_Aws">
+      <DTS:VariableValue
+        DTS:DataType="8">s3://fcs-externalfacing-bucket-production/inbound/GRM/Colombia/COLReserva/inbound/extract/</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5093DD41-1A16-4925-88CD-476BABF6D567}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;G:\\Archivos\\Middleware\\Interfaz\\Archivos\\Generados\\&quot; + &quot;COLReserva&quot;+ @[User::var_fecha] + @[User::var_hora] + &quot;.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_rutaColReservas_Local">
+      <DTS:VariableValue
+        DTS:DataType="8">G:\Archivos\Middleware\Interfaz\Archivos\Generados\COLReserva.csv</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\032 EP Transfer Reserva"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{234DF9A6-0734-4BDD-8262-2664F108C92D}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="032 EP Transfer Reserva"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="Arguments">@[User::var_rutaColReservas_Local]  + " " +   @[User::var_rutaColReservas_Aws]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\Archivos\Middleware\Interfaz\Scripts\_transfer.bat"
+          Arguments="G:\Archivos\Middleware\Interfaz\Archivos\Generados\COLReserva.csv s3://fcs-externalfacing-bucket-production/inbound/GRM/Colombia/COLReserva/inbound/extract/"
+          WorkingDirectory="G:\Archivos\Middleware\Interfaz\Scripts" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\04 SQL Envio Correo y Archivos"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{CC60AFC7-F09C-40BB-96AE-29E7802FBBF9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="04 SQL Envio Correo y Archivos"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="declare     &#xA;     @param_recipients nvarchar(max) = ?&#xA;    , @param_copy_recipients nvarchar(max) = ?&#xA;    , @param_subject nvarchar(max) = 'Middleware: Interfaz Reservas: Envio AWS'&#xA;    , @param_mensaje nvarchar(max) = 'Se ha realizado el envio de los archivos de la interfaz de reservas del mes al bucket del AWS.'&#xA;    , @var_style nvarchar(max)&#xA;    , @var_body nvarchar(max)&#xA;    , @var_mensaje nvarchar(max)&#xA;    , @var_firma nvarchar(max);&#xA;&#xA;set @var_style = '&lt;style type=''text/css''&gt;&#xA;    p {font-family: Calibri, Candara, Segoem Arial, Helvetica, sans-serif; color: #1F497D;}&#xA;    hr {height: 1px; border: 0; border-top: 1px; background-color: #FFC000; padding: 0}      &#xA;    h1 {font-family: Calibri, Arial; color: #1A1446; font-weight: bold; font-size: 20px; margin: 0; line-height: 5px;}&#xA;    h2 {font-family: Calibri, Arial; color: #1A1446; font-weight: normal; font-size: 16px; margin: 0; line-height: 0px;}&#xA;&lt;/style&gt;';&#xA;&#xA;set @var_mensaje = '&lt;p&gt; Buen día,&lt;/br&gt;&lt;/br&gt;' + @param_mensaje + '&lt;/p&gt;';&#xA;set @var_firma = '&lt;p&gt;Cordialmente,&lt;/p&gt;&lt;h1&gt;Equipo DWH&lt;/h1&gt;&lt;h2&gt;Información y Tecnología&lt;/h2&gt;&lt;hr width=&quot;200&quot; align=&quot;left&quot; &gt;&lt;h2&gt;Liberty Seguros&lt;/h2&gt;&lt;h2&gt;Calle 72 # 10- 07, Bogotá, Colombia&lt;/h2&gt;';&#xA;&#xA;set @var_body = concat(@var_mensaje, @var_style, @var_firma)&#xA;&#xA;exec msdb.dbo.sp_send_dbmail&#xA;    @profile_name = 'Liberty'&#xA;    , @recipients = @param_recipients&#xA;    , @copy_recipients = @param_copy_recipients&#xA;    , @subject = @param_subject&#xA;    , @body_format = 'HTML' &#xA;    , @body = @var_body&#xA;    , @importance = 'HIGH'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::param_mailto"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="$Project::param_mailtoc"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\1 SQL Calculo de Variables"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{BCF032A3-048E-4C40-80FC-669795B23C67}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="1 SQL Calculo de Variables"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="select &#xA;    cast(format(getdate(), 'yyyyMMdd') as varchar(8)) as fecha&#xA;    , cast(format(getdate(), 'HHmmss') as varchar(6)) as hora"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::var_fecha" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="1"
+            SQLTask:DtsVariableName="User::var_hora" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\2 DFT Exportar Reserva"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{38FD0A85-6A45-48E0-BC57-A854BF192A1E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="2 DFT Exportar Reserva"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="EN INTERFAZ DWH RESERVA H"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT SISTEMA
+    ,INTERFACE
+    ,PERIODO_CONTABLE
+    ,FECHA_CONTABILIZACION
+    ,COMPANIA
+    ,RAMO_CONTABLE
+    ,SUCURSAL_LIDER
+    ,SUCURSAL_CONTABLE
+    ,UNIDAD_NEGOCIO
+    ,TIPO_DOCUMENTO_CONTABLE
+    ,TIPO_BATCH
+    ,LIBRO
+    ,CUENTA_LOCAL
+    ,SUBCUENTA_LOCAL
+    ,DESCRIPCION_CUENTA_SUBCUENTA
+    ,NATURALEZA_APUNTE_CONTABLE
+    ,RAMO_PRODUCTO_TECNICO
+    ,POLIZA
+    ,CERTIFICADO
+    ,DOCUMENTO_RECIBO
+    ,MARCA_TERCERO_CUENTA_CONTABLE
+    ,TIPO_IDENTIFICACION_TERCERO
+    ,NRO_IDENTIFICACION_TERCERO
+    ,DIGITO_VERIFICACION
+    ,TIPO_MOVIMIENTO_POLIZA
+    ,AGENTE_LIDER
+    ,AGENTE_CO_CORRETAJE
+    ,FECHA_EXPEDICION
+    ,FECHA_INICIO_POLIZA_CERTIFICADO
+    ,FECHA_FIN_POLIZA_CERTIFICADO
+    ,FECHA_INICIO_DOCUMENTO_RECIBO
+    ,FECHA_FIN_DOCUMENTO_RECIBO
+    ,FECHA_SINIESTRO
+    ,FECHA_MOVIMIENTO_PAGO
+    ,NUMERO_SINIESTRO
+    ,TIPO_NOVEDAD
+    ,TIPO_RESERVA
+    ,ORDEN_PAGO
+    ,CONCEPTO_PAGO
+    ,MARCA_CATASTROFICA
+    ,MONEDA
+    ,VALOR_APUNTE_ABSOLUTO
+    ,FECHA_GENERACION
+    ,HORA_GENERACION
+    ,PROGRAMA
+    ,USUARIO
+    ,MODALIDAD
+FROM (
+		select *
+		from liberty.middleware.dwh_reserva_dia
+		union all
+		select *
+		from liberty.middleware.dwh_reserva_amocom_dia
+	) A
+WHERE COMPANIA NOT IN ('2')
+AND TIPO_DOCUMENTO_CONTABLE NOT IN ('YI', 'LJ');</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"Parameter0:Input",{01E44076-1677-4EE2-90EA-D9BCADCC8AB4};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Connections[OleDbConnection]"
+                  connectionManagerID="{256332C2-FCE1-4091-9818-B793EF7ADC6C}:invalid"
+                  connectionManagerRefId="{256332C2-FCE1-4091-9818-B793EF7ADC6C}:invalid"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SISTEMA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[SISTEMA]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SISTEMA]"
+                      name="SISTEMA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[INTERFACE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[INTERFACE]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[INTERFACE]"
+                      name="INTERFACE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[PERIODO_CONTABLE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[PERIODO_CONTABLE]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[PERIODO_CONTABLE]"
+                      name="PERIODO_CONTABLE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_CONTABILIZACION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_CONTABILIZACION]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_CONTABILIZACION]"
+                      name="FECHA_CONTABILIZACION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[COMPANIA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[COMPANIA]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[COMPANIA]"
+                      name="COMPANIA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[RAMO_CONTABLE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[RAMO_CONTABLE]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[RAMO_CONTABLE]"
+                      name="RAMO_CONTABLE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SUCURSAL_LIDER]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[SUCURSAL_LIDER]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SUCURSAL_LIDER]"
+                      name="SUCURSAL_LIDER"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SUCURSAL_CONTABLE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[SUCURSAL_CONTABLE]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SUCURSAL_CONTABLE]"
+                      name="SUCURSAL_CONTABLE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[UNIDAD_NEGOCIO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[UNIDAD_NEGOCIO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[UNIDAD_NEGOCIO]"
+                      name="UNIDAD_NEGOCIO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_DOCUMENTO_CONTABLE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_DOCUMENTO_CONTABLE]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_DOCUMENTO_CONTABLE]"
+                      name="TIPO_DOCUMENTO_CONTABLE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_BATCH]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_BATCH]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_BATCH]"
+                      name="TIPO_BATCH"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[LIBRO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[LIBRO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[LIBRO]"
+                      name="LIBRO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[CUENTA_LOCAL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[CUENTA_LOCAL]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[CUENTA_LOCAL]"
+                      name="CUENTA_LOCAL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SUBCUENTA_LOCAL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[SUBCUENTA_LOCAL]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SUBCUENTA_LOCAL]"
+                      name="SUBCUENTA_LOCAL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[DESCRIPCION_CUENTA_SUBCUENTA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[DESCRIPCION_CUENTA_SUBCUENTA]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[DESCRIPCION_CUENTA_SUBCUENTA]"
+                      name="DESCRIPCION_CUENTA_SUBCUENTA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[NATURALEZA_APUNTE_CONTABLE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[NATURALEZA_APUNTE_CONTABLE]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[NATURALEZA_APUNTE_CONTABLE]"
+                      name="NATURALEZA_APUNTE_CONTABLE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[RAMO_PRODUCTO_TECNICO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[RAMO_PRODUCTO_TECNICO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[RAMO_PRODUCTO_TECNICO]"
+                      name="RAMO_PRODUCTO_TECNICO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[POLIZA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[POLIZA]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[POLIZA]"
+                      name="POLIZA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[CERTIFICADO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[CERTIFICADO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[CERTIFICADO]"
+                      name="CERTIFICADO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[DOCUMENTO_RECIBO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[DOCUMENTO_RECIBO]"
+                      name="DOCUMENTO_RECIBO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MARCA_TERCERO_CUENTA_CONTABLE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[MARCA_TERCERO_CUENTA_CONTABLE]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MARCA_TERCERO_CUENTA_CONTABLE]"
+                      name="MARCA_TERCERO_CUENTA_CONTABLE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_IDENTIFICACION_TERCERO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_IDENTIFICACION_TERCERO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_IDENTIFICACION_TERCERO]"
+                      name="TIPO_IDENTIFICACION_TERCERO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[NRO_IDENTIFICACION_TERCERO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[NRO_IDENTIFICACION_TERCERO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[NRO_IDENTIFICACION_TERCERO]"
+                      name="NRO_IDENTIFICACION_TERCERO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[DIGITO_VERIFICACION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[DIGITO_VERIFICACION]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[DIGITO_VERIFICACION]"
+                      name="DIGITO_VERIFICACION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_MOVIMIENTO_POLIZA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_MOVIMIENTO_POLIZA]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_MOVIMIENTO_POLIZA]"
+                      name="TIPO_MOVIMIENTO_POLIZA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[AGENTE_LIDER]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[AGENTE_LIDER]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[AGENTE_LIDER]"
+                      name="AGENTE_LIDER"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[AGENTE_CO_CORRETAJE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[AGENTE_CO_CORRETAJE]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[AGENTE_CO_CORRETAJE]"
+                      name="AGENTE_CO_CORRETAJE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_EXPEDICION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_EXPEDICION]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_EXPEDICION]"
+                      name="FECHA_EXPEDICION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_INICIO_POLIZA_CERTIFICADO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_INICIO_POLIZA_CERTIFICADO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_INICIO_POLIZA_CERTIFICADO]"
+                      name="FECHA_INICIO_POLIZA_CERTIFICADO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_FIN_POLIZA_CERTIFICADO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_FIN_POLIZA_CERTIFICADO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_FIN_POLIZA_CERTIFICADO]"
+                      name="FECHA_FIN_POLIZA_CERTIFICADO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_INICIO_DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_INICIO_DOCUMENTO_RECIBO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_INICIO_DOCUMENTO_RECIBO]"
+                      name="FECHA_INICIO_DOCUMENTO_RECIBO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_FIN_DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_FIN_DOCUMENTO_RECIBO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_FIN_DOCUMENTO_RECIBO]"
+                      name="FECHA_FIN_DOCUMENTO_RECIBO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_SINIESTRO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_SINIESTRO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_SINIESTRO]"
+                      name="FECHA_SINIESTRO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_MOVIMIENTO_PAGO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_MOVIMIENTO_PAGO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_MOVIMIENTO_PAGO]"
+                      name="FECHA_MOVIMIENTO_PAGO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[NUMERO_SINIESTRO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[NUMERO_SINIESTRO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[NUMERO_SINIESTRO]"
+                      name="NUMERO_SINIESTRO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_NOVEDAD]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_NOVEDAD]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_NOVEDAD]"
+                      name="TIPO_NOVEDAD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_RESERVA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_RESERVA]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_RESERVA]"
+                      name="TIPO_RESERVA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[ORDEN_PAGO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[ORDEN_PAGO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[ORDEN_PAGO]"
+                      name="ORDEN_PAGO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[CONCEPTO_PAGO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[CONCEPTO_PAGO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[CONCEPTO_PAGO]"
+                      name="CONCEPTO_PAGO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MARCA_CATASTROFICA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[MARCA_CATASTROFICA]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MARCA_CATASTROFICA]"
+                      name="MARCA_CATASTROFICA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MONEDA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[MONEDA]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MONEDA]"
+                      name="MONEDA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[VALOR_APUNTE_ABSOLUTO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[VALOR_APUNTE_ABSOLUTO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[VALOR_APUNTE_ABSOLUTO]"
+                      name="VALOR_APUNTE_ABSOLUTO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_GENERACION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_GENERACION]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_GENERACION]"
+                      name="FECHA_GENERACION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[HORA_GENERACION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[HORA_GENERACION]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[HORA_GENERACION]"
+                      name="HORA_GENERACION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[PROGRAMA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[PROGRAMA]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[PROGRAMA]"
+                      name="PROGRAMA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[USUARIO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[USUARIO]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[USUARIO]"
+                      name="USUARIO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MODALIDAD]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[MODALIDAD]"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MODALIDAD]"
+                      name="MODALIDAD"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[SISTEMA]"
+                      dataType="wstr"
+                      length="500"
+                      name="SISTEMA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[INTERFACE]"
+                      dataType="wstr"
+                      length="500"
+                      name="INTERFACE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[PERIODO_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="PERIODO_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_CONTABILIZACION]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_CONTABILIZACION" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[COMPANIA]"
+                      dataType="wstr"
+                      length="500"
+                      name="COMPANIA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[RAMO_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="RAMO_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[SUCURSAL_LIDER]"
+                      dataType="wstr"
+                      length="500"
+                      name="SUCURSAL_LIDER" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[SUCURSAL_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="SUCURSAL_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[UNIDAD_NEGOCIO]"
+                      dataType="wstr"
+                      length="500"
+                      name="UNIDAD_NEGOCIO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_DOCUMENTO_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_DOCUMENTO_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_BATCH]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_BATCH" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[LIBRO]"
+                      dataType="wstr"
+                      length="500"
+                      name="LIBRO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[CUENTA_LOCAL]"
+                      dataType="wstr"
+                      length="500"
+                      name="CUENTA_LOCAL" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[SUBCUENTA_LOCAL]"
+                      dataType="wstr"
+                      length="500"
+                      name="SUBCUENTA_LOCAL" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[DESCRIPCION_CUENTA_SUBCUENTA]"
+                      dataType="wstr"
+                      length="500"
+                      name="DESCRIPCION_CUENTA_SUBCUENTA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[NATURALEZA_APUNTE_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="NATURALEZA_APUNTE_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[RAMO_PRODUCTO_TECNICO]"
+                      dataType="wstr"
+                      length="500"
+                      name="RAMO_PRODUCTO_TECNICO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[POLIZA]"
+                      dataType="wstr"
+                      length="500"
+                      name="POLIZA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[CERTIFICADO]"
+                      dataType="wstr"
+                      length="500"
+                      name="CERTIFICADO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      length="500"
+                      name="DOCUMENTO_RECIBO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[MARCA_TERCERO_CUENTA_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="MARCA_TERCERO_CUENTA_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_IDENTIFICACION_TERCERO]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_IDENTIFICACION_TERCERO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[NRO_IDENTIFICACION_TERCERO]"
+                      dataType="wstr"
+                      length="500"
+                      name="NRO_IDENTIFICACION_TERCERO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[DIGITO_VERIFICACION]"
+                      dataType="wstr"
+                      length="500"
+                      name="DIGITO_VERIFICACION" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_MOVIMIENTO_POLIZA]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_MOVIMIENTO_POLIZA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[AGENTE_LIDER]"
+                      dataType="wstr"
+                      length="500"
+                      name="AGENTE_LIDER" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[AGENTE_CO_CORRETAJE]"
+                      dataType="wstr"
+                      length="500"
+                      name="AGENTE_CO_CORRETAJE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_EXPEDICION]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_EXPEDICION" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_INICIO_POLIZA_CERTIFICADO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_INICIO_POLIZA_CERTIFICADO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_FIN_POLIZA_CERTIFICADO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_FIN_POLIZA_CERTIFICADO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_INICIO_DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_INICIO_DOCUMENTO_RECIBO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_FIN_DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_FIN_DOCUMENTO_RECIBO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_SINIESTRO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_SINIESTRO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_MOVIMIENTO_PAGO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_MOVIMIENTO_PAGO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[NUMERO_SINIESTRO]"
+                      dataType="wstr"
+                      length="500"
+                      name="NUMERO_SINIESTRO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_NOVEDAD]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_NOVEDAD" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[TIPO_RESERVA]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_RESERVA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[ORDEN_PAGO]"
+                      dataType="wstr"
+                      length="500"
+                      name="ORDEN_PAGO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[CONCEPTO_PAGO]"
+                      dataType="wstr"
+                      length="500"
+                      name="CONCEPTO_PAGO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[MARCA_CATASTROFICA]"
+                      dataType="wstr"
+                      length="500"
+                      name="MARCA_CATASTROFICA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[MONEDA]"
+                      dataType="wstr"
+                      length="500"
+                      name="MONEDA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[VALOR_APUNTE_ABSOLUTO]"
+                      dataType="wstr"
+                      length="500"
+                      name="VALOR_APUNTE_ABSOLUTO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[FECHA_GENERACION]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_GENERACION" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[HORA_GENERACION]"
+                      dataType="wstr"
+                      length="500"
+                      name="HORA_GENERACION" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[PROGRAMA]"
+                      dataType="wstr"
+                      length="500"
+                      name="PROGRAMA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[USUARIO]"
+                      dataType="wstr"
+                      length="500"
+                      name="USUARIO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[MODALIDAD]"
+                      dataType="wstr"
+                      length="500"
+                      name="MODALIDAD" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[SISTEMA]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[SISTEMA]"
+                      name="SISTEMA" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[INTERFACE]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[INTERFACE]"
+                      name="INTERFACE" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[PERIODO_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[PERIODO_CONTABLE]"
+                      name="PERIODO_CONTABLE" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_CONTABILIZACION]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_CONTABILIZACION]"
+                      name="FECHA_CONTABILIZACION" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[COMPANIA]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[COMPANIA]"
+                      name="COMPANIA" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[RAMO_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[RAMO_CONTABLE]"
+                      name="RAMO_CONTABLE" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[SUCURSAL_LIDER]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[SUCURSAL_LIDER]"
+                      name="SUCURSAL_LIDER" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[SUCURSAL_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[SUCURSAL_CONTABLE]"
+                      name="SUCURSAL_CONTABLE" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[UNIDAD_NEGOCIO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[UNIDAD_NEGOCIO]"
+                      name="UNIDAD_NEGOCIO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_DOCUMENTO_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_DOCUMENTO_CONTABLE]"
+                      name="TIPO_DOCUMENTO_CONTABLE" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_BATCH]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_BATCH]"
+                      name="TIPO_BATCH" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[LIBRO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[LIBRO]"
+                      name="LIBRO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[CUENTA_LOCAL]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[CUENTA_LOCAL]"
+                      name="CUENTA_LOCAL" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[SUBCUENTA_LOCAL]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[SUBCUENTA_LOCAL]"
+                      name="SUBCUENTA_LOCAL" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[DESCRIPCION_CUENTA_SUBCUENTA]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[DESCRIPCION_CUENTA_SUBCUENTA]"
+                      name="DESCRIPCION_CUENTA_SUBCUENTA" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[NATURALEZA_APUNTE_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[NATURALEZA_APUNTE_CONTABLE]"
+                      name="NATURALEZA_APUNTE_CONTABLE" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[RAMO_PRODUCTO_TECNICO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[RAMO_PRODUCTO_TECNICO]"
+                      name="RAMO_PRODUCTO_TECNICO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[POLIZA]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[POLIZA]"
+                      name="POLIZA" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[CERTIFICADO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[CERTIFICADO]"
+                      name="CERTIFICADO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[DOCUMENTO_RECIBO]"
+                      name="DOCUMENTO_RECIBO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[MARCA_TERCERO_CUENTA_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[MARCA_TERCERO_CUENTA_CONTABLE]"
+                      name="MARCA_TERCERO_CUENTA_CONTABLE" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_IDENTIFICACION_TERCERO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_IDENTIFICACION_TERCERO]"
+                      name="TIPO_IDENTIFICACION_TERCERO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[NRO_IDENTIFICACION_TERCERO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[NRO_IDENTIFICACION_TERCERO]"
+                      name="NRO_IDENTIFICACION_TERCERO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[DIGITO_VERIFICACION]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[DIGITO_VERIFICACION]"
+                      name="DIGITO_VERIFICACION" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_MOVIMIENTO_POLIZA]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_MOVIMIENTO_POLIZA]"
+                      name="TIPO_MOVIMIENTO_POLIZA" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[AGENTE_LIDER]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[AGENTE_LIDER]"
+                      name="AGENTE_LIDER" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[AGENTE_CO_CORRETAJE]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[AGENTE_CO_CORRETAJE]"
+                      name="AGENTE_CO_CORRETAJE" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_EXPEDICION]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_EXPEDICION]"
+                      name="FECHA_EXPEDICION" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_INICIO_POLIZA_CERTIFICADO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_INICIO_POLIZA_CERTIFICADO]"
+                      name="FECHA_INICIO_POLIZA_CERTIFICADO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_FIN_POLIZA_CERTIFICADO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_FIN_POLIZA_CERTIFICADO]"
+                      name="FECHA_FIN_POLIZA_CERTIFICADO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_INICIO_DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_INICIO_DOCUMENTO_RECIBO]"
+                      name="FECHA_INICIO_DOCUMENTO_RECIBO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_FIN_DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_FIN_DOCUMENTO_RECIBO]"
+                      name="FECHA_FIN_DOCUMENTO_RECIBO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_SINIESTRO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_SINIESTRO]"
+                      name="FECHA_SINIESTRO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_MOVIMIENTO_PAGO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_MOVIMIENTO_PAGO]"
+                      name="FECHA_MOVIMIENTO_PAGO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[NUMERO_SINIESTRO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[NUMERO_SINIESTRO]"
+                      name="NUMERO_SINIESTRO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_NOVEDAD]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_NOVEDAD]"
+                      name="TIPO_NOVEDAD" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_RESERVA]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[TIPO_RESERVA]"
+                      name="TIPO_RESERVA" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[ORDEN_PAGO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[ORDEN_PAGO]"
+                      name="ORDEN_PAGO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[CONCEPTO_PAGO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[CONCEPTO_PAGO]"
+                      name="CONCEPTO_PAGO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[MARCA_CATASTROFICA]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[MARCA_CATASTROFICA]"
+                      name="MARCA_CATASTROFICA" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[MONEDA]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[MONEDA]"
+                      name="MONEDA" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[VALOR_APUNTE_ABSOLUTO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[VALOR_APUNTE_ABSOLUTO]"
+                      name="VALOR_APUNTE_ABSOLUTO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_GENERACION]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[FECHA_GENERACION]"
+                      name="FECHA_GENERACION" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[HORA_GENERACION]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[HORA_GENERACION]"
+                      name="HORA_GENERACION" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[PROGRAMA]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[PROGRAMA]"
+                      name="PROGRAMA" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[USUARIO]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[USUARIO]"
+                      name="USUARIO" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[MODALIDAD]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[MODALIDAD]"
+                      name="MODALIDAD" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="1033"
+              name="SA FFD COLRESERVA"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[cnx_ff_COLReserva]"
+                  connectionManagerRefId="Package.ConnectionManagers[cnx_ff_COLReserva]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[SISTEMA]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="SISTEMA"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[SISTEMA]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SISTEMA]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[INTERFACE]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="INTERFACE"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[INTERFACE]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[INTERFACE]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[PERIODO_CONTABLE]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="PERIODO_CONTABLE"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CONTABLE]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[PERIODO_CONTABLE]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[FECHA_CONTABILIZACION]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="FECHA_CONTABILIZACION"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_CONTABILIZACION]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_CONTABILIZACION]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[COMPANIA]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="COMPANIA"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[COMPANIA]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[COMPANIA]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[RAMO_CONTABLE]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="RAMO_CONTABLE"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[RAMO_CONTABLE]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[RAMO_CONTABLE]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[SUCURSAL_LIDER]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="SUCURSAL_LIDER"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[SUCURSAL_LIDER]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SUCURSAL_LIDER]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[SUCURSAL_CONTABLE]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="SUCURSAL_CONTABLE"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[SUCURSAL_CONTABLE]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SUCURSAL_CONTABLE]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[UNIDAD_NEGOCIO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="UNIDAD_NEGOCIO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[UNIDAD_NEGOCIO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[UNIDAD_NEGOCIO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[TIPO_DOCUMENTO_CONTABLE]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="TIPO_DOCUMENTO_CONTABLE"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_DOCUMENTO_CONTABLE]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_DOCUMENTO_CONTABLE]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[TIPO_BATCH]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="TIPO_BATCH"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_BATCH]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_BATCH]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[LIBRO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="LIBRO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[LIBRO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[LIBRO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[CUENTA_LOCAL]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="CUENTA_LOCAL"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[CUENTA_LOCAL]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[CUENTA_LOCAL]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[SUBCUENTA_LOCAL]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="SUBCUENTA_LOCAL"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[SUBCUENTA_LOCAL]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[SUBCUENTA_LOCAL]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[DESCRIPCION_CUENTA_SUBCUENTA]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="DESCRIPCION_CUENTA_SUBCUENTA"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[DESCRIPCION_CUENTA_SUBCUENTA]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[DESCRIPCION_CUENTA_SUBCUENTA]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[NATURALEZA_APUNTE_CONTABLE]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="NATURALEZA_APUNTE_CONTABLE"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[NATURALEZA_APUNTE_CONTABLE]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[NATURALEZA_APUNTE_CONTABLE]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[RAMO_PRODUCTO_TECNICO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="RAMO_PRODUCTO_TECNICO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[RAMO_PRODUCTO_TECNICO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[RAMO_PRODUCTO_TECNICO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[POLIZA]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="POLIZA"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[POLIZA]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[POLIZA]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[CERTIFICADO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="CERTIFICADO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[CERTIFICADO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[CERTIFICADO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[DOCUMENTO_RECIBO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="DOCUMENTO_RECIBO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[DOCUMENTO_RECIBO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[DOCUMENTO_RECIBO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[MARCA_TERCERO_CUENTA_CONTABLE]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="MARCA_TERCERO_CUENTA_CONTABLE"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[MARCA_TERCERO_CUENTA_CONTABLE]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MARCA_TERCERO_CUENTA_CONTABLE]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[TIPO_IDENTIFICACION_TERCERO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="TIPO_IDENTIFICACION_TERCERO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_IDENTIFICACION_TERCERO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_IDENTIFICACION_TERCERO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[NRO_IDENTIFICACION_TERCERO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="NRO_IDENTIFICACION_TERCERO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[NRO_IDENTIFICACION_TERCERO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[NRO_IDENTIFICACION_TERCERO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[DIGITO_VERIFICACION]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="DIGITO_VERIFICACION"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[DIGITO_VERIFICACION]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[DIGITO_VERIFICACION]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[TIPO_MOVIMIENTO_POLIZA]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="TIPO_MOVIMIENTO_POLIZA"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_MOVIMIENTO_POLIZA]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_MOVIMIENTO_POLIZA]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[AGENTE_LIDER]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="AGENTE_LIDER"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[AGENTE_LIDER]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[AGENTE_LIDER]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[AGENTE_CO_CORRETAJE]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="AGENTE_CO_CORRETAJE"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[AGENTE_CO_CORRETAJE]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[AGENTE_CO_CORRETAJE]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[FECHA_EXPEDICION]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="FECHA_EXPEDICION"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_EXPEDICION]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_EXPEDICION]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[FECHA_INICIO_POLIZA_CERTIFICADO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="FECHA_INICIO_POLIZA_CERTIFICADO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_INICIO_POLIZA_CERTIFICADO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_INICIO_POLIZA_CERTIFICADO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[FECHA_FIN_POLIZA_CERTIFICADO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="FECHA_FIN_POLIZA_CERTIFICADO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_FIN_POLIZA_CERTIFICADO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_FIN_POLIZA_CERTIFICADO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[FECHA_INICIO_DOCUMENTO_RECIBO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="FECHA_INICIO_DOCUMENTO_RECIBO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_INICIO_DOCUMENTO_RECIBO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_INICIO_DOCUMENTO_RECIBO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[FECHA_FIN_DOCUMENTO_RECIBO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="FECHA_FIN_DOCUMENTO_RECIBO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_FIN_DOCUMENTO_RECIBO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_FIN_DOCUMENTO_RECIBO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[FECHA_SINIESTRO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="FECHA_SINIESTRO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_SINIESTRO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_SINIESTRO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[FECHA_MOVIMIENTO_PAGO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="FECHA_MOVIMIENTO_PAGO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_MOVIMIENTO_PAGO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_MOVIMIENTO_PAGO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[NUMERO_SINIESTRO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="NUMERO_SINIESTRO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[NUMERO_SINIESTRO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[NUMERO_SINIESTRO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[TIPO_NOVEDAD]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="TIPO_NOVEDAD"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_NOVEDAD]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_NOVEDAD]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[TIPO_RESERVA]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="TIPO_RESERVA"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_RESERVA]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[TIPO_RESERVA]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[ORDEN_PAGO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="ORDEN_PAGO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[ORDEN_PAGO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[ORDEN_PAGO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[CONCEPTO_PAGO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="CONCEPTO_PAGO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[CONCEPTO_PAGO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[CONCEPTO_PAGO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[MARCA_CATASTROFICA]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="MARCA_CATASTROFICA"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[MARCA_CATASTROFICA]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MARCA_CATASTROFICA]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[MONEDA]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="MONEDA"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[MONEDA]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MONEDA]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[VALOR_APUNTE_ABSOLUTO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="VALOR_APUNTE_ABSOLUTO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[VALOR_APUNTE_ABSOLUTO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[VALOR_APUNTE_ABSOLUTO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[FECHA_GENERACION]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="FECHA_GENERACION"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_GENERACION]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[FECHA_GENERACION]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[HORA_GENERACION]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="HORA_GENERACION"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[HORA_GENERACION]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[HORA_GENERACION]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[PROGRAMA]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="PROGRAMA"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[PROGRAMA]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[PROGRAMA]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[USUARIO]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="USUARIO"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[USUARIO]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[USUARIO]" />
+                    <inputColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[MODALIDAD]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="MODALIDAD"
+                      externalMetadataColumnId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[MODALIDAD]"
+                      lineageId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[MODALIDAD]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[SISTEMA]"
+                      dataType="wstr"
+                      length="500"
+                      name="SISTEMA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[INTERFACE]"
+                      dataType="wstr"
+                      length="500"
+                      name="INTERFACE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="PERIODO_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_CONTABILIZACION]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_CONTABILIZACION" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[COMPANIA]"
+                      dataType="wstr"
+                      length="500"
+                      name="COMPANIA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[RAMO_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="RAMO_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[SUCURSAL_LIDER]"
+                      dataType="wstr"
+                      length="500"
+                      name="SUCURSAL_LIDER" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[SUCURSAL_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="SUCURSAL_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[UNIDAD_NEGOCIO]"
+                      dataType="wstr"
+                      length="500"
+                      name="UNIDAD_NEGOCIO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_DOCUMENTO_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_DOCUMENTO_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_BATCH]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_BATCH" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[LIBRO]"
+                      dataType="wstr"
+                      length="500"
+                      name="LIBRO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[CUENTA_LOCAL]"
+                      dataType="wstr"
+                      length="500"
+                      name="CUENTA_LOCAL" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[SUBCUENTA_LOCAL]"
+                      dataType="wstr"
+                      length="500"
+                      name="SUBCUENTA_LOCAL" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[DESCRIPCION_CUENTA_SUBCUENTA]"
+                      dataType="wstr"
+                      length="500"
+                      name="DESCRIPCION_CUENTA_SUBCUENTA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[NATURALEZA_APUNTE_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="NATURALEZA_APUNTE_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[RAMO_PRODUCTO_TECNICO]"
+                      dataType="wstr"
+                      length="500"
+                      name="RAMO_PRODUCTO_TECNICO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[POLIZA]"
+                      dataType="wstr"
+                      length="500"
+                      name="POLIZA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[CERTIFICADO]"
+                      dataType="wstr"
+                      length="500"
+                      name="CERTIFICADO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      length="500"
+                      name="DOCUMENTO_RECIBO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[MARCA_TERCERO_CUENTA_CONTABLE]"
+                      dataType="wstr"
+                      length="500"
+                      name="MARCA_TERCERO_CUENTA_CONTABLE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_IDENTIFICACION_TERCERO]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_IDENTIFICACION_TERCERO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[NRO_IDENTIFICACION_TERCERO]"
+                      dataType="wstr"
+                      length="500"
+                      name="NRO_IDENTIFICACION_TERCERO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[DIGITO_VERIFICACION]"
+                      dataType="wstr"
+                      length="500"
+                      name="DIGITO_VERIFICACION" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_MOVIMIENTO_POLIZA]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_MOVIMIENTO_POLIZA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[AGENTE_LIDER]"
+                      dataType="wstr"
+                      length="500"
+                      name="AGENTE_LIDER" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[AGENTE_CO_CORRETAJE]"
+                      dataType="wstr"
+                      length="500"
+                      name="AGENTE_CO_CORRETAJE" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_EXPEDICION]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_EXPEDICION" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_INICIO_POLIZA_CERTIFICADO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_INICIO_POLIZA_CERTIFICADO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_FIN_POLIZA_CERTIFICADO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_FIN_POLIZA_CERTIFICADO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_INICIO_DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_INICIO_DOCUMENTO_RECIBO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_FIN_DOCUMENTO_RECIBO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_FIN_DOCUMENTO_RECIBO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_SINIESTRO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_SINIESTRO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_MOVIMIENTO_PAGO]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_MOVIMIENTO_PAGO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[NUMERO_SINIESTRO]"
+                      dataType="wstr"
+                      length="500"
+                      name="NUMERO_SINIESTRO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_NOVEDAD]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_NOVEDAD" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[TIPO_RESERVA]"
+                      dataType="wstr"
+                      length="500"
+                      name="TIPO_RESERVA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[ORDEN_PAGO]"
+                      dataType="wstr"
+                      length="500"
+                      name="ORDEN_PAGO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[CONCEPTO_PAGO]"
+                      dataType="wstr"
+                      length="500"
+                      name="CONCEPTO_PAGO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[MARCA_CATASTROFICA]"
+                      dataType="wstr"
+                      length="500"
+                      name="MARCA_CATASTROFICA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[MONEDA]"
+                      dataType="wstr"
+                      length="500"
+                      name="MONEDA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[VALOR_APUNTE_ABSOLUTO]"
+                      dataType="wstr"
+                      length="500"
+                      name="VALOR_APUNTE_ABSOLUTO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[FECHA_GENERACION]"
+                      dataType="wstr"
+                      length="500"
+                      name="FECHA_GENERACION" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[HORA_GENERACION]"
+                      dataType="wstr"
+                      length="500"
+                      name="HORA_GENERACION" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[PROGRAMA]"
+                      dataType="wstr"
+                      length="500"
+                      name="PROGRAMA" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[USUARIO]"
+                      dataType="wstr"
+                      length="500"
+                      name="USUARIO" />
+                    <externalMetadataColumn
+                      refId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[MODALIDAD]"
+                      dataType="wstr"
+                      length="500"
+                      name="MODALIDAD" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\2 DFT Exportar Reserva.Paths[OLE DB Source Output]"
+              endId="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA.Inputs[Flat File Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\3 DFT Reserva Registro Contol"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{C1B19FB3-C1BE-4478-A40B-74E65928BEE1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="3 DFT Reserva Registro Contol"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="INTERFAZ DWH RESERVA H"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select cast('COLReserva' as nvarchar(500)) as interfaz
+    ,cast(periodo_contable as nvarchar(500)) as periodo
+    ,cast(count(*) as nvarchar(500)) as cantidad 
+from (
+		select *
+		from liberty.middleware.dwh_reserva_dia
+		union all
+		select *
+		from liberty.middleware.dwh_reserva_amocom_dia
+	) c
+where compania not in ('2')
+and tipo_documento_contable not in ('YI', 'LJ')
+group by periodo_contable;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"Parameter0:Input",{01E44076-1677-4EE2-90EA-D9BCADCC8AB4};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Connections[OleDbConnection]"
+                  connectionManagerID="{256332C2-FCE1-4091-9818-B793EF7ADC6C}:invalid"
+                  connectionManagerRefId="{256332C2-FCE1-4091-9818-B793EF7ADC6C}:invalid"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[interfaz]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[interfaz]"
+                      length="500"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[interfaz]"
+                      name="interfaz"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[periodo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[periodo]"
+                      length="500"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[periodo]"
+                      name="periodo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[cantidad]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[cantidad]"
+                      length="500"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[cantidad]"
+                      name="cantidad"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[interfaz]"
+                      dataType="wstr"
+                      length="500"
+                      name="interfaz" />
+                    <externalMetadataColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[periodo]"
+                      dataType="wstr"
+                      length="500"
+                      name="periodo" />
+                    <externalMetadataColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].ExternalColumns[cantidad]"
+                      dataType="wstr"
+                      length="500"
+                      name="cantidad" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[interfaz]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[interfaz]"
+                      name="interfaz" />
+                    <outputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[periodo]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[periodo]"
+                      name="periodo" />
+                    <outputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[cantidad]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[cantidad]"
+                      name="cantidad" />
+                    <outputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="1033"
+              name="SA FFD COLRESERVA"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">false</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[cnx_ff_COLReserva_Control]"
+                  connectionManagerRefId="Package.ConnectionManagers[cnx_ff_COLReserva_Control]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[interfaz]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="interfaz"
+                      externalMetadataColumnId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[interfaz]"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[interfaz]" />
+                    <inputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[periodo]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="periodo"
+                      externalMetadataColumnId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[periodo]"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[periodo]" />
+                    <inputColumn
+                      refId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input].Columns[cantidad]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="cantidad"
+                      externalMetadataColumnId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[cantidad]"
+                      lineageId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output].Columns[cantidad]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[interfaz]"
+                      dataType="wstr"
+                      length="500"
+                      name="interfaz" />
+                    <externalMetadataColumn
+                      refId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[periodo]"
+                      dataType="wstr"
+                      length="500"
+                      name="periodo" />
+                    <externalMetadataColumn
+                      refId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input].ExternalColumns[cantidad]"
+                      dataType="wstr"
+                      length="500"
+                      name="cantidad" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\3 DFT Reserva Registro Contol.Paths[OLE DB Source Output]"
+              endId="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA.Inputs[Flat File Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{2E5C88AE-3932-46D2-B276-067511D8B057}"
+      DTS:From="Package\1 SQL Calculo de Variables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\2 DFT Exportar Reserva" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{AC4CC73F-AB77-417A-8850-EB2A5FF2ADEF}"
+      DTS:From="Package\2 DFT Exportar Reserva"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\3 DFT Reserva Registro Contol" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{045FA82F-F26C-46BD-8F4E-4DEB57243F0C}"
+      DTS:From="Package\3 DFT Reserva Registro Contol"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\032 EP Transfer Reserva" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{26A57641-2237-4733-8885-63953C5381A7}"
+      DTS:From="Package\032 EP Transfer Reserva"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\04 SQL Envio Correo y Archivos" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="195,42"
+          Id="Package\032 EP Transfer Reserva"
+          TopLeft="155,263" />
+        <NodeLayout
+          Size="228,42"
+          Id="Package\04 SQL Envio Correo y Archivos"
+          TopLeft="176,341" />
+        <NodeLayout
+          Size="205,42"
+          Id="Package\1 SQL Calculo de Variables"
+          TopLeft="134,20" />
+        <NodeLayout
+          Size="191,42"
+          Id="Package\2 DFT Exportar Reserva"
+          TopLeft="128,99" />
+        <NodeLayout
+          Size="223,42"
+          Id="Package\3 DFT Reserva Registro Contol"
+          TopLeft="135,178" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="236.5,62">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-13,37"
+              Start="0,0"
+              End="-13,29.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.5"
+                    Point2="0,18.5"
+                    Point3="-4,18.5" />
+                  <mssgle:LineSegment
+                    End="-9,18.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-9,18.5"
+                    Point2="-13,18.5"
+                    Point3="-13,22.5" />
+                  <mssgle:LineSegment
+                    End="-13,29.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="223.5,141">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="23,37"
+              Start="0,0"
+              End="23,29.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.5"
+                    Point2="0,18.5"
+                    Point3="4,18.5" />
+                  <mssgle:LineSegment
+                    End="19,18.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19,18.5"
+                    Point2="23,18.5"
+                    Point3="23,22.5" />
+                  <mssgle:LineSegment
+                    End="23,29.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="249.5,220">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43"
+              Start="0,0"
+              End="0,35.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="252.5,305">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="37.5,36"
+              Start="0,0"
+              End="37.5,28.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14"
+                    Point2="0,18"
+                    Point3="4,18" />
+                  <mssgle:LineSegment
+                    End="33.5,18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="33.5,18"
+                    Point2="37.5,18"
+                    Point3="37.5,22" />
+                  <mssgle:LineSegment
+                    End="37.5,28.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\2 DFT Exportar Reserva">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="180,41.6"
+          Id="Package\2 DFT Exportar Reserva\SA FFD COLRESERVA"
+          TopLeft="5.50000000000001,107.5" />
+        <NodeLayout
+          Size="228,41.6"
+          Id="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H"
+          TopLeft="5.50000000000001,5.5" />
+        <EdgeLayout
+          Id="Package\2 DFT Exportar Reserva.Paths[OLE DB Source Output]"
+          TopLeft="119.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-24,60"
+              Start="0,0"
+              End="-24,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-20,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-20,30"
+                    Point2="-24,30"
+                    Point3="-24,34" />
+                  <mssgle:LineSegment
+                    End="-24,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\2 DFT Exportar Reserva\EN INTERFAZ DWH RESERVA H">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\3 DFT Reserva Registro Contol">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="180,41.6"
+          Id="Package\3 DFT Reserva Registro Contol\SA FFD COLRESERVA"
+          TopLeft="5.50000000000001,107.5" />
+        <NodeLayout
+          Size="212,41.6"
+          Id="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H"
+          TopLeft="5.50000000000001,4.5" />
+        <EdgeLayout
+          Id="Package\3 DFT Reserva Registro Contol.Paths[OLE DB Source Output]"
+          TopLeft="111.5,46.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-16,61"
+              Start="0,0"
+              End="-16,53.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.5"
+                    Point2="0,30.5"
+                    Point3="-4,30.5" />
+                  <mssgle:LineSegment
+                    End="-12,30.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-12,30.5"
+                    Point2="-16,30.5"
+                    Point3="-16,34.5" />
+                  <mssgle:LineSegment
+                    End="-16,53.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\3 DFT Reserva Registro Contol\INTERFAZ DWH RESERVA H">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

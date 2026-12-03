@@ -1,0 +1,10 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="corshftanltc-dprogramp.hdicolombia.com.co.liberty_wh_user1"
+  DTS:DTSID="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}"
+  DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="server=corshftanltc-dprogramp.hdicolombia.com.co;uid=liberty_wh_user;Dsn=CDP_HDI_PROD;db=stg_liberty;port=9519;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

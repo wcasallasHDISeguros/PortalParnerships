@@ -1,0 +1,16 @@
+# Cache de Visual Studio
+*.vs/
+
+# Archivos compilados
+[Bb]in/
+[Oo]bj/
+*.ispac
+
+# Configuraciones locales
+*.user
+*.suo
+
+# Archivos temporales
+*.tmp
+*.log
+*.bak

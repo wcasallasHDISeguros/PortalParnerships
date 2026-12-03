@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="cnx_amazon_s3"
+  DTS:DTSID="{C9832C20-4589-4A52-BA30-05C470C49905}"
+  DTS:CreationName="ZS-AWS-STORAGE">
+  <DTS:ObjectData>
+    <ConnectionManager
+      ConnectionString="AccessKey=AKIAZDYTOC4KRREJJRUX;UseHttp=False;Region=us-east-1;ServiceUrl=;ProxyHost=;ProxyPort=80;ProxyUserId=;ServiceType=S3;Encrypt=False;EncryptionAlgorithm=Notset;EncryptionKeyFile=;CredentialType=InstanceDefault;IsLocal=False;UseRegionSpecificEndpoint=False;MaxUploadSpeedKbps=0;DisableProxyAutoDetect=False;UseAcceleratedEndPoint=False;UseDualStackEndPoint=False;ForcePathStyle=False;"
+      Timeout="60"
+      RetryInterval="10"
+      MaxRetryOnError="3"
+      MaxParallelThreads="8"
+      ProgressUpdateInterval="4096"
+      ConnectByProxy="False" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

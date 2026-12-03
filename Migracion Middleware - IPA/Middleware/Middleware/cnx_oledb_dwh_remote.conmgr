@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="cnx_oledb_dwh_remote"
+  DTS:DTSID="{0914C2A6-4498-43A7-9B2E-B28B005D5742}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=COBOGDWH01;Initial Catalog=SSISDB;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-{0914C2A6-4498-43A7-9B2E-B28B005D5742}cnx_oledb_dwh_remote;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

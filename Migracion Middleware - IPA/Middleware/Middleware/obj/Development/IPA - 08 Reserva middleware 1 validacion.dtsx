@@ -1,0 +1,1489 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/30/2021 5:56:16 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="COAWSPRODSQL04"
+  DTS:CreatorName="LM\n0345595"
+  DTS:DTSID="{D1745A7E-FD2A-43EB-A166-3AAD21360959}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Reserva middleware 1 validacion"
+  DTS:PackageType="5"
+  DTS:VersionBuild="37"
+  DTS:VersionGUID="{5FE54D7F-B1A8-4F3B-BF34-5D7E15EB1C14}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cnx_ff_csv_reserva_dia]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{BF739B5B-4526-4861-BA4B-0967CE28ADF2}"
+      DTS:ObjectName="cnx_ff_csv_reserva_dia">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::var_path_validacion] + "csv_reserva_dia.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="9226"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="G:\Archivos\Middleware\Interfaz\Archivos\Validacion Reserva\csv_reserva_dia.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sistema"
+              DTS:DTSID="{A1CE779E-1DE4-469F-AD08-FB2ED6D5DA22}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="interface"
+              DTS:DTSID="{244AAF6F-FD73-4405-B21C-7D9CC9F4F29F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="periodo_contable"
+              DTS:DTSID="{0E835B67-324B-46A1-AF2E-B54357AA72C6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="fecha_contabilizacion"
+              DTS:DTSID="{0EC74547-366D-4DF4-8345-3F52FE2CF3D2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="compania"
+              DTS:DTSID="{94625700-A8FB-4D58-853D-AB2C0B314E57}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ramo_contable"
+              DTS:DTSID="{36EA87ED-5880-4C0A-B629-B4F651732728}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sucursal_lider"
+              DTS:DTSID="{A9245140-31FF-4EF0-8FBD-D425ADAB07C9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sucursal_contable"
+              DTS:DTSID="{6F42DAE2-9628-4C75-B0E6-427B461D5EA1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="unidad_negocio"
+              DTS:DTSID="{EC58575F-084D-4E1E-8450-5DB39B6AA302}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="libro"
+              DTS:DTSID="{99C4053B-A58E-470A-A780-BA410307C28E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cuenta_local"
+              DTS:DTSID="{2D65B759-B284-455F-B7D0-11A8FDAE2FCF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="subcuenta_local"
+              DTS:DTSID="{F33CE3CF-3F56-4D8C-8E11-E7C011486A4D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="naturaleza_apunte_contable"
+              DTS:DTSID="{75BDB3C9-72EB-45F2-807A-72C7E012C606}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ramo_producto_tecnico"
+              DTS:DTSID="{E5D655C0-DFB5-4EE7-A3B0-B4B13D34EE0A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="fecha_siniestro"
+              DTS:DTSID="{6A07626F-2594-4C81-88BD-3E9409A99DA7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="131"
+              DTS:DataPrecision="38"
+              DTS:DataScale="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="valor_apunte_absoluto"
+              DTS:DTSID="{80FB2C39-9A43-4B5B-9D1D-5FEAF8EAC5F1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="modalidad"
+              DTS:DTSID="{0AB2B7CC-FCC3-4E0A-8FC9-483066A1683C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="programa"
+              DTS:DTSID="{F495CEFD-9015-469D-A1E5-DA8FAA7128D1}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cnx_ff_validacion_reserva]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{A9AB4023-10E3-4C18-AB99-E89FF53DF7AD}"
+      DTS:ObjectName="cnx_ff_validacion_reserva">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="G:\Archivos\Middleware\Interfaz\Archivos\Validacion Reserva\csv_reserva_dia.zip" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8D9CA121-5D9D-4CD6-8751-2512F01E56EA}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::param_path_out] + &quot;Validacion Reserva&quot; + &quot;\\&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="var_path_validacion">
+      <DTS:VariableValue
+        DTS:DataType="8">G:\Archivos\Middleware\Interfaz\Archivos\Validacion Reserva\</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\1 Carga la interfaz de reserva a formato GL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{0C65284F-F3D7-4FF3-A2C8-575C7161CC84}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="1 Carga la interfaz de reserva a formato GL"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="/*-----------------------------------------------------------------&#xA;2024/05/14 &#xA;Paso a l procedimiento PRO_INTEFAZ_GL_MIDDLEWARE&#xA;&#xA;1.01. Carga la interfaz de reserva a formato GL&#xA;into #base_reserva&#xA;from liberty.reservas.interfaz_gl_middleware&#xA;-----------------------------------------------------------------*/&#xA;&#xA;/*-----------------------------------------------------------------&#xA;1.02 Trunca e Inserta en la tabla del Middlware dwh del periodo&#xA;truncate table liberty.middleware.dwh_reserva_dia&#xA;;&#xA;&#xA;insert into liberty.middleware.dwh_reserva_dia (&#xA;-----------------------------------------------------------------*/&#xA;/*-----------------------------------------------------------------&#xA;1.03 Guarda Historia &#xA;insert into liberty.middleware.dwh_reserva_h (&#xA;-----------------------------------------------------------------*/&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\2 Archivos Validacion"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{7aee1240-7eba-4602-b7d6-84b25d0c6bd8}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="2 Archivos Validacion"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\2 Archivos Validacion\Archivo Validacion Reserva"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="9226"
+              name="Archivo Validacion Reserva"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[cnx_ff_csv_reserva_dia]"
+                  connectionManagerRefId="Package.ConnectionManagers[cnx_ff_csv_reserva_dia]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[sistema]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="sistema"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[sistema]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[sistema]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[interface]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="interface"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[interface]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[interface]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[periodo_contable]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="periodo_contable"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[periodo_contable]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[periodo_contable]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[fecha_contabilizacion]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="fecha_contabilizacion"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[fecha_contabilizacion]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[fecha_contabilizacion]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[compania]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="compania"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[compania]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[compania]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[ramo_contable]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="ramo_contable"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[ramo_contable]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[ramo_contable]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[sucursal_lider]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="sucursal_lider"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[sucursal_lider]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[sucursal_lider]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[sucursal_contable]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="sucursal_contable"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[sucursal_contable]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[sucursal_contable]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[unidad_negocio]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="unidad_negocio"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[unidad_negocio]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[unidad_negocio]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[libro]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="libro"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[libro]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[libro]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[cuenta_local]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="cuenta_local"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[cuenta_local]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[cuenta_local]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[subcuenta_local]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="subcuenta_local"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[subcuenta_local]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[subcuenta_local]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[naturaleza_apunte_contable]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="naturaleza_apunte_contable"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[naturaleza_apunte_contable]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[naturaleza_apunte_contable]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[ramo_producto_tecnico]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="ramo_producto_tecnico"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[ramo_producto_tecnico]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[ramo_producto_tecnico]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[fecha_siniestro]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="fecha_siniestro"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[fecha_siniestro]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[fecha_siniestro]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[valor_apunte_absoluto]"
+                      cachedDataType="numeric"
+                      cachedName="valor_apunte_absoluto"
+                      cachedPrecision="38"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[valor_apunte_absoluto]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[valor_apunte_absoluto]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[modalidad]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="modalidad"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[modalidad]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[modalidad]" />
+                    <inputColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].Columns[programa]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="programa"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[programa]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[programa]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[sistema]"
+                      dataType="wstr"
+                      length="500"
+                      name="sistema" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[interface]"
+                      dataType="wstr"
+                      length="500"
+                      name="interface" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[periodo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="periodo_contable" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[fecha_contabilizacion]"
+                      dataType="wstr"
+                      length="500"
+                      name="fecha_contabilizacion" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[compania]"
+                      dataType="wstr"
+                      length="500"
+                      name="compania" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[ramo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="ramo_contable" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[sucursal_lider]"
+                      dataType="wstr"
+                      length="500"
+                      name="sucursal_lider" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[sucursal_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="sucursal_contable" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[unidad_negocio]"
+                      dataType="wstr"
+                      length="500"
+                      name="unidad_negocio" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[libro]"
+                      dataType="wstr"
+                      length="500"
+                      name="libro" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[cuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      name="cuenta_local" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[subcuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      name="subcuenta_local" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[naturaleza_apunte_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="naturaleza_apunte_contable" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[ramo_producto_tecnico]"
+                      dataType="wstr"
+                      length="500"
+                      name="ramo_producto_tecnico" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[fecha_siniestro]"
+                      dataType="wstr"
+                      length="500"
+                      name="fecha_siniestro" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[valor_apunte_absoluto]"
+                      dataType="numeric"
+                      name="valor_apunte_absoluto"
+                      precision="38"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[modalidad]"
+                      dataType="wstr"
+                      length="500"
+                      name="modalidad" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input].ExternalColumns[programa]"
+                      dataType="wstr"
+                      length="500"
+                      name="programa" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\2 Archivos Validacion\Validacion Reserva"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Validacion Reserva"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select sistema
+	,interface
+	,periodo_contable
+	,fecha_contabilizacion
+	,compania
+	,ramo_contable
+	,sucursal_lider
+	,sucursal_contable
+	,unidad_negocio
+	,libro
+	,cuenta_local
+	,subcuenta_local
+	,naturaleza_apunte_contable
+	,ramo_producto_tecnico
+	,fecha_siniestro
+	,sum(cast(valor_apunte_absoluto as numeric(18,2))) as valor_apunte_absoluto
+	,modalidad
+	,programa
+from liberty.middleware.dwh_reserva_dia
+group by sistema
+	,interface
+	,periodo_contable
+	,fecha_contabilizacion
+	,compania
+	,ramo_contable
+	,sucursal_lider
+	,sucursal_contable
+	,unidad_negocio
+	,libro
+	,cuenta_local
+	,subcuenta_local
+	,naturaleza_apunte_contable
+	,ramo_producto_tecnico
+	,fecha_siniestro
+	,modalidad
+	,programa
+
+union all
+
+select sistema
+	,interface
+	,periodo_contable
+	,fecha_contabilizacion
+	,compania
+	,ramo_contable
+	,sucursal_lider
+	,sucursal_contable
+	,unidad_negocio
+	,libro
+	,cuenta_local
+	,subcuenta_local
+	,naturaleza_apunte_contable
+	,ramo_producto_tecnico
+	,fecha_siniestro
+	,sum(cast(valor_apunte_absoluto as numeric(18,2))) as valor_apunte_absoluto
+	,modalidad
+	,programa
+from liberty.middleware.dwh_reserva_amocom_dia
+group by sistema
+	,interface
+	,periodo_contable
+	,fecha_contabilizacion
+	,compania
+	,ramo_contable
+	,sucursal_lider
+	,sucursal_contable
+	,unidad_negocio
+	,libro
+	,cuenta_local
+	,subcuenta_local
+	,naturaleza_apunte_contable
+	,ramo_producto_tecnico
+	,fecha_siniestro
+	,modalidad
+	,programa</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\2 Archivos Validacion\Validacion Reserva.Connections[OleDbConnection]"
+                  connectionManagerID="{256332C2-FCE1-4091-9818-B793EF7ADC6C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cnx_oledb_dwh]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[sistema]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[sistema]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[sistema]"
+                      name="sistema"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[interface]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[interface]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[interface]"
+                      name="interface"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[periodo_contable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[periodo_contable]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[periodo_contable]"
+                      name="periodo_contable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[fecha_contabilizacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[fecha_contabilizacion]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[fecha_contabilizacion]"
+                      name="fecha_contabilizacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[compania]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[compania]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[compania]"
+                      name="compania"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[ramo_contable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[ramo_contable]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[ramo_contable]"
+                      name="ramo_contable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[sucursal_lider]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[sucursal_lider]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[sucursal_lider]"
+                      name="sucursal_lider"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[sucursal_contable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[sucursal_contable]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[sucursal_contable]"
+                      name="sucursal_contable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[unidad_negocio]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[unidad_negocio]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[unidad_negocio]"
+                      name="unidad_negocio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[libro]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[libro]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[libro]"
+                      name="libro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[cuenta_local]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[cuenta_local]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[cuenta_local]"
+                      name="cuenta_local"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[subcuenta_local]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[subcuenta_local]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[subcuenta_local]"
+                      name="subcuenta_local"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[naturaleza_apunte_contable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[naturaleza_apunte_contable]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[naturaleza_apunte_contable]"
+                      name="naturaleza_apunte_contable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[ramo_producto_tecnico]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[ramo_producto_tecnico]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[ramo_producto_tecnico]"
+                      name="ramo_producto_tecnico"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[fecha_siniestro]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[fecha_siniestro]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[fecha_siniestro]"
+                      name="fecha_siniestro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[valor_apunte_absoluto]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[valor_apunte_absoluto]"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[valor_apunte_absoluto]"
+                      name="valor_apunte_absoluto"
+                      precision="38"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[modalidad]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[modalidad]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[modalidad]"
+                      name="modalidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[programa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[programa]"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].Columns[programa]"
+                      name="programa"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[sistema]"
+                      dataType="wstr"
+                      length="500"
+                      name="sistema" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[interface]"
+                      dataType="wstr"
+                      length="500"
+                      name="interface" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[periodo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="periodo_contable" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[fecha_contabilizacion]"
+                      dataType="wstr"
+                      length="500"
+                      name="fecha_contabilizacion" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[compania]"
+                      dataType="wstr"
+                      length="500"
+                      name="compania" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[ramo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="ramo_contable" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[sucursal_lider]"
+                      dataType="wstr"
+                      length="500"
+                      name="sucursal_lider" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[sucursal_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="sucursal_contable" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[unidad_negocio]"
+                      dataType="wstr"
+                      length="500"
+                      name="unidad_negocio" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[libro]"
+                      dataType="wstr"
+                      length="500"
+                      name="libro" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[cuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      name="cuenta_local" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[subcuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      name="subcuenta_local" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[naturaleza_apunte_contable]"
+                      dataType="wstr"
+                      length="500"
+                      name="naturaleza_apunte_contable" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[ramo_producto_tecnico]"
+                      dataType="wstr"
+                      length="500"
+                      name="ramo_producto_tecnico" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[fecha_siniestro]"
+                      dataType="wstr"
+                      length="500"
+                      name="fecha_siniestro" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[valor_apunte_absoluto]"
+                      dataType="numeric"
+                      name="valor_apunte_absoluto"
+                      precision="38"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[modalidad]"
+                      dataType="wstr"
+                      length="500"
+                      name="modalidad" />
+                    <externalMetadataColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output].ExternalColumns[programa]"
+                      dataType="wstr"
+                      length="500"
+                      name="programa" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[sistema]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[sistema]"
+                      name="sistema" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[interface]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[interface]"
+                      name="interface" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[periodo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[periodo_contable]"
+                      name="periodo_contable" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[fecha_contabilizacion]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[fecha_contabilizacion]"
+                      name="fecha_contabilizacion" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[compania]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[compania]"
+                      name="compania" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[ramo_contable]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[ramo_contable]"
+                      name="ramo_contable" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[sucursal_lider]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[sucursal_lider]"
+                      name="sucursal_lider" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[sucursal_contable]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[sucursal_contable]"
+                      name="sucursal_contable" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[unidad_negocio]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[unidad_negocio]"
+                      name="unidad_negocio" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[libro]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[libro]"
+                      name="libro" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[cuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[cuenta_local]"
+                      name="cuenta_local" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[subcuenta_local]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[subcuenta_local]"
+                      name="subcuenta_local" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[naturaleza_apunte_contable]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[naturaleza_apunte_contable]"
+                      name="naturaleza_apunte_contable" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[ramo_producto_tecnico]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[ramo_producto_tecnico]"
+                      name="ramo_producto_tecnico" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[fecha_siniestro]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[fecha_siniestro]"
+                      name="fecha_siniestro" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[valor_apunte_absoluto]"
+                      dataType="numeric"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[valor_apunte_absoluto]"
+                      name="valor_apunte_absoluto"
+                      precision="38"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[modalidad]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[modalidad]"
+                      name="modalidad" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[programa]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[programa]"
+                      name="programa" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\2 Archivos Validacion.Paths[OLE DB Source Output]"
+              endId="Package\2 Archivos Validacion\Archivo Validacion Reserva.Inputs[Flat File Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\2 Archivos Validacion\Validacion Reserva.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\3 ST Comprimir Archivo"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{a6b298d9-3487-45bd-8cb6-00da291dba12}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="3 ST Comprimir Archivo"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\comprimir.py&quot; &quot;G:\Archivos\Middleware\Interfaz\Archivos\Validacion Reserva\csv_reserva_dia.csv&quot;" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\4 SQL Envio Correo y Archivo"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{abfdb32e-bcb3-4f8a-bb6f-85a8480267d5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="4 SQL Envio Correo y Archivo"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="declare     &#xA;     @param_recipients nvarchar(max) = ?&#xA;    , @param_copy_recipients nvarchar(max) = ?&#xA;    , @param_subject nvarchar(max) = 'Middleware: Interfaz Reserva: Fecha: ' + format(getdate() - 5, 'yyyMM')&#xA;    , @param_mensaje nvarchar(max) = 'Se adjuntan archivos de la carga del periodo.'&#xA;    , @var_style nvarchar(max)&#xA;    , @var_body nvarchar(max)&#xA;    , @var_mensaje nvarchar(max)&#xA;    , @var_firma nvarchar(max);&#xA;&#xA;set @var_style = '&lt;style type=''text/css''&gt;&#xA;    p {font-family: Calibri, Candara, Segoem Arial, Helvetica, sans-serif; color: #1F497D;}&#xA;    hr {height: 1px; border: 0; border-top: 1px; background-color: #FFC000; padding: 0}      &#xA;    h1 {font-family: Calibri, Arial; color: #1A1446; font-weight: bold; font-size: 20px; margin: 0; line-height: 5px;}&#xA;    h2 {font-family: Calibri, Arial; color: #1A1446; font-weight: normal; font-size: 16px; margin: 0; line-height: 0px;}&#xA;&lt;/style&gt;';&#xA;&#xA; &#xA;&#xA;set @var_mensaje = '&lt;p&gt; Buen día,&lt;/br&gt;&lt;/br&gt;' + @param_mensaje + '&lt;/p&gt;';&#xA;set @var_firma = '&lt;p&gt;Cordialmente,&lt;/p&gt;&lt;h1&gt;Equipo DWH&lt;/h1&gt;&lt;h2&gt;Información y Tecnología&lt;/h2&gt;&lt;hr width=&quot;200&quot; align=&quot;left&quot; &gt;&lt;h2&gt;Liberty Seguros&lt;/h2&gt;&lt;h2&gt;Calle 72 # 10- 07, Bogotá, Colombia&lt;/h2&gt;';&#xA;&#xA;set @var_body = concat(@var_mensaje, @var_style, @var_firma)&#xA;&#xA; &#xA;&#xA;exec msdb.dbo.sp_send_dbmail&#xA;    @profile_name = 'Liberty'&#xA;    , @recipients = @param_recipients&#xA;    , @copy_recipients = @param_copy_recipients&#xA;    , @subject = @param_subject&#xA;    , @body_format = 'HTML' &#xA;    , @body = @var_body&#xA;    , @importance = 'HIGH'&#xA;    , @file_attachments = 'G:\Archivos\Middleware\Interfaz\Archivos\Validacion Reserva\csv_reserva_dia.zip'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::param_mailto"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="$Project::param_mailtoc"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\5 Borrar archivo zip"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{93047D2A-23D1-4106-9AEE-B8C294FCB28E}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="5 Borrar archivo zip"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOperationType="DeleteFile"
+          TaskSourcePath="{A9AB4023-10E3-4C18-AB99-E89FF53DF7AD}" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\6 Borrar archivo csv"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{1f2db1c1-c333-4580-9abb-49b41208e0d1}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="6 Borrar archivo csv"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOperationType="DeleteFile"
+          TaskSourcePath="{BF739B5B-4526-4861-BA4B-0967CE28ADF2}" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\8 Genera IPA"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{CF902048-AAFE-43E0-B685-2C796D7283A0}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="8 Genera IPA"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>IPA - 08 Reserva middleware 2 Genera IPA.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{20E97D00-169B-49E5-8B95-1D80899CC2F3}"
+      DTS:From="Package\1 Carga la interfaz de reserva a formato GL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\2 Archivos Validacion" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{169C2770-41E9-4E6B-A362-FB5665B35FEE}"
+      DTS:From="Package\2 Archivos Validacion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\3 ST Comprimir Archivo" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{F444EA8B-44C1-4855-BE2B-F821A5EF74E3}"
+      DTS:From="Package\3 ST Comprimir Archivo"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\4 SQL Envio Correo y Archivo" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{1C89B0C1-AAAE-4DE1-BED0-3AF7C6478445}"
+      DTS:From="Package\4 SQL Envio Correo y Archivo"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\5 Borrar archivo zip" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{B417E676-736F-4074-8C84-8615B658BB4D}"
+      DTS:From="Package\5 Borrar archivo zip"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\6 Borrar archivo csv" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{EC3E6790-EDDB-4CE0-B95F-097AF1ADA45C}"
+      DTS:From="Package\6 Borrar archivo csv"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\8 Genera IPA" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="283.2,41.6"
+          Id="Package\1 Carga la interfaz de reserva a formato GL"
+          TopLeft="326,47" />
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\2 Archivos Validacion"
+          TopLeft="326,146.5" />
+        <NodeLayout
+          Size="196,41.6"
+          Id="Package\3 ST Comprimir Archivo"
+          TopLeft="332,246" />
+        <NodeLayout
+          Size="216.8,41.6"
+          Id="Package\4 SQL Envio Correo y Archivo"
+          TopLeft="326,344.5" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\5 Borrar archivo zip"
+          TopLeft="326,445" />
+        <NodeLayout
+          Size="172.8,41.6"
+          Id="Package\6 Borrar archivo csv"
+          TopLeft="326,547" />
+        <NodeLayout
+          Size="140.8,41.6"
+          Id="Package\8 Genera IPA"
+          TopLeft="339.999986489614,645.666671797964" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="467.6,88.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-52.8,57.9"
+              Start="0,0"
+              End="-52.8,50.4">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.95" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.95"
+                    Point2="0,28.95"
+                    Point3="-4,28.95" />
+                  <mssgle:LineSegment
+                    End="-48.8,28.95" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-48.8,28.95"
+                    Point2="-52.8,28.95"
+                    Point3="-52.8,32.95" />
+                  <mssgle:LineSegment
+                    End="-52.8,50.4" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="415,188.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="15,57.5"
+              Start="0,0"
+              End="15,50">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.75"
+                    Point2="0,28.75"
+                    Point3="4,28.75" />
+                  <mssgle:LineSegment
+                    End="11,28.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="11,28.75"
+                    Point2="15,28.75"
+                    Point3="15,32.75" />
+                  <mssgle:LineSegment
+                    End="15,50" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="432.25,288">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.5"
+              Start="0,0"
+              End="0,49">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="434.5,386.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-23,58.5"
+              Start="0,0"
+              End="-23,51">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.25"
+                    Point2="0,29.25"
+                    Point3="-4,29.25" />
+                  <mssgle:LineSegment
+                    End="-19,29.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-19,29.25"
+                    Point2="-23,29.25"
+                    Point3="-23,33.25" />
+                  <mssgle:LineSegment
+                    End="-23,51" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="412,487">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="411.399993244807,588.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57.0666717979643"
+              Start="0,0"
+              End="0,49.5666717979643">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.5666717979643" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\2 Archivos Validacion">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="167,42"
+          Id="Package\2 Archivos Validacion\Validacion Reserva"
+          TopLeft="175,170" />
+        <NodeLayout
+          Size="205,42"
+          Id="Package\2 Archivos Validacion\Archivo Validacion Reserva"
+          TopLeft="359,302" />
+        <EdgeLayout
+          Id="Package\2 Archivos Validacion.Paths[OLE DB Source Output]"
+          TopLeft="258.5,212">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="203,90"
+              Start="0,0"
+              End="203,82.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,41"
+                    Point2="0,45"
+                    Point3="4,45" />
+                  <mssgle:LineSegment
+                    End="199,45" />
+                  <mssgle:CubicBezierSegment
+                    Point1="199,45"
+                    Point2="203,45"
+                    Point3="203,49" />
+                  <mssgle:LineSegment
+                    End="203,82.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\2 Archivos Validacion\Validacion Reserva">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

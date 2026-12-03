@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="cnx_adonet_iaxis_dg"
+  DTS:DTSID="{3B5C4B73-BA8A-4613-995B-3221F5EFA739}"
+  DTS:CreationName="ADO.NET:System.Data.OracleClient.OracleConnection, System.Data.OracleClient, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=COSIAXIS_DG;User ID=DWH;Persist Security Info=True;Unicode=True;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

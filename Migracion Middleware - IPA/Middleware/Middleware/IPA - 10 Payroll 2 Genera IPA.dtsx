@@ -1,0 +1,173 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/24/2025 11:04:36 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="WDBANAL-DWHP01"
+  DTS:CreatorName="HDICOLOMBIA\marioa.caycedo"
+  DTS:DTSID="{B59FAD36-966C-4D43-B012-D95C3FC99F4B}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{590C2858-26DA-49C8-9D37-85FD13497743}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\08_1 Cargue IPA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{87772dec-dcef-44fa-9156-46c0d6378f0f}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="08_1 Cargue IPA"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}"
+          SQLTask:SqlStatementSource="/*-------------------------------------------------------------------------------&#xA;1.Generar listado de procedimientos a ejecutar&#xA;-------------------------------------------------------------------------------*/&#xA;drop table if exists #sqls&#xA;;&#xA;select distinct&#xA; b.periodo_contable&#xA; ,b.fecha_cargue_fuente&#xA; ,'exec ipa.pro_payroll ' + convert(varchar, b.periodo_contable) + ', ''' + b.fecha_cargue_fuente + '''' sql&#xA;into #sqls&#xA;from (&#xA;  select distinct &#xA;   left(replace(b.nombre_archivo, 'COPAYROLL', ''), 8) + '_' + right(left(replace(b.nombre_archivo, 'COPAYROLL', ''), 14), 6) fecha_cargue_fuente --fecha_hora_archivo&#xA;   ,b.mdpek periodo_contable&#xA;  from liberty.middleware.base_payroll_h b&#xA;  where b.mdpek = (select max(c.mdpek) from liberty.middleware.base_payroll_h c where c.mdss not like 'COPay%')&#xA; ) b&#xA;left join liberty.ipa.secuencia_extract_id e&#xA; on b.periodo_contable = e.periodo_contable&#xA; and e.interfaz = 'COPAYROLL'&#xA;&#xA;--select *from #sqls&#xA;&#xA;/*-------------------------------------------------------------------------------&#xA;2.Ejecutar procedimientos de cargue&#xA;-------------------------------------------------------------------------------*/&#xA;declare @sql nvarchar(4000)&#xA;&#xA;while exists(select * from #sqls)&#xA;begin&#xA; select top 1 @sql = sql&#xA; from #sqls&#xA;&#xA; print(@sql)&#xA; exec (@sql)&#xA;&#xA; delete a&#xA; from #sqls a&#xA; where a.sql = @sql&#xA;end&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\08_2 Publica interfaces"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{6832ee54-9c2d-4d32-9429-f75dc34e8210}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="08_2 Publica interfaces"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\IPA_genera_interfaz.py&quot; payroll"
+          WorkingDirectory="G:\Archivos\_Python\financiero\" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\08_3 Publica validacion"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{aafd1809-a8fd-40bd-abfc-a4431c78906b}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="08_3 Publica validacion"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
+          Arguments="&quot;G:\Archivos\_Python\financiero\IPA_genera_validacion.py&quot; payroll"
+          WorkingDirectory="G:\Archivos\_Python\financiero\" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 17]"
+      DTS:CreationName=""
+      DTS:DTSID="{c0c5a270-0727-4de4-b78e-260a4a1f16d3}"
+      DTS:From="Package\08_1 Cargue IPA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 17"
+      DTS:To="Package\08_2 Publica interfaces" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 18]"
+      DTS:CreationName=""
+      DTS:DTSID="{8f386b32-53e4-40c6-aead-7737a009cea5}"
+      DTS:From="Package\08_2 Publica interfaces"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 18"
+      DTS:To="Package\08_3 Publica validacion" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="161.6,42.4"
+          Id="Package\08_1 Cargue IPA"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="190.4,42.4"
+          Id="Package\08_2 Publica interfaces"
+          TopLeft="68.7916711649519,134.578948772185" />
+        <NodeLayout
+          Size="192,43.2"
+          Id="Package\08_3 Publica validacion"
+          TopLeft="66.8333406721539,211.210529161952" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 17]"
+          TopLeft="140.666666666667,102.666666666668">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="23.4583378316188,31.9122821055187"
+              Start="0,0"
+              End="23.4583378316188,24.4122821055187">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.9561410527593" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.9561410527593"
+                    Point2="0,15.9561410527593"
+                    Point3="4,15.9561410527593" />
+                  <mssgle:LineSegment
+                    End="19.4583378316188,15.9561410527593" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19.4583378316188,15.9561410527593"
+                    Point2="23.4583378316188,15.9561410527593"
+                    Point3="23.4583378316188,19.9561410527593" />
+                  <mssgle:LineSegment
+                    End="23.4583378316188,24.4122821055187" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 18]"
+          TopLeft="163.479172585222,177.245615438852">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.9649137231004"
+              Start="0,0"
+              End="0,26.4649137231004">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.4649137231004" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
