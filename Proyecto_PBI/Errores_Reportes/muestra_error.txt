@@ -788,3 +788,9 @@ WHERE b.periodo_contable = '202605'
       = '20260521_155626'
 GROUP BY 1, 2
 ORDER BY 1, 2;
+
+
+SELECT *
+FROM ipa_pruebas.secuencia_extract_id
+WHERE periodo_contable = 202605
+  AND interfaz = 'COLSOBRECOMISIONES';
