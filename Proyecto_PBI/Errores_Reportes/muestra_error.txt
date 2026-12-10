@@ -704,6 +704,19 @@ CREATE TABLE middleware_pruebas.dwh_sobrecomisiones_h
 
 
 
+INSERT INTO middleware_pruebas.dwh_sobrecomisiones_dia
+SELECT *
+FROM middleware.dwh_sobrecomisiones_dia
+WHERE periodo_contable = 202605;
+
+
+INSERT INTO middleware_pruebas.dwh_sobrecomisiones_h
+SELECT *
+FROM middleware.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605;
+
+
+
 /**********************************************************************/
 SELECT DISTINCT
        CAST(s.periodo_contable AS integer) AS periodo_contable,
