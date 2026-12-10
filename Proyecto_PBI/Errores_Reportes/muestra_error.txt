@@ -715,3 +715,14 @@ SELECT
 FROM middleware.dwh_sobrecomisiones_h
 GROUP BY periodo_contable
 ORDER BY periodo_contable DESC;
+
+
+SELECT
+    periodo_contable,
+    fecha_cargue_fuente,
+    COUNT(*) AS cantidad_registros,
+    SUM(sapamount) AS valor_total
+FROM ipa.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+GROUP BY 1, 2
+ORDER BY 2 DESC;
