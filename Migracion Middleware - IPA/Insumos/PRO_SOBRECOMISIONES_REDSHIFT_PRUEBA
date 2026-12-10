@@ -32,13 +32,13 @@ BEGIN
 	)
 	SELECT 'COLSOBRECOMISIONES'
 		 , to_char(
-			   dateadd(second, n.rn,
-				   (substr(p_fecha_cargue_fuente, 1, 4) || '-' ||
-					substr(p_fecha_cargue_fuente, 5, 2) || '-' ||
-					substr(p_fecha_cargue_fuente, 7, 2) || ' ' ||
-					substr(p_fecha_cargue_fuente, 10, 2) || ':' ||
-					substr(p_fecha_cargue_fuente, 12, 2) || ':' ||
-					substr(p_fecha_cargue_fuente, 14, 2))::timestamp
+			   dateadd(second, cast(n.rn AS integer),
+				   (substring(p_fecha_cargue_fuente, 1, 4) || '-' ||
+					substring(p_fecha_cargue_fuente, 5, 2) || '-' ||
+					substring(p_fecha_cargue_fuente, 7, 2) || ' ' ||
+					substring(p_fecha_cargue_fuente, 10, 2) || ':' ||
+					substring(p_fecha_cargue_fuente, 12, 2) || ':' ||
+					substring(p_fecha_cargue_fuente, 14, 2))::timestamp
 			   ), 'YYYYMMDD_HH24MISS')
 		 , p_periodo
 		 , p_fecha_cargue_fuente
