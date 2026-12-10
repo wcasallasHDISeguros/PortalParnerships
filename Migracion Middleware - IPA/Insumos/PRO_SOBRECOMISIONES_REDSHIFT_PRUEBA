@@ -1,3 +1,37 @@
+/*-------------------------------------------------------------------------------------------
+  IPA_PRUEBAS.PRO_SOBRECOMISIONES - Historial de cambios
+
+  2026/12/10 - Migración SQL Server a Amazon Redshift
+  Sección 2. Cargue data - Generación de SAPSequence.
+
+  SQL Server original:
+    ROW_NUMBER() OVER (PARTITION BY b.periodo_contable, ex.ExtractID
+                       ORDER BY b.SAPDocumentDate) - 1
+
+  Motivo del cambio:
+    SAPDocumentDate se calcula con GETDATE() y es constante durante la consulta.
+    Redshift genera el error:
+    "constant expressions are not supported in order by clauses".
+
+  Solución aplicada:
+    Ordenar ROW_NUMBER() por las dimensiones contables del GROUP BY original
+    (cuenta SAP, transacción, ledger, moneda, área de negocio, centro de
+    beneficio, centro de costos, contraparte, código RI, canal, cuenta local
+    SAP y bloque contable).
+
+  Impacto:
+    Se conserva la numeración consecutiva desde cero por periodo_contable
+    y ExtractID. No se modifican los JOIN, las homologaciones, las agrupaciones
+    ni los importes contables por este ajuste. El SAPSequence asignado a cada
+    movimiento puede diferir del original, cuyo orden entre fechas iguales
+    no era determinista.
+
+  Validación pendiente:
+    Confirmar que pro_sobrecomisiones_valida y la interfaz SAP no dependan
+    de un orden específico. Comparar los movimientos e importes sin usar
+    SAPSequence como llave de comparación y validar la secuencia por separado.
+-------------------------------------------------------------------------------------------*/
+
 CREATE OR REPLACE PROCEDURE ipa_pruebas.pro_sobrecomisiones(
 	p_periodo              integer,
 	p_fecha_cargue_fuente  varchar(20)
@@ -109,7 +143,23 @@ BEGIN
 	SELECT 'COLSobrecomisiones'                                  -- SAPExtractName
 		 , ex.extractid                                          -- ExtractID
 		 , CAST(row_number() OVER (PARTITION BY b.periodo_contable, ex.extractid
-							  ORDER BY b.SAPDocumentDate) - 1 AS VARCHAR(64))     -- SAPSequence
+							  ORDER BY
+                                  coalesce(hg1.mapped_sapglaccount, hg2.mapped_sapglaccount, hg3.mapped_sapglaccount),
+                                  ht.mapped_saptransactioncode,
+                                  hl.mapped_sapledger,
+                                  b.moneda,
+                                  hs.mapped_sapbusinessarea,
+                                  coalesce(pc1.mapped_sapprofitcenter, pc2.mapped_sapprofitcenter, pc3.mapped_sapprofitcenter,
+                                           pc4.mapped_sapprofitcenter, pc5.mapped_sapprofitcenter, pc6.mapped_sapprofitcenter,
+                                           pc7.mapped_sapprofitcenter, pc8.mapped_sapprofitcenter, pc9.mapped_sapprofitcenter),
+                                  coalesce(hcc1.mapped_sapcostcenter, hcc2.mapped_sapcostcenter),
+                                  coalesce(htp1.mapped_saptradingpartner, htp2.mapped_saptradingpartner, ''),
+                                  coalesce(hrc1.mapped_sapricode, hrc2.mapped_sapricode, ''),
+                                  hch.mapped_sapchannel,
+                                  coalesce(hgc1.mapped_sapcountryglaccount, hgc2.mapped_sapcountryglaccount,
+                                           hgc3.mapped_sapcountryglaccount, hgc4.mapped_sapcountryglaccount),
+                                  hcb.mapped_sapcodeblock1
+                              ) - 1 AS VARCHAR(64))     -- SAPSequence
 		 , 0                                                     -- SAPRecordCount
 		 , ht.mapped_saptransactioncode                          -- SAPTransactionCode
 		 , hl.mapped_sapledger                                   -- SAPLedger
