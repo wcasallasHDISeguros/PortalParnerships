@@ -664,10 +664,43 @@ $$;
 
 
 
+/******************************************************************/
+--crear esquemas de desarrollo
+
+CREATE SCHEMA IF NOT EXISTS ipa_pruebas;
+CREATE SCHEMA IF NOT EXISTS middleware_pruebas;
 
 
+CREATE TABLE ipa_pruebas.secuencia_extract_id
+(
+    LIKE ipa.secuencia_extract_id INCLUDING DEFAULTS
+);
+
+CREATE TABLE ipa_pruebas.dwh_dia
+(
+    LIKE ipa.dwh_dia INCLUDING DEFAULTS
+);
+
+CREATE TABLE ipa_pruebas.dwh_sobrecomisiones_dia
+(
+    LIKE ipa.dwh_sobrecomisiones_dia INCLUDING DEFAULTS
+);
+
+CREATE TABLE ipa_pruebas.dwh_sobrecomisiones_h
+(
+    LIKE ipa.dwh_sobrecomisiones_h INCLUDING DEFAULTS
+);
 
 
+CREATE TABLE middleware_pruebas.dwh_sobrecomisiones_dia
+(
+    LIKE middleware.dwh_sobrecomisiones_dia INCLUDING DEFAULTS
+);
+
+CREATE TABLE middleware_pruebas.dwh_sobrecomisiones_h
+(
+    LIKE middleware.dwh_sobrecomisiones_h INCLUDING DEFAULTS
+);
 
 
 
