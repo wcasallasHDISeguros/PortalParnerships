@@ -1,58 +1,3 @@
-	/* ============================================================================
-	   MIGRACIÓN A AMAZON REDSHIFT
-	   ----------------------------------------------------------------------------
-	   Objeto origen : liberty.ipa.PRO_SOBRECOMISIONES   (SQL Server, T-SQL)
-	   Archivo       : Migracion Middleware - IPA/Insumos/PRO_SOBRECOMISIONES.sp
-	   Objeto destino: ipa.pro_sobrecomisiones           (Amazon Redshift, PL/pgSQL)
-	   ----------------------------------------------------------------------------
-	   CRITERIO DE MIGRACIÓN
-	   Traducción 1:1. No se altera ninguna regla de negocio, ningún join, ningún
-	   filtro ni el orden de las operaciones. Lo que cambia es solo sintaxis y los
-	   mecanismos que no existen en Redshift.
-
-	   EQUIVALENCIAS APLICADAS
-		 liberty.ipa.X        -> ipa.X          (Redshift no usa nombre de 3 partes)
-		 liberty.middleware.X -> middleware.X
-		 liberty.amocom.X     -> amocom.X
-		 liberty.ifrs17.X     -> ifrs17.X
-		 isnull(a,b)          -> coalesce(a,b)
-		 format(d,'yyyyMMdd_HHmmss') -> to_char(d,'YYYYMMDD_HH24MISS')
-		 convert(varchar,x)   -> cast(x as varchar)
-		 convert(int,x)       -> cast(x as integer)
-		 year(d)*10000+month(d)*100+day(d) -> to_char(d,'YYYYMMDD')::int
-		 dateadd(dd,-day(d),d) -> dateadd(day, -extract(day from d)::int, d)
-		 convert(datetime,'YYYYMMDD HH:MI:SS') -> literal ::timestamp armado con substr
-		 rownumber en dateadd: se calcula en subconsulta y se aplica afuera
-		 #error               -> subconsulta con count(*) (sin tabla temporal)
-		 select ... into #x   -> select count(*) into variable
-		 RAISERROR + return   -> RAISE EXCEPTION
-
-	   EL SP NO ENVÍA CORREO
-		 Toda notificación al usuario se maneja en SSIS. El procedimiento solo
-		 aborta con RAISE EXCEPTION (es el único canal por el que el paquete se
-		 entera del fallo); no lee destinatarios ni ejecuta ningún envío.
-
-	   RESTRICCIONES QUE SE DEBEN RESPETAR AL EJECUTAR
-		 1. Este procedimiento hace TRUNCATE. En Redshift, TRUNCATE solo se puede
-			ejecutar si el procedimiento es de NIVEL SUPERIOR, es decir: llamado
-			directo (CALL ipa.pro_sobrecomisiones(...)) y NO desde otro
-			procedimiento. Por eso el driver de períodos vive en SSIS
-			(ForEach Loop + Execute SQL Task), no en la base.
-		 2. El TRUNCATE de Redshift confirma la transacción en curso. Si el
-			procedimiento falla después, lo truncado y/o cargado antes NO se
-			revierte. Es distinto del comportamiento transaccional de SQL Server.
-		 3. ipa.pro_sobrecomisiones_valida se sigue invocando al final (llamada
-			anidada). Si ese procedimiento hace TRUNCATE, fallará: en ese caso
-			sacarlo a una tarea aparte del paquete.
-
-	   SUPUESTOS
-		 - Todos los esquemas y tablas ya existen en Redshift con los mismos
-		   nombres de columna que en SQL Server.
-		 - Las columnas que el original llena con '' son de tipo carácter. Si en
-		   Redshift alguna es DATE/TIMESTAMP, el '' debe reemplazarse por NULL
-		   (SQL Server convertía '' a 1900-01-01; Redshift no lo hace).
-	   ============================================================================ */
-
 
 	CREATE OR REPLACE PROCEDURE ipa.pro_sobrecomisiones(
 		p_periodo              integer,
@@ -709,7 +654,7 @@
 		 TRUNCATE, Redshift la rechazará. En ese caso, sacar esta llamada a una
 		 tarea aparte del paquete SSIS, después de este CALL.
 	-----------------------------------------------------------------------------*/
-		CALL ipa.pro_sobrecomisiones_valida(p_periodo, p_fecha_cargue_fuente);
+		--CALL ipa.pro_sobrecomisiones_valida(p_periodo, p_fecha_cargue_fuente);
 
 	END;
 	$$;
