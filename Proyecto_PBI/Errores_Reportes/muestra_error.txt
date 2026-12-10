@@ -683,3 +683,25 @@ WHERE periodo_contable = 202605
   AND TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
       = '20260619_171856'
 GROUP BY 1, 2;
+
+
+
+
+SELECT
+    periodo_contable,
+    COUNT(*) AS cantidad_registros
+FROM middleware.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+GROUP BY periodo_contable;
+
+
+SELECT
+    periodo_contable,
+    TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
+        AS fecha_cargue_fuente,
+    COUNT(*) AS cantidad_registros,
+    SUM(valor_apunte_absoluto) AS valor_total
+FROM middleware.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+GROUP BY 1, 2
+ORDER BY 2 DESC;
