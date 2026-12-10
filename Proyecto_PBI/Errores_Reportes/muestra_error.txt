@@ -715,6 +715,24 @@ SELECT *
 FROM middleware.dwh_sobrecomisiones_h
 WHERE periodo_contable = 202605;
 
+/******************************************************************/
+--Errores a la hora de correr el SP 
+
+SQL Error [XX000]: ERROR: SUBSTR() function is not supported (Hint: use SUBSTRING instead)
+  Detail: 
+  -----------------------------------------------
+  error:  SUBSTR() function is not supported (Hint: use SUBSTRING instead)
+  code:      8001
+  context:   
+  query:     234096510
+  location:  visitor_specs_05_gen.cpp:582
+  process:   padbmaster [pid=1073767535]
+  -----------------------------------------------
+
+  Where: SQL statement "INSERT INTO ipa_pruebas.secuencia_extract_id ( interfaz, extractid, periodo_contable, fecha_cargue_fuente, sapcompanycode ) SELECT 'COLSOBRECOMISIONES' , to_char( dateadd(second, n.rn, (substr( $1 , 1, 4) || '-' || substr( $2 , 5, 2) || '-' || substr( $3 , 7, 2) || ' ' || substr( $4 , 10, 2) || ':' || substr( $5 , 12, 2) || ':' || substr( $6 , 14, 2))::timestamp ), 'YYYYMMDD_HH24MISS') ,  $7  ,  $8  , n.sapcompanycode FROM ( SELECT e.sapcompanycode , row_number() OVER (ORDER BY e.sapcompanycode) - 1 AS rn FROM ( SELECT DISTINCT hc.mapped_sapcompanycode AS sapcompanycode FROM middleware_pruebas.dwh_sobrecomisiones_h b LEFT JOIN ipa.homologa_company hc ON b.compania = hc.compania WHERE b.periodo_contable =  $9  AND to_char(b.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS') =  $10  ) e ) n"
+PL/pgSQL function "pro_sobrecomisiones" line 24 at SQL statement
+
+
 
 
 /**********************************************************************/
