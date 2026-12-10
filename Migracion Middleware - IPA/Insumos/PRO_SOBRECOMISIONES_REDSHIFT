@@ -294,8 +294,9 @@
 				LIMIT 10
 			) s;
 
-			RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - GLAccount vacio: periodo %, % registro(s) con SAPGLAccount nulo. Muestra ExtractName/CompanyCode: %'
-				  , p_periodo, v_cnt, coalesce(v_detalle, '(sin muestra)');
+			v_detalle := coalesce(v_detalle, '(sin muestra)');
+        RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - GLAccount vacio: periodo %, % registro(s) con SAPGLAccount nulo. Muestra ExtractName/CompanyCode: %'
+              , p_periodo, v_cnt, v_detalle; 
 		END IF;
 
 	/*-----------------------------------------------------------------------------
@@ -323,8 +324,9 @@
 				LIMIT 10
 			) s;
 
-			RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - Homologa Campos por Cuenta: periodo %, % combinacion(es) GLAccount/CompanyCode sin homologar. Muestra GLAccount/CompanyCode: %'
-				  , p_periodo, v_cnt, coalesce(v_detalle, '(sin muestra)');
+			v_detalle := coalesce(v_detalle, '(sin muestra)');
+        RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - Homologa Campos por Cuenta: periodo %, % combinacion(es) GLAccount/CompanyCode sin homologar. Muestra GLAccount/CompanyCode: %'
+              , p_periodo, v_cnt, v_detalle;
 		END IF;
 
 	/*-----------------------------------------------------------------------------
@@ -343,8 +345,9 @@
 				LIMIT 10
 			) s;
 
-			RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - Interfaz no balanceada: periodo %, la suma de SAPAmount es %. Muestra GLAccount=Suma: %'
-				  , p_periodo, v_suma, coalesce(v_detalle, '(sin muestra)');
+			v_detalle := coalesce(v_detalle, '(sin muestra)'); 
+        RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - Interfaz no balanceada: periodo %, la suma de SAPAmount es %. Muestra GLAccount=Suma: %'
+              , p_periodo, v_suma, v_detalle;
 		END IF;
 
 	/*-----------------------------------------------------------------------------
