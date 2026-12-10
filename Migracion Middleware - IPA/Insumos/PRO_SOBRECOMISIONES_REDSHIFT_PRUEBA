@@ -108,14 +108,14 @@ BEGIN
 	)
 	SELECT 'COLSobrecomisiones'                                  -- SAPExtractName
 		 , ex.extractid                                          -- ExtractID
-		 , row_number() OVER (PARTITION BY b.periodo_contable, ex.extractid
-							  ORDER BY b.SAPDocumentDate) - 1     -- SAPSequence
+		 , CAST(row_number() OVER (PARTITION BY b.periodo_contable, ex.extractid
+							  ORDER BY b.SAPDocumentDate) - 1 AS VARCHAR(64))     -- SAPSequence
 		 , 0                                                     -- SAPRecordCount
 		 , ht.mapped_saptransactioncode                          -- SAPTransactionCode
 		 , hl.mapped_sapledger                                   -- SAPLedger
 		 , hc.mapped_sapcompanycode                              -- SAPCompanyCode
-		 , b.SAPDocumentDate
-		 , b.SAPPostingDate
+		 , CAST(b.SAPDocumentDate AS VARCHAR(64))
+		 , CAST(b.SAPPostingDate AS VARCHAR(64))
 		 , ''                                                    -- SAPExchangeRate
 		 , 'YI'                                                  -- SAPDocumentType
 		 , ex.extractid                                          -- SAPReference
@@ -131,7 +131,7 @@ BEGIN
 		 , coalesce(hcc1.mapped_sapcostcenter, hcc2.mapped_sapcostcenter)
 		 , coalesce(htp1.mapped_saptradingpartner, htp2.mapped_saptradingpartner, '')
 		 , ''                                                    -- SAPTransactionType
-		 , sum(cast(b.valor_apunte_absoluto AS numeric(18,0)))   -- SAPAmount
+		 , CAST(sum(cast(b.valor_apunte_absoluto AS numeric(18,0))) AS VARCHAR(64))   -- SAPAmount
 		 , ''                                                    -- SAPAmountInLocalCurrency
 		 , ''                                                    -- SAPAmountInSecondLocalCurrency
 		 , ''                                                    -- SAPAmountInThirdLocalCurrency
@@ -152,7 +152,7 @@ BEGIN
 				  , hgc3.mapped_sapcountryglaccount, hgc4.mapped_sapcountryglaccount)
 		 , coalesce(hcb.mapped_sapcodeblock1, '')
 		 , to_char(b.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')   -- fecha_cargue_fuente
-		 , b.periodo_contable
+		 , CAST(b.periodo_contable AS INTEGER)
 	FROM (
 		SELECT b.*
 			 , b.sucursal_contable     AS sucursal_prod
@@ -403,10 +403,10 @@ BEGIN
 	SELECT a.sapextractname
 		 , a.extractid
 		 , a.sapsequence
-		 , (SELECT count(1)
+		 , CAST((SELECT count(1)
 			FROM ipa_pruebas.dwh_dia b
 			WHERE a.fecha_cargue_fuente = b.fecha_cargue_fuente
-			  AND a.extractid = b.extractid)                      -- SAPRecordCount
+			  AND a.extractid = b.extractid) AS INTEGER)                      -- SAPRecordCount
 		 , a.saptransactioncode
 		 , a.sapledger
 		 , a.sapcompanycode
