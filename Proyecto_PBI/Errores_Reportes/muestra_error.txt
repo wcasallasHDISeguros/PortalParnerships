@@ -724,6 +724,34 @@ SQL Error [42804]: ERROR: column "periodo_contable" is of type integer but expre
 PL/pgSQL function "pro_sobrecomisiones" line 58 at SQL statement
 
 
+SELECT
+    table_schema,
+    table_name,
+    ordinal_position,
+    column_name,
+    data_type,
+    character_maximum_length,
+    numeric_precision,
+    numeric_scale
+FROM information_schema.columns
+WHERE (
+    table_schema = 'ipa_pruebas'
+    AND table_name IN (
+        'dwh_dia',
+        'dwh_sobrecomisiones_dia',
+        'dwh_sobrecomisiones_h',
+        'secuencia_extract_id'
+    )
+)
+OR (
+    table_schema = 'middleware_pruebas'
+    AND table_name = 'dwh_sobrecomisiones_h'
+)
+ORDER BY
+    table_schema,
+    table_name,
+    ordinal_position;
+
 
 
 /**********************************************************************/
