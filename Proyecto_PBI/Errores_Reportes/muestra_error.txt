@@ -772,3 +772,19 @@ WHERE periodo_contable = 202605
   AND fecha_cargue_fuente = '20260521_155626'
 
 ORDER BY 1;
+
+
+
+
+SELECT
+    b.compania,
+    hc.mapped_sapcompanycode AS sapcompanycode,
+    COUNT(*) AS cantidad_registros
+FROM middleware_pruebas.dwh_sobrecomisiones_h b
+LEFT JOIN ipa.homologa_company hc
+    ON b.compania = hc.compania
+WHERE b.periodo_contable = '202605'
+  AND TO_CHAR(b.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
+      = '20260521_155626'
+GROUP BY 1, 2
+ORDER BY 1, 2;
