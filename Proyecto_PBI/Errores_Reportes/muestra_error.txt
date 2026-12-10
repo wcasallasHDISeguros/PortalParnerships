@@ -672,6 +672,16 @@ $$;
 
 
 /**********************************************************************/
+SELECT DISTINCT
+       CAST(s.periodo_contable AS integer) AS periodo_contable,
+       TO_CHAR(s.fecha_ejecucion_dwh,'YYYYMMDD_HH24MISS') AS fecha_cargue_fuente
+FROM middleware.dwh_sobrecomisiones_dia s
+WHERE s.periodo_contable   IS NOT NULL
+  AND s.fecha_ejecucion_dwh IS NOT NULL
+ORDER BY 1, 2
+
+
+
 SELECT
     periodo_contable,
     TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
