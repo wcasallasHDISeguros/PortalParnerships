@@ -725,67 +725,50 @@ PL/pgSQL function "pro_sobrecomisiones" line 58 at SQL statement
 
 
 /**********************************************************************/
-SELECT DISTINCT
-       CAST(s.periodo_contable AS integer) AS periodo_contable,
-       TO_CHAR(s.fecha_ejecucion_dwh,'YYYYMMDD_HH24MISS') AS fecha_cargue_fuente
-FROM middleware.dwh_sobrecomisiones_dia s
-WHERE s.periodo_contable   IS NOT NULL
-  AND s.fecha_ejecucion_dwh IS NOT NULL
-ORDER BY 1, 2
-
-
 
 SELECT
-    periodo_contable,
-    TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
-        AS fecha_cargue_fuente,
-    COUNT(*) AS cantidad_registros,
-    SUM(valor_apunte_absoluto) AS valor_total
-FROM middleware.dwh_sobrecomisiones_h
-WHERE periodo_contable = 202605
-  AND TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
-      = '20260619_171856'
-GROUP BY 1, 2;
-
-
-
-
-SELECT
-    periodo_contable,
+    '01. MIDDLEWARE HISTORICO' AS tabla,
     COUNT(*) AS cantidad_registros
-FROM middleware.dwh_sobrecomisiones_h
-WHERE periodo_contable = 202605
-GROUP BY periodo_contable;
+FROM middleware_pruebas.dwh_sobrecomisiones_h
+WHERE periodo_contable = '202605'
+  AND TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
+      = '20260521_155626'
 
-
-SELECT
-    periodo_contable,
-    TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
-        AS fecha_cargue_fuente,
-    COUNT(*) AS cantidad_registros,
-    SUM(valor_apunte_absoluto) AS valor_total
-FROM middleware.dwh_sobrecomisiones_h
-WHERE periodo_contable = 202605
-GROUP BY 1, 2
-ORDER BY 2 DESC;
-
+UNION ALL
 
 SELECT
-    periodo_contable,
-    COUNT(*) AS cantidad_registros,
-    MIN(fecha_ejecucion_dwh) AS fecha_minima,
-    MAX(fecha_ejecucion_dwh) AS fecha_maxima
-FROM middleware.dwh_sobrecomisiones_h
-GROUP BY periodo_contable
-ORDER BY periodo_contable DESC;
+    '02. SECUENCIA EXTRACT ID',
+    COUNT(*)
+FROM ipa_pruebas.secuencia_extract_id
+WHERE periodo_contable = 202605
+  AND interfaz = 'COLSOBRECOMISIONES'
+  AND fecha_cargue_fuente = '20260521_155626'
 
+UNION ALL
 
 SELECT
-    periodo_contable,
-    fecha_cargue_fuente,
-    COUNT(*) AS cantidad_registros,
-    SUM(sapamount) AS valor_total
-FROM ipa.dwh_sobrecomisiones_h
+    '03. DWH DIA',
+    COUNT(*)
+FROM ipa_pruebas.dwh_dia
 WHERE periodo_contable = 202605
-GROUP BY 1, 2
-ORDER BY 2 DESC;
+  AND fecha_cargue_fuente = '20260521_155626'
+
+UNION ALL
+
+SELECT
+    '04. SOBRECOMISIONES DIA',
+    COUNT(*)
+FROM ipa_pruebas.dwh_sobrecomisiones_dia
+WHERE periodo_contable = 202605
+  AND fecha_cargue_fuente = '20260521_155626'
+
+UNION ALL
+
+SELECT
+    '05. SOBRECOMISIONES HISTORICO',
+    COUNT(*)
+FROM ipa_pruebas.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+  AND fecha_cargue_fuente = '20260521_155626'
+
+ORDER BY 1;
