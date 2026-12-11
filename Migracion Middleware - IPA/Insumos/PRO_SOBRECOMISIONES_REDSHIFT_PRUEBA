@@ -137,6 +137,7 @@ BEGIN
 	  , SAPChannel
 	  , SAPCountryGLAccount
 	  , SAPCodeBlock1
+	  , fecha_lectura
 	  , fecha_cargue_fuente
 	  , periodo_contable
 	)
@@ -201,6 +202,7 @@ BEGIN
 		 , coalesce(hgc1.mapped_sapcountryglaccount, hgc2.mapped_sapcountryglaccount
 				  , hgc3.mapped_sapcountryglaccount, hgc4.mapped_sapcountryglaccount)
 		 , coalesce(hcb.mapped_sapcodeblock1, '')
+		 , GETDATE() AS fecha_lectura --Fecha y hora de ingesta
 		 , to_char(b.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')   -- fecha_cargue_fuente
 		 , CAST(b.periodo_contable AS INTEGER)
 	FROM (
