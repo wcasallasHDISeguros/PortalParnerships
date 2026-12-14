@@ -75,17 +75,49 @@ WHERE periodo_contable = 202605;
 /******************************************************************/
 --Errores a la hora de correr el SP 
 
-SSIS package "D:\Reporte_Migracion\Wilson Casallas\Proyecto_Middleware ssis\Middleware\Middleware\IPA - 06 SobreComisiones 2 Genera IPA.dtsx" starting.
-Error: 0xC002F210 at SP Pro_Sobrecomisiones, Execute SQL Task: Executing the query "CALL ipa_pruebas.pro_prueba_excepciones(?,?)
---CAL..." failed with the following error: "ERROR [P0001] [Redshift][ODBC Driver][Server]P0001:ERROR:  PRUEBA SSIS - Interfaz no balanceada.
-         Periodo: 202605, Fecha cargue fuente: 20260521_155626
-". Possible failure reasons: Problems with the query, "ResultSet" property not set correctly, parameters not set correctly, or connection not established correctly.
-Error: 0xC002F304 at Enviar correo de error, Send Mail Task: An error occurred with the following error message: "Failure sending mail.  System.Net.WebException: The remote name could not be resolved: 'smtprelay.lmig.com'".
-Task failed: Enviar correo de error
-Warning: 0x80019002 at OnTaskFailed: SSIS Warning Code DTS_W_MAXIMUMERRORCOUNTREACHED.  The Execution method succeeded, but the number of errors raised (1) reached the maximum allowed (1); resulting in failure. This occurs when the number of errors reaches the number specified in MaximumErrorCount. Change the MaximumErrorCount or fix the errors.
-Task failed: SP Pro_Sobrecomisiones
-SSIS package "D:\Reporte_Migracion\Wilson Casallas\Proyecto_Middleware ssis\Middleware\Middleware\IPA - 06 SobreComisiones 2 Genera IPA.dtsx" finished: Failure.
+PS C:\Users\cosvcpdwhcdp> nslookup smtprelay.com
+Server:  ip-172-16-4-2.ec2.internal
+Address:  172.16.4.2
 
+Non-authoritative answer:
+Name:    smtprelay.com
+Addresses:  166.117.53.61
+          99.83.224.181
+
+
+PS C:\Users\cosvcpdwhcdp> Test-Netconnection -ComputerName smtprelay.lmig.com -Port 25
+WARNING: Name resolution of smtprelay.lmig.com failed
+
+
+ComputerName   : smtprelay.lmig.com
+RemoteAddress  :
+InterfaceAlias :
+SourceAddress  :
+PingSucceeded  : False
+
+
+
+PS C:\Users\cosvcpdwhcdp> Test-Netconnection -ComputerName smtprelay.lmig.com -Port 587
+WARNING: Name resolution of smtprelay.lmig.com failed
+
+
+ComputerName   : smtprelay.lmig.com
+RemoteAddress  :
+InterfaceAlias :
+SourceAddress  :
+PingSucceeded  : False
+
+
+
+PS C:\Users\cosvcpdwhcdp> Test-Netconnection -ComputerName smtprelay.lmig.com -Port 465
+WARNING: Name resolution of smtprelay.lmig.com failed
+
+
+ComputerName   : smtprelay.lmig.com
+RemoteAddress  :
+InterfaceAlias :
+SourceAddress  :
+PingSucceeded  : False          
 
 
 /**********************************************************************/
