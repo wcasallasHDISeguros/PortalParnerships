@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="6/4/2025 9:03:18 AM"
@@ -11,21 +11,78 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="IPA - 06 SobreComisiones 2 Genera IPA"
   DTS:PackageType="5"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{A8ECCE6E-4C7C-4724-B70C-7EC8E13959AC}">
+  DTS:VersionBuild="45"
+  DTS:VersionGUID="{580E4FEF-DBB8-41DA-8649-53F7E81A6DDF}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DF81F5D0-C7C6-4375-808B-0C2C9A9B1261}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="fecha_cargue_fuente">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{403C1468-5788-406B-8DEA-E79EE6D14E29}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="periodo_contable">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C923E43F-FF94-4C65-9514-F5143FC7B4D1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="rs_periodos">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{176D697C-3631-4137-BC7F-DA6DB7DC9081}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="v_errores">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{62774388-FF01-4879-9CF8-BDBDDA31BBDA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="v_mailto">
+      <DTS:VariableValue
+        DTS:DataType="8">Wilson.Casallas@outsourcing.hdiseguros.com.co</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
       DTS:refId="Package\08_1 Cargue IPA"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
+      DTS:Disabled="True"
       DTS:DTSID="{33a910ca-2708-44cd-a446-b7d71e9b180c}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="08_1 Cargue IPA"
-      DTS:ThreadHint="0">
+      DTS:ThreadHint="1">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -37,11 +94,12 @@
       DTS:refId="Package\08_2 Publica interfaces"
       DTS:CreationName="Microsoft.ExecuteProcess"
       DTS:Description="Execute Process Task"
+      DTS:Disabled="True"
       DTS:DTSID="{2cc65d47-952c-4d60-8fa1-76d57917fa0b}"
       DTS:ExecutableType="Microsoft.ExecuteProcess"
       DTS:LocaleID="-1"
       DTS:ObjectName="08_2 Publica interfaces"
-      DTS:ThreadHint="0">
+      DTS:ThreadHint="1">
       <DTS:Variables />
       <DTS:ObjectData>
         <ExecuteProcessData
@@ -54,11 +112,12 @@
       DTS:refId="Package\08_3 Publica validacion"
       DTS:CreationName="Microsoft.ExecuteProcess"
       DTS:Description="Execute Process Task"
+      DTS:Disabled="True"
       DTS:DTSID="{1d2e989a-2369-4b63-9e13-254e322e1928}"
       DTS:ExecutableType="Microsoft.ExecuteProcess"
       DTS:LocaleID="-1"
       DTS:ObjectName="08_3 Publica validacion"
-      DTS:ThreadHint="0">
+      DTS:ThreadHint="1">
       <DTS:Variables />
       <DTS:ObjectData>
         <ExecuteProcessData
@@ -67,8 +126,134 @@
           WorkingDirectory="G:\Archivos\_Python\financiero\" />
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Destinatarios"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{BD46240D-BC6C-4A40-B74D-C7440325B1DB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Destinatarios"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CD6DBA8B-A048-4900-93C2-C513D5A54F3F}"
+          SQLTask:SqlStatementSource="select max(parametro_texto) AS mailto&#xA;From ifrs17.parametros&#xA;where parametro = 'EMAIL Prueba SSIS' /* 'EMAIL VALIDACION IPA'*/"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::v_mailto" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Periodos"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F244DE76-4760-449B-BA60-455695F3D86D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Periodos"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CD6DBA8B-A048-4900-93C2-C513D5A54F3F}"
+          SQLTask:SqlStatementSource="SELECT DISTINCT&#xA;       CAST(s.periodo_contable AS integer) AS periodo_contable,&#xA;       TO_CHAR(s.fecha_ejecucion_dwh,'YYYYMMDD_HH24MISS') AS fecha_cargue_fuente&#xA;FROM middleware_pruebas.dwh_sobrecomisiones_dia s&#xA;WHERE s.periodo_contable   IS NOT NULL&#xA;  AND s.fecha_ejecucion_dwh IS NOT NULL&#xA;ORDER BY 1, 2"
+          SQLTask:ResultType="ResultSetType_Rowset" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::rs_periodos" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Loop Periodos"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{7D13F64B-B739-4B6C-AFB7-11CB34A1F5D7}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:MaxErrorCount="100"
+      DTS:ObjectName="Loop Periodos">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachADOEnumerator"
+        DTS:DTSID="{1B5048F7-18FF-4CF0-B53A-5FCDBE74EFF7}"
+        DTS:ObjectName="{1B5048F7-18FF-4CF0-B53A-5FCDBE74EFF7}">
+        <DTS:ObjectData>
+          <FEEADO
+            EnumType="EnumerateRowsInFirstTable"
+            VarName="User::rs_periodos" />
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="CALL periodo 0"
+          DTS:DTSID="{177C438F-3465-4767-B823-E2F0F51B3F49}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SP Pro_Sobrecomisiones"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Description">"CALL periodo " + (DT_WSTR,10) @[User::periodo_contable]</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{CD6DBA8B-A048-4900-93C2-C513D5A54F3F}"
+              SQLTask:SqlStatementSource="CALL ipa_pruebas.pro_sobrecomisiones(?,?)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::periodo_contable"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="11"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::fecha_cargue_fuente"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="16"
+                SQLTask:ParameterSize="20" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{6854DFC6-EF1D-43CF-A32D-E0E3C4A0033C}"
+          DTS:ObjectName="{6854DFC6-EF1D-43CF-A32D-E0E3C4A0033C}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::periodo_contable" />
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{D367D55B-6AF5-4901-847C-E93407746D50}"
+          DTS:ObjectName="{D367D55B-6AF5-4901-847C-E93407746D50}"
+          DTS:ValueIndex="1"
+          DTS:VariableName="User::fecha_cargue_fuente" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{BC7AD079-9D6E-4E94-8433-A020C4A09247}"
+      DTS:From="Package\Get Periodos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Get Destinatarios" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{BD6407A9-6965-4253-B90B-D22904F91631}"
+      DTS:From="Package\Get Destinatarios"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Loop Periodos" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 17]"
       DTS:CreationName=""
@@ -97,45 +282,108 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="161.6,44"
+          Size="161.333333333334,44"
           Id="Package\08_1 Cargue IPA"
           TopLeft="60,60" />
         <NodeLayout
-          Size="190.4,42.4"
+          Size="190.666666666667,42.6666666666667"
           Id="Package\08_2 Publica interfaces"
-          TopLeft="68.791671164952,133.712282098631" />
+          TopLeft="69.4166711370124,133.712282098631" />
         <NodeLayout
-          Size="188,41.6"
+          Size="188,41.3333333333334"
           Id="Package\08_3 Publica validacion"
           TopLeft="66.833340672154,209.477195814843" />
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Get Destinatarios"
+          TopLeft="412.499981559814,152.578945693134" />
+        <NodeLayout
+          Size="141.333333333334,42.6666666666667"
+          Id="Package\Get Periodos"
+          TopLeft="423.749981056899,54.7990424605184" />
+        <NodeLayout
+          Size="208.666666666667,42.6666666666667"
+          Id="Package\Loop Periodos\SP Pro_Sobrecomisiones"
+          TopLeft="22.4772541092887,23.036679706245" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="252,122.666666666667"
+          Size="252,166"
+          Id="Package\Loop Periodos"
+          TopLeft="372.727256065066,254.899518732354" />
         <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 17]"
-          TopLeft="140.8,104">
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="494.124981308356,97.465709127185">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="23.191671164952,29.7122820986307"
+              EndConnector="0,55.1132365659493"
               Start="0,0"
-              End="23.191671164952,22.2122820986307">
+              End="0,47.6132365659493">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,10.8561410493153" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,10.8561410493153"
-                    Point2="0,14.8561410493153"
-                    Point3="4,14.8561410493153" />
+                    End="0,47.6132365659493" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="496.280285479107,195.245612359801">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.6539063725533"
+              Start="0,0"
+              End="0,52.1539063725533">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
                   <mssgle:LineSegment
-                    End="19.191671164952,14.8561410493153" />
-                  <mssgle:CubicBezierSegment
-                    Point1="19.191671164952,14.8561410493153"
-                    Point2="23.191671164952,14.8561410493153"
-                    Point3="23.191671164952,18.8561410493153" />
+                    End="0,52.1539063725533" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 17]"
+          TopLeft="140.666666666667,104">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="24.083337803679,29.712282098631"
+              Start="0,0"
+              End="24.083337803679,22.212282098631">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
                   <mssgle:LineSegment
-                    End="23.191671164952,22.2122820986307" />
+                    End="0,10.8561410493155" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.8561410493155"
+                    Point2="0,14.8561410493155"
+                    Point3="4,14.8561410493155" />
+                  <mssgle:LineSegment
+                    End="20.083337803679,14.8561410493155" />
+                  <mssgle:CubicBezierSegment
+                    Point1="20.083337803679,14.8561410493155"
+                    Point2="24.083337803679,14.8561410493155"
+                    Point3="24.083337803679,18.8561410493155" />
+                  <mssgle:LineSegment
+                    End="24.083337803679,22.212282098631" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -146,18 +394,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 18]"
-          TopLeft="162.412505918553,176.112282098631">
+          TopLeft="162.79167257125,176.378948765298">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,33.3649137162128"
+              EndConnector="0,33.0982470495453"
               Start="0,0"
-              End="0,25.8649137162128">
+              End="0,25.5982470495453">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.8649137162128" />
+                    End="0,25.5982470495453" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
