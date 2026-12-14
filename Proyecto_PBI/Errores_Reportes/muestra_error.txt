@@ -75,50 +75,22 @@ WHERE periodo_contable = 202605;
 /******************************************************************/
 --Errores a la hora de correr el SP 
 
-PS C:\Users\cosvcpdwhcdp> nslookup smtprelay.com
+PS C:\Users\cosvcpdwhcdp> nslookup smtprelay.lmig.com
 Server:  ip-172-16-4-2.ec2.internal
 Address:  172.16.4.2
 
-Non-authoritative answer:
-Name:    smtprelay.com
-Addresses:  166.117.53.61
-          99.83.224.181
-
-
-PS C:\Users\cosvcpdwhcdp> Test-Netconnection -ComputerName smtprelay.lmig.com -Port 25
-WARNING: Name resolution of smtprelay.lmig.com failed
-
-
-ComputerName   : smtprelay.lmig.com
-RemoteAddress  :
-InterfaceAlias :
-SourceAddress  :
-PingSucceeded  : False
-
-
-
-PS C:\Users\cosvcpdwhcdp> Test-Netconnection -ComputerName smtprelay.lmig.com -Port 587
-WARNING: Name resolution of smtprelay.lmig.com failed
-
-
-ComputerName   : smtprelay.lmig.com
-RemoteAddress  :
-InterfaceAlias :
-SourceAddress  :
-PingSucceeded  : False
-
-
-
-PS C:\Users\cosvcpdwhcdp> Test-Netconnection -ComputerName smtprelay.lmig.com -Port 465
-WARNING: Name resolution of smtprelay.lmig.com failed
-
-
-ComputerName   : smtprelay.lmig.com
-RemoteAddress  :
-InterfaceAlias :
-SourceAddress  :
-PingSucceeded  : False          
-
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+*** Request to ip-172-16-4-2.ec2.internal timed-out
+PS C:\Users\cosvcpdwhcdp> Resolve-DnsName smtprelay.lmig.com
+Resolve-DnsName : smtprelay.lmig.com : This operation returned because the timeout period expired
+At line:1 char:1
++ Resolve-DnsName smtprelay.lmig.com
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationTimeout: (smtprelay.lmig.com:String) [Resolve-DnsName], Win32Exception
+    + FullyQualifiedErrorId : ERROR_TIMEOUT,Microsoft.DnsClient.Commands.ResolveDnsName
 
 /**********************************************************************/
 
