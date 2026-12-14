@@ -87,6 +87,18 @@ CREATE TABLE IF NOT EXISTS ipa_pruebas.dwh_sobrecomisiones_valida
 );
 
 
+--------Validación tablas del SP Pro_sobrecomisiones_valida
+
+SELECT 'dwh_valida' AS tabla,
+       COUNT(*) AS cantidad_registros
+FROM ipa_pruebas.dwh_valida
+
+UNION ALL
+
+SELECT 'dwh_sobrecomisiones_valida',
+       COUNT(*)
+FROM ipa_pruebas.dwh_sobrecomisiones_valida;
+
 /******************************************************************/
 --Errores a la hora de correr el SP 
 
