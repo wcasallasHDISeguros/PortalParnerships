@@ -61,6 +61,7 @@ CREATE TABLE middleware_pruebas.dwh_sobrecomisiones_h
 
 
 
+
 INSERT INTO middleware_pruebas.dwh_sobrecomisiones_dia
 SELECT *
 FROM middleware.dwh_sobrecomisiones_dia
@@ -71,6 +72,20 @@ INSERT INTO middleware_pruebas.dwh_sobrecomisiones_h
 SELECT *
 FROM middleware.dwh_sobrecomisiones_h
 WHERE periodo_contable = 202605;
+
+
+----Tablas del SP Pro_sobrecomisiones_valida
+
+CREATE TABLE IF NOT EXISTS ipa_pruebas.dwh_valida
+(
+    LIKE ipa.dwh_valida INCLUDING DEFAULTS
+);
+
+CREATE TABLE IF NOT EXISTS ipa_pruebas.dwh_sobrecomisiones_valida
+(
+    LIKE ipa.dwh_sobrecomisiones_valida INCLUDING DEFAULTS
+);
+
 
 /******************************************************************/
 --Errores a la hora de correr el SP 
