@@ -99,6 +99,29 @@ SELECT 'dwh_sobrecomisiones_valida',
        COUNT(*)
 FROM ipa_pruebas.dwh_sobrecomisiones_valida;
 
+------------------Validar importes contables
+
+SELECT
+    '01. DWH_VALIDA' AS tabla,
+    COUNT(*) AS cantidad_registros,
+    SUM(CAST(sapamount AS NUMERIC(38,0))) AS suma_neta,
+    SUM(ABS(CAST(sapamount AS NUMERIC(38,0)))) AS suma_absoluta,
+    MIN(fecha_lectura) AS fecha_ingesta_min,
+    MAX(fecha_lectura) AS fecha_ingesta_max
+FROM ipa_pruebas.dwh_valida
+
+UNION ALL
+
+SELECT
+    '02. DWH_SOBRECOMISIONES_VALIDA',
+    COUNT(*),
+    SUM(CAST(sapamount AS NUMERIC(38,0))),
+    SUM(ABS(CAST(sapamount AS NUMERIC(38,0)))),
+    MIN(fecha_lectura),
+    MAX(fecha_lectura)
+FROM ipa_pruebas.dwh_sobrecomisiones_valida;
+
+
 /******************************************************************/
 --Errores a la hora de correr el SP 
 
