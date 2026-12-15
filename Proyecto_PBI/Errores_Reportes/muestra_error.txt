@@ -191,6 +191,48 @@ FROM middleware_pruebas.dwh_sobrecomisiones_h
 WHERE periodo_contable = '202605'
 GROUP BY 1, 2;
 
+---------------------------------------------------------
+---SQLSERVER
+SELECT
+    periodo_contable,
+    fecha_cargue_fuente,
+    sapcompanycode,
+    sapglaccount,
+    sapcurrencykey,
+    COUNT(*) AS cantidad_registros,
+    SUM(CAST(sapamount AS NUMERIC(38,0))) AS suma_neta,
+    SUM(ABS(CAST(sapamount AS NUMERIC(38,0))))
+        AS suma_absoluta
+FROM liberty.ipa.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+  AND fecha_cargue_fuente = '20260521_155626'
+GROUP BY
+    periodo_contable,
+    fecha_cargue_fuente,
+    sapcompanycode,
+    sapglaccount,
+    sapcurrencykey
+ORDER BY 1,2,3,4,5;
+
+---REDSHIFT
+SELECT
+    periodo_contable,
+    fecha_cargue_fuente,
+    sapcompanycode,
+    sapglaccount,
+    sapcurrencykey,
+    COUNT(*) AS cantidad_registros,
+    SUM(CAST(sapamount AS NUMERIC(38,0))) AS suma_neta,
+    SUM(ABS(CAST(sapamount AS NUMERIC(38,0))))
+        AS suma_absoluta
+FROM ipa_pruebas.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+  AND fecha_cargue_fuente = '20260521_155626'
+GROUP BY 1,2,3,4,5
+ORDER BY 1,2,3,4,5;
+
+
+
 
 /******************************************************************/
 --Errores a la hora de correr el SP 
