@@ -169,6 +169,19 @@ WHERE a.registros IS NULL
 ORDER BY 1, 2, 3;
 
 
+---Valida el periodo y fecha de cargue fuente
+SELECT
+    periodo_contable,
+    fecha_cargue_fuente,
+    extractid,
+    sapcompanycode,
+    COUNT(*) AS cantidad_registros,
+    SUM(CAST(sapamount AS NUMERIC(38,0))) AS importe
+FROM ipa_pruebas.dwh_sobrecomisiones_valida
+GROUP BY 1, 2, 3, 4
+ORDER BY 1, 2, 3, 4;
+
+
 /******************************************************************/
 --Errores a la hora de correr el SP 
 
