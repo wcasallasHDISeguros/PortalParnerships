@@ -122,6 +122,53 @@ SELECT
 FROM ipa_pruebas.dwh_sobrecomisiones_valida;
 
 
+
+-----Validar Importes por cuenta contables
+
+WITH origen AS (
+    SELECT
+        sapcompanycode,
+        sapglaccount,
+        sapcurrencykey,
+        COUNT(*) AS registros,
+        SUM(CAST(sapamount AS NUMERIC(38,0))) AS importe
+    FROM ipa_pruebas.dwh_valida
+    GROUP BY 1, 2, 3
+),
+destino AS (
+    SELECT
+        sapcompanycode,
+        sapglaccount,
+        sapcurrencykey,
+        COUNT(*) AS registros,
+        SUM(CAST(sapamount AS NUMERIC(38,0))) AS importe
+    FROM ipa_pruebas.dwh_sobrecomisiones_valida
+    GROUP BY 1, 2, 3
+)
+SELECT
+    COALESCE(a.sapcompanycode,b.sapcompanycode) AS compania,
+    COALESCE(a.sapglaccount,b.sapglaccount) AS cuenta,
+    COALESCE(a.sapcurrencykey,b.sapcurrencykey) AS moneda,
+    a.registros AS registros_origen,
+    b.registros AS registros_destino,
+    a.importe AS importe_origen,
+    b.importe AS importe_destino,
+    COALESCE(a.registros,0) - COALESCE(b.registros,0)
+        AS diferencia_registros,
+    COALESCE(a.importe,0) - COALESCE(b.importe,0)
+        AS diferencia_importe
+FROM origen a
+FULL OUTER JOIN destino b
+    ON a.sapcompanycode = b.sapcompanycode
+   AND a.sapglaccount = b.sapglaccount
+   AND a.sapcurrencykey = b.sapcurrencykey
+WHERE a.registros IS NULL
+   OR b.registros IS NULL
+   OR a.registros <> b.registros
+   OR a.importe <> b.importe
+ORDER BY 1, 2, 3;
+
+
 /******************************************************************/
 --Errores a la hora de correr el SP 
 
