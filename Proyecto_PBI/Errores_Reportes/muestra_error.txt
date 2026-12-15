@@ -206,6 +206,40 @@ FROM liberty.ipa.secuencia_extract_id
 WHERE periodo_contable = 202605
   AND interfaz = 'COLSOBRECOMISIONES';
 
+
+
+SELECT
+    periodo_contable,
+    FORMAT(fecha_ejecucion_dwh, 'yyyyMMdd_HHmmss')
+        AS fecha_cargue_fuente,
+    COUNT(*) AS cantidad_registros,
+    SUM(CAST(valor_apunte_absoluto AS NUMERIC(18,0)))
+        AS suma_neta,
+    SUM(ABS(CAST(valor_apunte_absoluto AS NUMERIC(18,0))))
+        AS suma_absoluta
+FROM liberty.middleware.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+GROUP BY
+    periodo_contable,
+    FORMAT(fecha_ejecucion_dwh, 'yyyyMMdd_HHmmss');
+
+
+SELECT
+    periodo_contable,
+    TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
+        AS fecha_cargue_fuente,
+    COUNT(*) AS cantidad_registros,
+    SUM(CAST(valor_apunte_absoluto AS NUMERIC(18,0)))
+        AS suma_neta,
+    SUM(ABS(CAST(valor_apunte_absoluto AS NUMERIC(18,0))))
+        AS suma_absoluta
+FROM middleware_pruebas.dwh_sobrecomisiones_h
+WHERE periodo_contable = '202605'
+GROUP BY 1, 2;    
+
+
+
+
 /******************************************************************/
 --Errores a la hora de correr el SP 
 
