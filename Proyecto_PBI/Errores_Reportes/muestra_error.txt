@@ -182,6 +182,30 @@ GROUP BY 1, 2, 3, 4
 ORDER BY 1, 2, 3, 4;
 
 
+---Validaciones conta la tabla historica de SQLSERVER
+SELECT
+    '01. MIDDLEWARE HISTORICO' AS tabla,
+    COUNT(*) AS cantidad_registros
+FROM liberty.middleware.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+
+UNION ALL
+
+SELECT
+    '02. IPA HISTORICO',
+    COUNT(*)
+FROM liberty.ipa.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+
+UNION ALL
+
+SELECT
+    '03. SECUENCIA EXTRACT ID',
+    COUNT(*)
+FROM liberty.ipa.secuencia_extract_id
+WHERE periodo_contable = 202605
+  AND interfaz = 'COLSOBRECOMISIONES';
+
 /******************************************************************/
 --Errores a la hora de correr el SP 
 
