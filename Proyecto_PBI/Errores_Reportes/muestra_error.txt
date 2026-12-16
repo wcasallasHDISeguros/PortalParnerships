@@ -342,3 +342,23 @@ SELECT *
 FROM ipa_pruebas.secuencia_extract_id
 WHERE periodo_contable = 202605
   AND interfaz = 'COLSOBRECOMISIONES';
+
+
+
+
+
+
+  /******************************************/*
+  --Consulta que valida si la fecha de cargue esta bien en las dos tablas fuentes, para poder ejecutar el Proceso
+  SELECT DISTINCT
+    CAST(d.periodo_contable AS INTEGER) AS periodo_contable,
+    TO_CHAR(d.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
+        AS fecha_cargue_dia
+FROM middleware.dwh_sobrecomisiones_dia d
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM middleware.dwh_sobrecomisiones_h h
+    WHERE h.periodo_contable = d.periodo_contable
+      AND TO_CHAR(h.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
+          = TO_CHAR(d.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
+);
