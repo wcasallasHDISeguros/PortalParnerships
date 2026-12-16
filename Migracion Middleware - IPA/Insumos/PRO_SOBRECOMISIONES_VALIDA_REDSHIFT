@@ -120,7 +120,7 @@ select 'COLGenerica' SAPExtractName --COLSobreComisiones
 	,hch.Mapped_SAPChannel SAPChannel
 	,coalesce(hgc1.Mapped_SAPCountryGLAccount, hgc2.Mapped_SAPCountryGLAccount, hgc3.Mapped_SAPCountryGLAccount, hgc4.Mapped_SAPCountryGLAccount) SAPCountryGLAccount
 	,coalesce(hcb.Mapped_SAPCodeBlock1, '') SAPCodeBlock1	--de no encontrarse en la tabla de homologación debe ir vacío	
-	,GETDATE() AS fecha_lectura
+	,TIMEZONE('America/Bogota', CAST(GETDATE() AS TIMESTAMPTZ)) AS fecha_lectura
 	,to_char(b.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS') fecha_cargue_fuente
 	,CAST(b.periodo_contable AS INTEGER)
 	--
