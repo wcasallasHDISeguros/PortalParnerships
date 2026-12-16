@@ -362,3 +362,22 @@ WHERE NOT EXISTS (
       AND TO_CHAR(h.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
           = TO_CHAR(d.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
 );
+
+
+SELECT DISTINCT
+    'DIARIA' AS tabla,
+    CAST(periodo_contable AS INTEGER) AS periodo_contable,
+    TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
+        AS fecha_cargue_fuente
+FROM middleware.dwh_sobrecomisiones_dia
+
+UNION ALL
+
+SELECT DISTINCT
+    'HISTORICA' AS tabla,
+    CAST(periodo_contable AS INTEGER) AS periodo_contable,
+    TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
+        AS fecha_cargue_fuente
+FROM middleware.dwh_sobrecomisiones_h
+
+ORDER BY periodo_contable, tabla, fecha_cargue_fuente;
