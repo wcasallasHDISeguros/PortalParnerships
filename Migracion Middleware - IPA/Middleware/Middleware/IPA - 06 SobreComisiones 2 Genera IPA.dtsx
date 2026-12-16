@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="IPA - 06 SobreComisiones 2 Genera IPA"
   DTS:PackageType="5"
-  DTS:VersionBuild="45"
-  DTS:VersionGUID="{580E4FEF-DBB8-41DA-8649-53F7E81A6DDF}">
+  DTS:VersionBuild="67"
+  DTS:VersionGUID="{100085C4-8E5B-418E-AB84-8F69E971D0B7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -61,6 +61,16 @@
       DTS:ObjectName="v_errores">
       <DTS:VariableValue
         DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CD67D9E5-8BFE-4E58-99A7-F481BBBF1107}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="v_error_detalle">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -175,7 +185,6 @@
       DTS:DTSID="{7D13F64B-B739-4B6C-AFB7-11CB34A1F5D7}"
       DTS:ExecutableType="STOCK:FOREACHLOOP"
       DTS:LocaleID="-1"
-      DTS:MaxErrorCount="100"
       DTS:ObjectName="Loop Periodos">
       <DTS:ForEachEnumerator
         DTS:CreationName="Microsoft.ForEachADOEnumerator"
@@ -195,16 +204,295 @@
           DTS:Description="CALL periodo 0"
           DTS:DTSID="{177C438F-3465-4767-B823-E2F0F51B3F49}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:FailParentOnFailure="True"
           DTS:LocaleID="-1"
           DTS:ObjectName="SP Pro_Sobrecomisiones"
           DTS:ThreadHint="0">
           <DTS:Variables />
           <DTS:PropertyExpression
             DTS:Name="Description">"CALL periodo " + (DT_WSTR,10) @[User::periodo_contable]</DTS:PropertyExpression>
+          <DTS:EventHandlers>
+            <DTS:EventHandler
+              DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnError]"
+              DTS:CreationName="OnError"
+              DTS:DTSID="{820B9441-A4F6-4B7F-A6C0-D421CD9BB156}"
+              DTS:EventID="0"
+              DTS:EventName="OnError"
+              DTS:LocaleID="-1">
+              <DTS:Variables>
+                <DTS:Variable
+                  DTS:CreationName=""
+                  DTS:Description="The propagate property of the event"
+                  DTS:DTSID="{72F3C60B-BBD7-478B-A74D-E1885F4FA7FA}"
+                  DTS:IncludeInDebugDump="6789"
+                  DTS:Namespace="System"
+                  DTS:ObjectName="Propagate">
+                  <DTS:VariableValue
+                    DTS:DataType="11">-1</DTS:VariableValue>
+                </DTS:Variable>
+              </DTS:Variables>
+              <DTS:Executables>
+                <DTS:Executable
+                  DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnError]\Capturar Error Redshift"
+                  DTS:CreationName="Microsoft.ExpressionTask"
+                  DTS:Description="Expression Task"
+                  DTS:DTSID="{DE9E98B6-F022-4592-8169-F64A0B0D0A45}"
+                  DTS:ExecutableType="Microsoft.ExpressionTask"
+                  DTS:LocaleID="-1"
+                  DTS:ObjectName="Capturar Error Redshift">
+                  <DTS:Variables />
+                  <DTS:ObjectData>
+                    <ExpressionTask
+                      Expression="@[User::v_error_detalle] =  @[User::v_error_detalle] + &quot;\r\n&quot; + @[System::ErrorDescription]" />
+                  </DTS:ObjectData>
+                </DTS:Executable>
+              </DTS:Executables>
+            </DTS:EventHandler>
+            <DTS:EventHandler
+              DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnTaskFailed]"
+              DTS:CreationName="OnTaskFailed"
+              DTS:DTSID="{4ABBBFB6-BDF1-4FC2-93A5-7103C672A1B9}"
+              DTS:EventID="6619235"
+              DTS:EventName="OnTaskFailed"
+              DTS:LocaleID="-1">
+              <DTS:Variables>
+                <DTS:Variable
+                  DTS:CreationName=""
+                  DTS:Description="The propagate property of the event"
+                  DTS:DTSID="{A917D9BD-F46F-4886-8FC1-799668DBF3EC}"
+                  DTS:IncludeInDebugDump="6789"
+                  DTS:Namespace="System"
+                  DTS:ObjectName="Propagate">
+                  <DTS:VariableValue
+                    DTS:DataType="11">-1</DTS:VariableValue>
+                </DTS:Variable>
+              </DTS:Variables>
+              <DTS:Executables>
+                <DTS:Executable
+                  DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnTaskFailed]\Enviar correo de error"
+                  DTS:CreationName="Microsoft.SendMailTask"
+                  DTS:Description="Send Mail Task"
+                  DTS:DTSID="{12FD051E-F256-450E-A804-6C07E32A01DC}"
+                  DTS:ExecutableType="Microsoft.SendMailTask"
+                  DTS:LocaleID="-1"
+                  DTS:ObjectName="Enviar correo de error">
+                  <DTS:Variables />
+                  <DTS:PropertyExpression
+                    DTS:Name="MessageSource">"ERROR EN EL PROCESAMIENTO DE SOBRECOMISIONES"
++ "\r\n\r\n"
++ "Motor de base de datos: Amanzon Redshift"
++ "\r\n"
++ "Procedimiento: ipa.pro_sobrecomisiones"
++ "\r\n"
++ "Periodo contable: "
++ (DT_WSTR,10)  @[User::periodo_contable]
++ "\r\n"
++ "Fecha cargue fuente: "
++  @[User::fecha_cargue_fuente]
++ "\r\n\r\n"
++ "Detalle del error"
++ "\r\n"
++ @[User::v_error_detalle]</DTS:PropertyExpression>
+                  <DTS:PropertyExpression
+                    DTS:Name="Subject">"ERROR IPA SOBRECOMISIONES - Periodo " + (DT_WSTR,10)  @[User::periodo_contable]</DTS:PropertyExpression>
+                  <DTS:PropertyExpression
+                    DTS:Name="ToLine">@[User::v_mailto]</DTS:PropertyExpression>
+                  <DTS:ObjectData>
+                    <SendMailTask:SendMailTaskData
+                      SendMailTask:SMTPServer="{62575D33-FBB2-4CFE-BC85-6626D1034420}"
+                      SendMailTask:From="dwh@hdiseguros.com.co"
+                      SendMailTask:To="Wilson.Casallas@outsourcing.hdiseguros.com.co"
+                      SendMailTask:Subject="ERROR IPA SOBRECOMISIONES - Periodo 0"
+                      SendMailTask:MessageSource="ERROR EN EL PROCESAMIENTO DE SOBRECOMISIONES&#xA;&#xA;Motor de base de datos: Amanzon Redshift&#xA;Procedimiento: ipa.pro_sobrecomisiones&#xA;Periodo contable: 0&#xA;Fecha cargue fuente: &#xA;&#xA;Detalle del error&#xA;" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+                  </DTS:ObjectData>
+                </DTS:Executable>
+                <DTS:Executable
+                  DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnTaskFailed]\Incrementar Contador de errores"
+                  DTS:CreationName="Microsoft.ExpressionTask"
+                  DTS:Description="Expression Task"
+                  DTS:DTSID="{DAE6974C-8CA5-41F2-8B9F-7286DC8A3DC5}"
+                  DTS:ExecutableType="Microsoft.ExpressionTask"
+                  DTS:LocaleID="-1"
+                  DTS:ObjectName="Incrementar Contador de errores">
+                  <DTS:Variables />
+                  <DTS:ObjectData>
+                    <ExpressionTask
+                      Expression="@[User::v_errores] =  @[User::v_errores] + 1" />
+                  </DTS:ObjectData>
+                </DTS:Executable>
+              </DTS:Executables>
+              <DTS:PrecedenceConstraints>
+                <DTS:PrecedenceConstraint
+                  DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnTaskFailed].PrecedenceConstraints[Constraint]"
+                  DTS:CreationName=""
+                  DTS:DTSID="{D59C2788-FFBA-4DA4-BBD3-596522797137}"
+                  DTS:From="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnTaskFailed]\Incrementar Contador de errores"
+                  DTS:LogicalAnd="True"
+                  DTS:ObjectName="Constraint"
+                  DTS:To="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnTaskFailed]\Enviar correo de error" />
+              </DTS:PrecedenceConstraints>
+            </DTS:EventHandler>
+          </DTS:EventHandlers>
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
               SQLTask:Connection="{CD6DBA8B-A048-4900-93C2-C513D5A54F3F}"
-              SQLTask:SqlStatementSource="CALL ipa_pruebas.pro_sobrecomisiones(?,?)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              SQLTask:SqlStatementSource="--CALL ipa_pruebas.pro_prueba_excepciones(?,?)&#xA;CALL ipa_pruebas.pro_sobrecomisiones(?,?)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::periodo_contable"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="11"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::fecha_cargue_fuente"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="16"
+                SQLTask:ParameterSize="20" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="CALL periodo 0"
+          DTS:DTSID="{bdec746f-c602-48ce-9974-6ff458190862}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:FailParentOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SP Pro_Sobrecomisiones_Valida"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Description">"CALL periodo " + (DT_WSTR,10) @[User::periodo_contable]</DTS:PropertyExpression>
+          <DTS:EventHandlers>
+            <DTS:EventHandler
+              DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnError]"
+              DTS:CreationName="OnError"
+              DTS:DTSID="{98712dc9-6270-4ecb-86cc-c7062db6d612}"
+              DTS:EventID="0"
+              DTS:EventName="OnError"
+              DTS:LocaleID="-1">
+              <DTS:Variables>
+                <DTS:Variable
+                  DTS:CreationName=""
+                  DTS:Description="The propagate property of the event"
+                  DTS:DTSID="{177a33fa-52c4-44f6-9933-d55822045a2b}"
+                  DTS:IncludeInDebugDump="6789"
+                  DTS:Namespace="System"
+                  DTS:ObjectName="Propagate">
+                  <DTS:VariableValue
+                    DTS:DataType="11">-1</DTS:VariableValue>
+                </DTS:Variable>
+              </DTS:Variables>
+              <DTS:Executables>
+                <DTS:Executable
+                  DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnError]\Capturar Error Redshift"
+                  DTS:CreationName="Microsoft.ExpressionTask"
+                  DTS:Description="Expression Task"
+                  DTS:DTSID="{8df8aaed-f38c-4338-aa3b-3d2310a6ab7e}"
+                  DTS:ExecutableType="Microsoft.ExpressionTask"
+                  DTS:LocaleID="-1"
+                  DTS:ObjectName="Capturar Error Redshift">
+                  <DTS:Variables />
+                  <DTS:ObjectData>
+                    <ExpressionTask
+                      Expression="@[User::v_error_detalle] =  @[User::v_error_detalle] + &quot;\r\n&quot; + @[System::ErrorDescription]" />
+                  </DTS:ObjectData>
+                </DTS:Executable>
+              </DTS:Executables>
+            </DTS:EventHandler>
+            <DTS:EventHandler
+              DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnTaskFailed]"
+              DTS:CreationName="OnTaskFailed"
+              DTS:DTSID="{24b8e8ea-22a8-46b1-824b-88c3f3cf0e98}"
+              DTS:EventID="6619235"
+              DTS:EventName="OnTaskFailed"
+              DTS:LocaleID="-1">
+              <DTS:Variables>
+                <DTS:Variable
+                  DTS:CreationName=""
+                  DTS:Description="The propagate property of the event"
+                  DTS:DTSID="{e9372f36-4e7d-4c94-9b9f-b4603505eebf}"
+                  DTS:IncludeInDebugDump="6789"
+                  DTS:Namespace="System"
+                  DTS:ObjectName="Propagate">
+                  <DTS:VariableValue
+                    DTS:DataType="11">-1</DTS:VariableValue>
+                </DTS:Variable>
+              </DTS:Variables>
+              <DTS:Executables>
+                <DTS:Executable
+                  DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnTaskFailed]\Enviar correo de error"
+                  DTS:CreationName="Microsoft.SendMailTask"
+                  DTS:Description="Send Mail Task"
+                  DTS:DTSID="{109eb92a-5c01-4e5d-ad0c-097af5a7cd6c}"
+                  DTS:ExecutableType="Microsoft.SendMailTask"
+                  DTS:LocaleID="-1"
+                  DTS:ObjectName="Enviar correo de error">
+                  <DTS:Variables />
+                  <DTS:PropertyExpression
+                    DTS:Name="MessageSource">"ERROR EN EL PROCESAMIENTO DE SOBRECOMISIONES"
++ "\r\n\r\n"
++ "Motor de base de datos: Amanzon Redshift"
++ "\r\n"
++ "Procedimiento: ipa.pro_sobrecomisiones"
++ "\r\n"
++ "Periodo contable: "
++ (DT_WSTR,10)  @[User::periodo_contable]
++ "\r\n"
++ "Fecha cargue fuente: "
++  @[User::fecha_cargue_fuente]
++ "\r\n\r\n"
++ "Detalle del error"
++ "\r\n"
++ @[User::v_error_detalle]</DTS:PropertyExpression>
+                  <DTS:PropertyExpression
+                    DTS:Name="Subject">"ERROR IPA SOBRECOMISIONES - Periodo " + (DT_WSTR,10)  @[User::periodo_contable]</DTS:PropertyExpression>
+                  <DTS:PropertyExpression
+                    DTS:Name="ToLine">@[User::v_mailto]</DTS:PropertyExpression>
+                  <DTS:ObjectData>
+                    <SendMailTask:SendMailTaskData
+                      SendMailTask:SMTPServer="{62575D33-FBB2-4CFE-BC85-6626D1034420}"
+                      SendMailTask:From="dwh@hdiseguros.com.co"
+                      SendMailTask:To="Wilson.Casallas@outsourcing.hdiseguros.com.co"
+                      SendMailTask:Subject="ERROR IPA SOBRECOMISIONES - Periodo 0"
+                      SendMailTask:MessageSource="ERROR EN EL PROCESAMIENTO DE SOBRECOMISIONES&#xA;&#xA;Motor de base de datos: Amanzon Redshift&#xA;Procedimiento: ipa.pro_sobrecomisiones&#xA;Periodo contable: 0&#xA;Fecha cargue fuente: &#xA;&#xA;Detalle del error&#xA;" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+                  </DTS:ObjectData>
+                </DTS:Executable>
+                <DTS:Executable
+                  DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnTaskFailed]\Incrementar Contador de errores"
+                  DTS:CreationName="Microsoft.ExpressionTask"
+                  DTS:Description="Expression Task"
+                  DTS:DTSID="{a9623cdb-6117-4809-ae87-bdf2f42e09a7}"
+                  DTS:ExecutableType="Microsoft.ExpressionTask"
+                  DTS:LocaleID="-1"
+                  DTS:ObjectName="Incrementar Contador de errores">
+                  <DTS:Variables />
+                  <DTS:ObjectData>
+                    <ExpressionTask
+                      Expression="@[User::v_errores] =  @[User::v_errores] + 1" />
+                  </DTS:ObjectData>
+                </DTS:Executable>
+              </DTS:Executables>
+              <DTS:PrecedenceConstraints>
+                <DTS:PrecedenceConstraint
+                  DTS:refId="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnTaskFailed].PrecedenceConstraints[Constraint]"
+                  DTS:CreationName=""
+                  DTS:DTSID="{6f566d58-f8d2-41f6-ad1b-c7388a635281}"
+                  DTS:From="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnTaskFailed]\Incrementar Contador de errores"
+                  DTS:LogicalAnd="True"
+                  DTS:ObjectName="Constraint"
+                  DTS:To="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnTaskFailed]\Enviar correo de error" />
+              </DTS:PrecedenceConstraints>
+            </DTS:EventHandler>
+          </DTS:EventHandlers>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{CD6DBA8B-A048-4900-93C2-C513D5A54F3F}"
+              SQLTask:SqlStatementSource="CALL ipa_pruebas.pro_sobrecomisiones_valida(?,?)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="0"
                 SQLTask:DtsVariableName="User::periodo_contable"
@@ -221,6 +509,16 @@
           </DTS:ObjectData>
         </DTS:Executable>
       </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Loop Periodos.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{C662A7E9-1DD4-41E2-B7B1-BB84A6016B87}"
+          DTS:From="Package\Loop Periodos\SP Pro_Sobrecomisiones"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida" />
+      </DTS:PrecedenceConstraints>
       <DTS:ForEachVariableMappings>
         <DTS:ForEachVariableMapping
           DTS:CreationName=""
@@ -286,7 +584,7 @@
         <NodeLayout
           Size="161.333333333334,44"
           Id="Package\08_1 Cargue IPA"
-          TopLeft="60,60" />
+          TopLeft="87.7777765360145,54.67836263153" />
         <NodeLayout
           Size="190.666666666667,42.6666666666667"
           Id="Package\08_2 Publica interfaces"
@@ -298,7 +596,7 @@
         <NodeLayout
           Size="162.666666666667,42.6666666666667"
           Id="Package\Get Destinatarios"
-          TopLeft="412.499981559814,152.578945693134" />
+          TopLeft="412.499981559814,132.812864038817" />
         <NodeLayout
           Size="141.333333333334,42.6666666666667"
           Id="Package\Get Periodos"
@@ -306,28 +604,54 @@
         <NodeLayout
           Size="208.666666666667,42.6666666666667"
           Id="Package\Loop Periodos\SP Pro_Sobrecomisiones"
-          TopLeft="22.4772541092887,23.036679706245" />
-        <ContainerLayout
-          HeaderHeight="43"
-          IsExpanded="True"
-          PanelSize="252,122.666666666667"
-          Size="252,166"
-          Id="Package\Loop Periodos"
-          TopLeft="372.727256065066,254.899518732354" />
+          TopLeft="31.3314203801432,26.8378492551523" />
+        <NodeLayout
+          Size="237.333333333334,42.6666666666667"
+          Id="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida"
+          TopLeft="16.0763714809184,93.1237780391128" />
         <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="494.124981308356,97.465709127185">
+          Id="Package\Loop Periodos.PrecedenceConstraints[Constraint]"
+          TopLeft="135.203895930531,69.5045159218189">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,55.1132365659493"
+              EndConnector="0,23.6192621172939"
               Start="0,0"
-              End="0,47.6132365659493">
+              End="0,16.1192621172939">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,47.6132365659493" />
+                    End="0,16.1192621172939" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="274.666666666667,192"
+          Size="274.666666666667,234.666666666667"
+          Id="Package\Loop Periodos"
+          TopLeft="363.699478690861,208.905367190577" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="494.124981308356,97.4657091271851">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.3471549116315"
+              Start="0,0"
+              End="0,27.8471549116315">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.8471549116315" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -338,18 +662,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="496.280285479107,195.245612359801">
+          TopLeft="497.433063458671,175.479530705483">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,59.6539063725533"
+              EndConnector="0,33.4258364850938"
               Start="0,0"
-              End="0,52.1539063725533">
+              End="0,25.9258364850938">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,52.1539063725533" />
+                    End="0,25.9258364850938" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -360,30 +684,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 17]"
-          TopLeft="140.666666666667,104">
+          TopLeft="166.597223836513,98.67836263153">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="24.083337803679,29.712282098631"
+              EndConnector="0,35.033919467101"
               Start="0,0"
-              End="24.083337803679,22.212282098631">
+              End="0,27.533919467101">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,10.8561410493155" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,10.8561410493155"
-                    Point2="0,14.8561410493155"
-                    Point3="4,14.8561410493155" />
-                  <mssgle:LineSegment
-                    End="20.083337803679,14.8561410493155" />
-                  <mssgle:CubicBezierSegment
-                    Point1="20.083337803679,14.8561410493155"
-                    Point2="24.083337803679,14.8561410493155"
-                    Point3="24.083337803679,18.8561410493155" />
-                  <mssgle:LineSegment
-                    End="24.083337803679,22.212282098631" />
+                    End="0,27.533919467101" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -417,5 +729,107 @@
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <DtsEventHandler
+    design-time-name="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="189.333333333334,42.6666666666667"
+          Id="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnError]\Capturar Error Redshift"
+          TopLeft="356.666656037172,64.6666647394499" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnTaskFailed]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="234.666666666667,42.6666666666667"
+          Id="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnTaskFailed]\Incrementar Contador de errores"
+          TopLeft="421.153833602484,61.7692289283643" />
+        <NodeLayout
+          Size="182.666666666667,42.6666666666667"
+          Id="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnTaskFailed]\Enviar correo de error"
+          TopLeft="444.615371364814,149.230764783346" />
+        <EdgeLayout
+          Id="Package\Loop Periodos\SP Pro_Sobrecomisiones.EventHandlers[OnTaskFailed].PrecedenceConstraints[Constraint]"
+          TopLeft="537.217935816982,104.435895595031">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.7948691883149"
+              Start="0,0"
+              End="0,37.2948691883149">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.2948691883149" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnTaskFailed]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="182.666666666667,42.6666666666667"
+          Id="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnTaskFailed]\Enviar correo de error"
+          TopLeft="444.615371364814,149.230764783346" />
+        <NodeLayout
+          Size="234.666666666667,42.6666666666667"
+          Id="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnTaskFailed]\Incrementar Contador de errores"
+          TopLeft="421.153833602484,61.7692289283643" />
+        <EdgeLayout
+          Id="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnTaskFailed].PrecedenceConstraints[Constraint]"
+          TopLeft="537.217935816982,104.435895595031">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.7948691883149"
+              Start="0,0"
+              End="0,37.2948691883149">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.2948691883149" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="189.333333333334,42.6666666666667"
+          Id="Package\Loop Periodos\SP Pro_Sobrecomisiones_Valida.EventHandlers[OnError]\Capturar Error Redshift"
+          TopLeft="356.666656037172,64.6666647394499" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
