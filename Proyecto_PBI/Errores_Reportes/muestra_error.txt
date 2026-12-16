@@ -245,6 +245,35 @@ SSIS package "D:\Reporte_Migracion\Wilson Casallas\Proyecto_Middleware ssis\Midd
 
 /**********************************************************************/
 
+--Plantilla SSIS
+
+PROYECTO MIGRACIÓN SQL SERVER A AMAZON REDSHIFT
+
+Cliente: HDI Seguros Colombia
+
+Proveedor / Outsourcing: Kibernum
+
+Ingeniero responsable: Wilson Casallas Castro
+
+Fecha de migración: 16/12/2026
+
+Proceso: IPA - 06 SobreComisiones
+
+Versión: 1.0
+
+Descripción de cambios:
+- Migración de procedimientos almacenados de SQL Server a Amazon Redshift.
+- Adecuación del paquete SSIS y su flujo de ejecución.
+- Implementación de ForEach para el procesamiento de periodos contables.
+- Manejo de excepciones mediante Event Handlers.
+- Ajuste de fecha_lectura a la zona horaria de Bogotá, Colombia.
+- Adecuación de los scripts Python de interfaz y validación.
+- Validación de registros y cifras entre SQL Server y Redshift.
+- Conservación de las reglas de negocio originales.
+
+
+/*************************************************************************/
+
 SELECT
     '01. MIDDLEWARE HISTORICO' AS tabla,
     COUNT(*) AS cantidad_registros
