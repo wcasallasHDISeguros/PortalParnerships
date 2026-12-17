@@ -63,6 +63,94 @@ CREATE TABLE IF NOT EXISTS ipa_pruebas.dwh_sobrecomisiones_valida
 );
 
 
+----Validacion tablas del SP Pro_sobrecomisiones
+
+SELECT
+    interfaz,
+    periodo_contable,
+    fecha_cargue_fuente,
+    sapcompanycode,
+    extractid
+FROM ipa.secuencia_extract_id
+WHERE UPPER(interfaz) = 'COLSOBRECOMISIONES'
+  AND periodo_contable = 202605
+  AND fecha_cargue_fuente = '20260521_155626'
+ORDER BY sapcompanycode;
+
+
+SELECT
+    'ipa.dwh_dia' AS tabla,
+    COUNT(*) AS cantidad_registros,
+    SUM(CAST(sapamount AS NUMERIC(18,0))) AS valor_total
+FROM ipa.dwh_dia
+WHERE periodo_contable = 202605
+  AND fecha_cargue_fuente = '20260521_155626'
+  AND UPPER(sapextractname) = 'COLSOBRECOMISIONES'
+
+UNION ALL
+
+SELECT
+    'ipa.dwh_sobrecomisiones_dia',
+    COUNT(*),
+    SUM(CAST(sapamount AS NUMERIC(18,0)))
+FROM ipa.dwh_sobrecomisiones_dia
+WHERE periodo_contable = 202605
+  AND fecha_cargue_fuente = '20260521_155626'
+
+UNION ALL
+
+SELECT
+    'ipa.dwh_sobrecomisiones_h',
+    COUNT(*),
+    SUM(CAST(sapamount AS NUMERIC(18,0)))
+FROM ipa.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+  AND fecha_cargue_fuente = '20260521_155626';
+
+
+
+ SELECT
+    periodo_contable,
+    fecha_cargue_fuente,
+    sapcompanycode,
+    extractid,
+    COUNT(*) AS cantidad_registros,
+    SUM(CASE
+        WHEN CAST(sapamount AS NUMERIC(18,0)) > 0
+        THEN CAST(sapamount AS NUMERIC(18,0))
+        ELSE 0
+    END) AS valor_positivo,
+    SUM(CASE
+        WHEN CAST(sapamount AS NUMERIC(18,0)) < 0
+        THEN CAST(sapamount AS NUMERIC(18,0))
+        ELSE 0
+    END) AS valor_negativo,
+    SUM(CAST(sapamount AS NUMERIC(18,0))) AS saldo
+FROM ipa.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+  AND fecha_cargue_fuente = '20260521_155626'
+GROUP BY 1, 2, 3, 4
+ORDER BY sapcompanycode, extractid;
+
+
+
+SELECT
+    extractid,
+    sapcompanycode,
+    COUNT(*) AS cantidad_registros,
+    COUNT(DISTINCT CAST(sapsequence AS BIGINT))
+        AS secuencias_distintas,
+    MIN(CAST(sapsequence AS BIGINT)) AS secuencia_minima,
+    MAX(CAST(sapsequence AS BIGINT)) AS secuencia_maxima,
+    MIN(CAST(saprecordcount AS BIGINT)) AS recordcount_minimo,
+    MAX(CAST(saprecordcount AS BIGINT)) AS recordcount_maximo
+FROM ipa.dwh_sobrecomisiones_h
+WHERE periodo_contable = 202605
+  AND fecha_cargue_fuente = '20260521_155626'
+GROUP BY 1, 2;
+
+
+
 --------Validación tablas del SP Pro_sobrecomisiones_valida
 
 SELECT 'dwh_valida' AS tabla,
