@@ -3083,6 +3083,44 @@ WHERE MDPEK = 202611</property>
         </pipeline>
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\1C Vaciar staging AS400" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{919F9B67-95C8-42F9-B00D-B8147D14D58E}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="1C Vaciar staging AS400" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="TRUNCATE TABLE stg_liberty.middleware.reaseguro_as400;"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\1D Cargar staging AS400" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:DTSID="{0B87D075-4CC8-44D7-81E8-DC441FC5091B}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="1D Cargar staging AS400" DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="C:\Program Files\Python312\python.exe" Arguments="-X utf8 &quot;D:\Archivos\Procesador\script_carga.py&quot; &quot;D:\Archivos\files\stg_liberty.middleware.reaseguro_as400.csv&quot; &quot;stg_liberty&quot; &quot;sp PRO_DWH_REASEGURO_DIA&quot;"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\1E Validar carga AS400" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{992D6372-D666-4658-A819-5B64AD0BE90E}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="1E Validar carga AS400" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"SELECT 1 / (CASE WHEN COUNT(*) = " + (DT_WSTR, 20) @[User::FilaMDREAS] + " THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.reaseguro_as400"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="SELECT 1 / (CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.reaseguro_as400"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\1F Vaciar staging IAXIS" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{280BF55A-DE29-460B-B6AD-35960225CAEE}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="1F Vaciar staging IAXIS" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="TRUNCATE TABLE stg_liberty.middleware.reaseguro_iaxis;"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\1G Cargar staging IAXIS" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:DTSID="{8AAC9498-322B-431A-A094-8BFD41A70795}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="1G Cargar staging IAXIS" DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="C:\Program Files\Python312\python.exe" Arguments="-X utf8 &quot;D:\Archivos\Procesador\script_carga.py&quot; &quot;D:\Archivos\files\stg_liberty.middleware.reaseguro_iaxis.csv&quot; &quot;stg_liberty&quot; &quot;sp PRO_DWH_REASEGURO_DIA&quot;"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\1H Validar carga IAXIS" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{30C52FAA-9686-4CE0-9CB6-3C216A4B9504}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="1H Validar carga IAXIS" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"SELECT 1 / (CASE WHEN COUNT(*) = " + (DT_WSTR, 20) @[User::FilaMW_INTERFAZ_REA] + " THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.reaseguro_iaxis"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="SELECT 1 / (CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.reaseguro_iaxis"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\2 Archivos Validacion"
       DTS:CreationName="Microsoft.Pipeline"
@@ -5611,6 +5649,12 @@ from liberty.middleware.dwh_reaseguro_dia</property>
       DTS:ObjectName="Constraint 8"
       DTS:To="Package\11 Ejecuta Revaluo Reaseguro Siniestros" />
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[AS400 a IAXIS]" DTS:CreationName="" DTS:DTSID="{1D44A1D2-07B0-4A62-AC9F-4C4F6EA21979}" DTS:From="Package\1A Extraer datos AS400" DTS:LogicalAnd="True" DTS:ObjectName="AS400 a IAXIS" DTS:To="Package\1B Extraer datos IAXIS"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Carga staging 1]" DTS:CreationName="" DTS:DTSID="{CDFBDC19-924A-4EA9-B5BC-AAE187B48C57}" DTS:From="Package\1B Extraer datos IAXIS" DTS:LogicalAnd="True" DTS:ObjectName="Carga staging 1" DTS:To="Package\1C Vaciar staging AS400"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Carga staging 2]" DTS:CreationName="" DTS:DTSID="{508873AB-5BD4-4BF0-B5BA-E8749ACB4BEF}" DTS:From="Package\1C Vaciar staging AS400" DTS:LogicalAnd="True" DTS:ObjectName="Carga staging 2" DTS:To="Package\1D Cargar staging AS400"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Carga staging 3]" DTS:CreationName="" DTS:DTSID="{4D6B8271-0B2F-40BE-9CCD-54BA71A46B47}" DTS:From="Package\1D Cargar staging AS400" DTS:LogicalAnd="True" DTS:ObjectName="Carga staging 3" DTS:To="Package\1E Validar carga AS400"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Carga staging 4]" DTS:CreationName="" DTS:DTSID="{448FD071-771F-400B-B363-1A5F5C7371D4}" DTS:From="Package\1E Validar carga AS400" DTS:LogicalAnd="True" DTS:ObjectName="Carga staging 4" DTS:To="Package\1F Vaciar staging IAXIS"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Carga staging 5]" DTS:CreationName="" DTS:DTSID="{38A10632-1FA1-4F02-9956-528CB1E4B9F2}" DTS:From="Package\1F Vaciar staging IAXIS" DTS:LogicalAnd="True" DTS:ObjectName="Carga staging 5" DTS:To="Package\1G Cargar staging IAXIS"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Carga staging 6]" DTS:CreationName="" DTS:DTSID="{5E69ADA1-08A8-49FC-9E82-C86CC9CF59E4}" DTS:From="Package\1G Cargar staging IAXIS" DTS:LogicalAnd="True" DTS:ObjectName="Carga staging 6" DTS:To="Package\1H Validar carga IAXIS"/>
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -5623,7 +5667,7 @@ from liberty.middleware.dwh_reaseguro_dia</property>
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="236,42"
           Id="Package\1 Carga la interfaz de reaseguro"
@@ -5956,6 +6000,162 @@ from liberty.middleware.dwh_reaseguro_dia</property>
                   Capacity="5">
                   <mssgle:LineSegment
                     End="0,34.238791863377" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="236,42.6666666666667"
+          Id="Package\1C Vaciar staging AS400"
+          TopLeft="572.416640123974,204.773879139438" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Carga staging 1]"
+          TopLeft="690.416640123974,167.440545806105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.333333333333"
+              Start="0,0"
+              End="0,29.833333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.833333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="236,42.6666666666667"
+          Id="Package\1D Cargar staging AS400"
+          TopLeft="572.416640123974,284.773879139438" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Carga staging 2]"
+          TopLeft="690.416640123974,247.440545806105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.333333333333"
+              Start="0,0"
+              End="0,29.833333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.833333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="236,42.6666666666667"
+          Id="Package\1E Validar carga AS400"
+          TopLeft="572.416640123974,364.773879139438" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Carga staging 3]"
+          TopLeft="690.416640123974,327.440545806105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.333333333333"
+              Start="0,0"
+              End="0,29.833333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.833333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="236,42.6666666666667"
+          Id="Package\1F Vaciar staging IAXIS"
+          TopLeft="572.416640123974,444.773879139438" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Carga staging 4]"
+          TopLeft="690.416640123974,407.440545806105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.333333333333"
+              Start="0,0"
+              End="0,29.833333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.833333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="236,42.6666666666667"
+          Id="Package\1G Cargar staging IAXIS"
+          TopLeft="572.416640123974,524.773879139438" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Carga staging 5]"
+          TopLeft="690.416640123974,487.440545806105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.333333333333"
+              Start="0,0"
+              End="0,29.833333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.833333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="236,42.6666666666667"
+          Id="Package\1H Validar carga IAXIS"
+          TopLeft="572.416640123974,604.773879139438" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Carga staging 6]"
+          TopLeft="690.416640123974,567.440545806105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.333333333333"
+              Start="0,0"
+              End="0,29.833333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.833333333333" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
