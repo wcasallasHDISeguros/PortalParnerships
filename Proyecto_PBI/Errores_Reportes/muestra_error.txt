@@ -469,3 +469,83 @@ SELECT DISTINCT
 FROM middleware.dwh_sobrecomisiones_h
 
 ORDER BY periodo_contable, tabla, fecha_cargue_fuente;
+
+
+
+
+
+
+
+/**********************************************************************************/
+-- IPA_07
+
+SELECT
+      MDSS
+    , MDINT
+    , MDPEK
+    , MDCNT
+    , MDCO
+    , MDRC
+    , MDSUL
+    , MDSUC
+    , MDMCU
+    , MDDCT
+    , MDICUT
+    , MDLT
+    , MDOBJ
+    , MDSCT
+    , MDDL1
+    , MDARE
+    , MDCEN
+    , MDREA
+    , MDNAT
+    , MDORR
+    , MDPRT
+    , MDPRR
+    , MDCOR
+    , MDCIR
+    , MDPZA
+    , MDCTD
+    , MDREP
+    , MDMTR
+    , MDTXP
+    , MDTXN
+    , MDDV
+    , MDTCO
+    , MDACO
+    , MDCON
+    , MDVCT
+    , MDTMP
+    , MDAGL
+    , MDAGC
+    , MDDIV
+    , MDFIE
+    , MDFFE
+    , MDFIC
+    , MDFFC
+    , MDFFS
+    , MDFMV
+    , MDNSN
+    , MDMOD
+    , MDTNV
+    , MDTRS
+    , MDOPG
+    , MDCPG
+    , MDMCT
+    , MDCRCD
+    , MDAAG
+    , MDTCP
+    , MDTCN
+    , MDFUT1
+    , MDFUT2
+    , MDFUT3
+    , MDFUT4
+    , MDFGN
+    , MDHGN
+    , MDPID
+    , MDUSU
+    , MDFCG
+    , MDHCG
+FROM INTFAZDTA.MDREAS
+WHERE MDPEK = YEAR(CURRENT_DATE - 5 DAYS) * 100
+            + MONTH(CURRENT_DATE - 5 DAYS)
