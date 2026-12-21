@@ -4,24 +4,10 @@
 -- Wilson Casallas Castro | Kibernum
 -- Version: 2026-12-21 | Consolidacion posterior al cargue staging
 --
--- Crear este procedimiento conectado a la base de datos liberty en Redshift.
 -- Prerrequisito: las dos tablas staging deben estar cargadas y validadas por SSIS:
 --   stg_liberty.middleware.reaseguro_as400
 --   stg_liberty.middleware.reaseguro_iaxis
 -- Este SP solo consulta las tablas staging: no las vacia ni las modifica.
---
--- Alcance: secciones 1.3, 2.1 y 2.2 del SP original.
--- Se conserva la regla de negocio sin agregar parametros, filtros ni validaciones.
--- Adaptaciones tecnicas:
---   * DELETE con alias de SQL Server -> DELETE FROM en Redshift.
---   * NVARCHAR(500) -> VARCHAR(500).
---   * CONVERT(numeric, ...) -> CAST(... AS DECIMAL(18,0)).
---   * TRUNCATE de la tabla diaria -> DELETE sin WHERE para evitar COMMIT implicito.
---   * Se agregan terminadores de sentencia requeridos por PL/pgSQL.
---
--- IMPORTANTE: sustituye completamente el diario y los periodos correspondientes
--- de las tablas historicas. Verificar DDL, tipos de datos y cifras de destino.
--- Validacion de codigo estatica; ejecucion en Redshift pendiente.
 -- ===================================================================================
 
 /*-----------------------------------------------------------------------------------
