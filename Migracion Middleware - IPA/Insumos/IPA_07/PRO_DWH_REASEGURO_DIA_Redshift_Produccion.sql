@@ -173,7 +173,7 @@ select 'AS400' fuenrte
 	,MDUSU
 	,MDFCG
 	,MDHCG
-	,CONVERT_TIMEZONE('UTC', 'America/Bogota', GETDATE()) AS fecha_cargue
+	,CONVERT_TIMEZONE(CURRENT_SETTING('timezone'), 'America/Bogota', GETDATE()) AS fecha_cargue
 from stg_liberty.middleware.reaseguro_as400;
 
 insert into middleware.base_reaseguros_h (
@@ -313,7 +313,7 @@ select 'IAXIS' fuente
 	,MDUSU
 	,MDFCG
 	,MDHCG
-	,CONVERT_TIMEZONE('UTC', 'America/Bogota', GETDATE()) AS fecha_cargue
+	,CONVERT_TIMEZONE(CURRENT_SETTING('timezone'), 'America/Bogota', GETDATE()) AS fecha_cargue
 from stg_liberty.middleware.reaseguro_iaxis;
 
 /*-----------------------------------------------------------------------------------
@@ -454,8 +454,8 @@ select b.SISTEMA --MDSS
 	,b.HORA_GENERA_INTERFACE --MDHGN
 	,b.PROGRAMA_INTERFACE --MDPID
 	,b.USUARIO_INTERFACE --MDUSU
-	,TO_CHAR(CONVERT_TIMEZONE('UTC', 'America/Bogota', GETDATE()), 'YYYYMMDD') AS FECHA_CARGUE_DWH -- Fecha de ingesta
-	,TO_CHAR(CONVERT_TIMEZONE('UTC', 'America/Bogota', GETDATE()), 'HH24:MI:SS') AS HORA_CARGUE_DWH -- Hora de ingesta
+	,TO_CHAR(CONVERT_TIMEZONE(CURRENT_SETTING('timezone'), 'America/Bogota', GETDATE()), 'YYYYMMDD') AS FECHA_CARGUE_DWH -- Fecha de ingesta
+	,TO_CHAR(CONVERT_TIMEZONE(CURRENT_SETTING('timezone'), 'America/Bogota', GETDATE()), 'HH24:MI:SS') AS HORA_CARGUE_DWH -- Hora de ingesta
 from (
 		select rtrim(ltrim(cast(a.MDSS   as varchar(500)))) as SISTEMA --MDSS
 			,rtrim(ltrim(cast(a.MDINT  as varchar(500)))) as INTERFACE --MDINT
