@@ -571,9 +571,15 @@ ORDER BY table_name, column_name;
 
 
 /**********************************************************/
-SSIS package "D:\Reporte_Migracion\Wilson Casallas\Proyecto_Middleware ssis\Middleware\Middleware\IPA - 07 Reaseguro middleware 1 validacion Carga Redshift_PASO3.dtsx" starting.
-Error: 0xC002F210 at 3_A PRO_DWH_REASEGUROS_DIA, Execute SQL Task: Executing the query "CALL middleware.pro_dwh_reaseguro_dia()" failed with the following error: "ERROR [42883] [Redshift][ODBC Driver][Server]42883:ERROR:  procedure middleware.pro_dwh_reaseguro_dia() does not exist
-HINT:  No procedure matches the given name and argument types. You may need to add explicit type casts.
-". Possible failure reasons: Problems with the query, "ResultSet" property not set correctly, parameters not set correctly, or connection not established correctly.
-Task failed: 3_A PRO_DWH_REASEGUROS_DIA
-SSIS package "D:\Reporte_Migracion\Wilson Casallas\Proyecto_Middleware ssis\Middleware\Middleware\IPA - 07 Reaseguro middleware 1 validacion Carga Redshift_PASO3.dtsx" finished: Success.
+
+SELECT
+    CURRENT_SETTING('timezone') AS zona_horaria,
+    GETDATE() AS fecha_hora_sesion,
+    CONVERT_TIMEZONE(
+        'UTC', 'America/Bogota', GETDATE()
+    ) AS conversion_actual,
+    CONVERT_TIMEZONE(
+        CURRENT_SETTING('timezone'),
+        'America/Bogota',
+        GETDATE()
+    ) AS hora_correcta_bogota;
