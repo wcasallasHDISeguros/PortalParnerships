@@ -454,8 +454,8 @@ select b.SISTEMA --MDSS
 	,b.HORA_GENERA_INTERFACE --MDHGN
 	,b.PROGRAMA_INTERFACE --MDPID
 	,b.USUARIO_INTERFACE --MDUSU
-	,b.FECHA_CARGUE_DWH --MDFCG
-	,b.HORA_CARGUE_DWH --MDHCG
+	,TO_CHAR(CONVERT_TIMEZONE('UTC', 'America/Bogota', GETDATE()), 'YYYYMMDD') AS FECHA_CARGUE_DWH -- Fecha de ingesta
+	,TO_CHAR(CONVERT_TIMEZONE('UTC', 'America/Bogota', GETDATE()), 'HH24MISS') AS HORA_CARGUE_DWH -- Hora de ingesta
 from (
 		select rtrim(ltrim(cast(a.MDSS   as varchar(500)))) as SISTEMA --MDSS
 			,rtrim(ltrim(cast(a.MDINT  as varchar(500)))) as INTERFACE --MDINT
@@ -809,4 +809,3 @@ from middleware.dwh_reaseguro_dia;
 -----------------------------------------------------------------------------------*/
 END;
 $$ LANGUAGE plpgsql;
-
