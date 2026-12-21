@@ -573,13 +573,12 @@ ORDER BY table_name, column_name;
 /**********************************************************/
 
 SELECT
-    CURRENT_SETTING('timezone') AS zona_horaria,
-    GETDATE() AS fecha_hora_sesion,
-    CONVERT_TIMEZONE(
-        'UTC', 'America/Bogota', GETDATE()
-    ) AS conversion_actual,
-    CONVERT_TIMEZONE(
-        CURRENT_SETTING('timezone'),
-        'America/Bogota',
-        GETDATE()
-    ) AS hora_correcta_bogota;
+    periodo,
+    compania,
+    moneda,
+    COUNT(*) AS cantidad_registros,
+    SUM(CAST(valor_rubro AS DECIMAL(38,2))) AS valor_total
+FROM middleware.dwh_reaseguro_h
+WHERE periodo = '202611'
+GROUP BY periodo, compania, moneda
+ORDER BY periodo, compania, moneda;
