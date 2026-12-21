@@ -104,6 +104,7 @@ insert into middleware.base_reaseguros_h (
 	,MDUSU
 	,MDFCG
 	,MDHCG
+	,fecha_cargue
 )
 select 'AS400' fuenrte
 	,MDSS
@@ -172,6 +173,7 @@ select 'AS400' fuenrte
 	,MDUSU
 	,MDFCG
 	,MDHCG
+	,CONVERT_TIMEZONE('UTC', 'America/Bogota', GETDATE()) AS fecha_cargue
 from stg_liberty.middleware.reaseguro_as400;
 
 insert into middleware.base_reaseguros_h (
@@ -242,6 +244,7 @@ insert into middleware.base_reaseguros_h (
 	,MDUSU
 	,MDFCG
 	,MDHCG
+	,fecha_cargue
 )
 select 'IAXIS' fuente
 	,MDSS
@@ -310,6 +313,7 @@ select 'IAXIS' fuente
 	,MDUSU
 	,MDFCG
 	,MDHCG
+	,CONVERT_TIMEZONE('UTC', 'America/Bogota', GETDATE()) AS fecha_cargue
 from stg_liberty.middleware.reaseguro_iaxis;
 
 /*-----------------------------------------------------------------------------------
@@ -385,6 +389,7 @@ insert into middleware.dwh_reaseguro_dia (
 	,USUARIO_INTERFACE
 	,FECHA_CARGUE_DWH
 	,HORA_CARGUE_DWH
+	,fecha_cargue
 )
 select b.SISTEMA --MDSS
 	,b.INTERFACE --MDINT
@@ -452,6 +457,7 @@ select b.SISTEMA --MDSS
 	,b.USUARIO_INTERFACE --MDUSU
 	,b.FECHA_CARGUE_DWH --MDFCG
 	,b.HORA_CARGUE_DWH --MDHCG
+	,CONVERT_TIMEZONE('UTC', 'America/Bogota', GETDATE()) AS fecha_cargue
 from (
 		select rtrim(ltrim(cast(a.MDSS   as varchar(500)))) as SISTEMA --MDSS
 			,rtrim(ltrim(cast(a.MDINT  as varchar(500)))) as INTERFACE --MDINT
@@ -731,6 +737,7 @@ insert into middleware.dwh_reaseguro_h (
 	,USUARIO_INTERFACE
 	,FECHA_CARGUE_DWH
 	,HORA_CARGUE_DWH
+	,fecha_cargue
 )
 select SISTEMA
 	,INTERFACE
@@ -798,6 +805,7 @@ select SISTEMA
 	,USUARIO_INTERFACE
 	,FECHA_CARGUE_DWH
 	,HORA_CARGUE_DWH
+	,CONVERT_TIMEZONE('UTC', 'America/Bogota', GETDATE()) AS fecha_cargue
 from middleware.dwh_reaseguro_dia;
 
 /*-----------------------------------------------------------------------------------
