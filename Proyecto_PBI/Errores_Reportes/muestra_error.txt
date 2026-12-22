@@ -659,3 +659,32 @@ WHERE CAST(b.mdpek AS INTEGER) = 202611
 GROUP BY 1,2,3,4,5,6,7,8
 ORDER BY 3,2,4,5,6;
 
+
+------Inserción en la tabla productiva de Redshift la cuenta de homologacion faltante
+INSERT INTO ipa.homologa_coa_gl_account_reaseguros (
+    compania,
+    cuenta_local,
+    subcuenta_local,
+    mapped_sapglaccount,
+    sapglaccountdescription,
+    opcion,
+    fecha_insercion,
+    requerimiento
+)
+SELECT
+    1,
+    155300,
+    '0201',
+    9102012,
+    'EXCLUSIONES DEL MAPEO',
+    2,
+    TIMESTAMP '2026-12-03 00:38:15.283',
+    'AITSSD-12713'
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM ipa.homologa_coa_gl_account_reaseguros
+    WHERE compania = '1'
+      AND cuenta_local = '155300'
+      AND subcuenta_local = '0201'
+      AND opcion = 2
+);
