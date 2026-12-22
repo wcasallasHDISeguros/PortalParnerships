@@ -688,3 +688,91 @@ WHERE NOT EXISTS (
       AND subcuenta_local = '0201'
       AND opcion = 2
 );
+
+--Validación de tablas target del SP de Reaseguros
+
+WITH movimientos AS (
+
+    SELECT '02. dwh_dia' AS tabla,
+           extractid, sapglaccount, sapamount
+    FROM ipa.dwh_dia
+    WHERE periodo_contable = 202611
+      AND sapextractname = 'COLReaseguros'
+
+    UNION ALL
+
+    SELECT '03. dwh_reaseguros_dia',
+           extractid, sapglaccount, sapamount
+    FROM ipa.dwh_reaseguros_dia
+    WHERE periodo_contable = 202611
+
+    UNION ALL
+
+    SELECT '04. dwh_reaseguros_h',
+           extractid, sapglaccount, sapamount
+    FROM ipa.dwh_reaseguros_h
+    WHERE periodo_contable = 202611
+
+    UNION ALL
+
+    SELECT '05. dwh_valida',
+           extractid, sapglaccount, sapamount
+    FROM ipa.dwh_valida
+    WHERE periodo_contable = 202611
+      AND sapextractname = 'COLReaseguros'
+
+    UNION ALL
+
+    SELECT '06. dwh_reaseguros_valida',
+           extractid, sapglaccount, sapamount
+    FROM ipa.dwh_reaseguros_valida
+    WHERE periodo_contable = 202611
+
+),
+importes AS (
+    SELECT
+        tabla,
+        extractid,
+        sapglaccount,
+        CAST(sapamount AS NUMERIC(38,0)) AS valor
+    FROM movimientos
+),
+tablas AS (
+    SELECT '02. dwh_dia' AS tabla
+    UNION ALL SELECT '03. dwh_reaseguros_dia'
+    UNION ALL SELECT '04. dwh_reaseguros_h'
+    UNION ALL SELECT '05. dwh_valida'
+    UNION ALL SELECT '06. dwh_reaseguros_valida'
+)
+SELECT
+    '01. secuencia_extract_id' AS tabla,
+    COUNT(*) AS cantidad_registros,
+    COUNT(DISTINCT extractid) AS cantidad_extractid,
+    NULL::NUMERIC(38,0) AS valor_positivo,
+    NULL::NUMERIC(38,0) AS valor_negativo,
+    NULL::NUMERIC(38,0) AS balance_contable,
+    NULL::BIGINT AS cuentas_nulas
+FROM ipa.secuencia_extract_id
+WHERE periodo_contable = 202611
+  AND interfaz = 'COLREASEGUROS'
+
+UNION ALL
+
+SELECT
+    t.tabla,
+    COUNT(i.tabla) AS cantidad_registros,
+    COUNT(DISTINCT i.extractid) AS cantidad_extractid,
+    SUM(CASE WHEN i.valor > 0 THEN i.valor ELSE 0 END)
+        AS valor_positivo,
+    SUM(CASE WHEN i.valor < 0 THEN i.valor ELSE 0 END)
+        AS valor_negativo,
+    SUM(i.valor) AS balance_contable,
+    COUNT(CASE WHEN i.tabla IS NOT NULL
+                    AND i.sapglaccount IS NULL THEN 1 END)
+        AS cuentas_nulas
+FROM tablas t
+LEFT JOIN importes i
+    ON t.tabla = i.tabla
+GROUP BY t.tabla
+
+ORDER BY 1;
