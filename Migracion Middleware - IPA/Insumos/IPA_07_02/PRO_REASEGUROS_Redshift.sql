@@ -4,23 +4,6 @@
 -- Ingeniero: Wilson Casallas Castro | Proveedor/Outsourcing: Kibernum
 -- Fecha: 2026-12-22
 -- Procedimiento: ipa.pro_reaseguros
---
--- Base de datos: liberty | Esquemas productivos (sin tablas de pruebas).
--- Fuente: middleware.base_reaseguros_h (cargada por IPA-07-1).
--- Se conserva el filtro ORIGINAL solo por MDPEK; p_fecha_cargue_fuente no filtra la fuente.
--- El parametro de fecha se utiliza para el ExtractID en el SP principal.
--- La fecha_cargue_fuente de las salidas conserva la regla original de fecha de ejecucion,
--- no se sustituye por el parametro. fecha_lectura se ingesta en hora de Bogota.
--- TRUNCATE -> DELETE sin WHERE en tablas de trabajo: evita el COMMIT implicito.
--- Cada CALL se ejecuta en modo atomico; no ejecutar ambas llamadas simultaneamente.
--- SAPSequence: ordenar por las dimensiones contables del GROUP BY original.
--- SAPDocumentDate es constante; Redshift no permite ORDER BY constante en ROW_NUMBER.
--- Se conserva la secuencia por periodo/ExtractID desde 0; el orden puede diferir.
--- Las tres validaciones originales generan RAISE EXCEPTION; SSIS envia el correo.
--- Se saca la llamada a pro_reaseguros_valida a una segunda tarea SSIS.
--- Las homologaciones, COALESCE, signo del importe, agrupaciones y HAVING se conservan.
--- Verificar existencia de tablas y tipos reales de destino antes de ejecutar.
--- Adaptacion estatica: no ejecutado contra Redshift.
 -- ===================================================================================
 
 CREATE OR REPLACE PROCEDURE ipa.pro_reaseguros(
