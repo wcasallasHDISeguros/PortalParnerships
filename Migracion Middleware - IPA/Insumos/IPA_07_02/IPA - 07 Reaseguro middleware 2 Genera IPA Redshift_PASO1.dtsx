@@ -1,0 +1,380 @@
+<?xml version='1.0' encoding='utf-8'?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:CreationDate="9/24/2025 10:52:42 AM" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="WDBANAL-DWHP01" DTS:CreatorName="HDICOLOMBIA\marioa.caycedo" DTS:DTSID="{69E4D08B-D3AB-4017-9655-EA71E0DD983E}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="17.0.1016.0" DTS:LocaleID="1033" DTS:ObjectName="IPA - 07 Reaseguro middleware 2 Genera IPA" DTS:PackageType="5" DTS:VersionBuild="2" DTS:VersionGUID="{2ECF9ABF-91B1-4B0D-8BE1-34438157E834}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{81AA474D-1E2E-491E-8987-02E6766ED171}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="fecha_cargue_fuente">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve"/>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{29CA8E3D-7570-41CF-A1B3-5424D2A931DC}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="periodo_contable">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{5705EF12-40F6-433E-8372-5938CB6D2533}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="rs_periodos">
+      <DTS:VariableValue DTS:DataSubType="ManagedSerializable" DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType id="ref-1"/>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{AF67B2D8-5152-4623-BB38-2D0F1EE16C3A}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_errores">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{A76AA4BB-D59C-4DEF-BDDD-1ECA6B3858AE}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_error_detalle">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve"/>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{81216F53-2C73-4C3F-871A-7176E3572A8F}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_mailto">
+      <DTS:VariableValue DTS:DataType="8">Wilson.Casallas@outsourcing.hdiseguros.com.co</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Get Periodos" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{7E653086-A6BE-494F-AF60-017A5DCA8F48}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Get Periodos" DTS:ThreadHint="0" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{CD6DBA8B-A048-4900-93C2-C513D5A54F3F}" SQLTask:SqlStatementSource="-- IPA-07-2: conservar el ultimo periodo de la fuente historica.&#10;-- La fecha para ExtractID es el ultimo dia del periodo a las 12:34:56.&#10;WITH p AS (&#10;    SELECT MAX(CAST(mdpek AS INTEGER)) AS periodo_contable&#10;    FROM middleware.base_reaseguros_h&#10;)&#10;SELECT periodo_contable,&#10;       CAST(TO_CHAR(LAST_DAY(TO_DATE(&#10;           CAST(periodo_contable AS VARCHAR(6)) || '01', 'YYYYMMDD'&#10;       )), 'YYYYMMDD') || '_123456' AS VARCHAR(20)) AS fecha_cargue_fuente&#10;FROM p&#10;WHERE periodo_contable IS NOT NULL" SQLTask:ResultType="ResultSetType_Rowset">
+          <SQLTask:ResultBinding SQLTask:ResultName="0" SQLTask:DtsVariableName="User::rs_periodos"/>
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Get Destinatarios" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{81FA3F25-7D70-4D6A-AF0A-FC4BFE0B8BC3}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Get Destinatarios" DTS:ThreadHint="0" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{CD6DBA8B-A048-4900-93C2-C513D5A54F3F}" SQLTask:SqlStatementSource="SELECT MAX(parametro_texto) AS mailto&#10;FROM ifrs17.parametros&#10;WHERE parametro = 'EMAIL Prueba SSIS' /* 'EMAIL VALIDACION IPA' */" SQLTask:ResultType="ResultSetType_SingleRow">
+          <SQLTask:ResultBinding SQLTask:ResultName="0" SQLTask:DtsVariableName="User::v_mailto"/>
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Loop Periodos" DTS:CreationName="STOCK:FOREACHLOOP" DTS:Description="Foreach Loop Container" DTS:DTSID="{70C96288-6EAE-4BF4-A25F-13498896BBBE}" DTS:ExecutableType="STOCK:FOREACHLOOP" DTS:LocaleID="-1" DTS:ObjectName="Loop Periodos" DTS:FailPackageOnFailure="True">
+      <DTS:ForEachEnumerator DTS:CreationName="Microsoft.ForEachADOEnumerator" DTS:DTSID="{7964D6E1-3B9B-4731-9378-BAF2CBD5B304}" DTS:ObjectName="{7964D6E1-3B9B-4731-9378-BAF2CBD5B304}">
+        <DTS:ObjectData>
+          <FEEADO EnumType="EnumerateRowsInFirstTable" VarName="User::rs_periodos"/>
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables/>
+      <DTS:Executables>
+        <DTS:Executable DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="CALL periodo 0" DTS:DTSID="{F992E6B8-0917-48CE-B485-8A524FF3D2E9}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:FailPackageOnFailure="True" DTS:FailParentOnFailure="True" DTS:LocaleID="-1" DTS:ObjectName="SP Pro_Reaseguros" DTS:ThreadHint="0">
+          <DTS:Variables/>
+          <DTS:PropertyExpression DTS:Name="Description">"CALL periodo " + (DT_WSTR,10) @[User::periodo_contable]</DTS:PropertyExpression>
+          <DTS:EventHandlers>
+            <DTS:EventHandler DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnError]" DTS:CreationName="OnError" DTS:DTSID="{ED46AC4E-7B52-4229-BA32-BD7A494D5596}" DTS:EventID="0" DTS:EventName="OnError" DTS:LocaleID="-1">
+              <DTS:Variables>
+                <DTS:Variable DTS:CreationName="" DTS:Description="The propagate property of the event" DTS:DTSID="{34898FD8-15EA-4434-93E8-E383D33704C0}" DTS:IncludeInDebugDump="6789" DTS:Namespace="System" DTS:ObjectName="Propagate">
+                  <DTS:VariableValue DTS:DataType="11">-1</DTS:VariableValue>
+                </DTS:Variable>
+              </DTS:Variables>
+              <DTS:Executables>
+                <DTS:Executable DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnError]\Capturar Error Redshift" DTS:CreationName="Microsoft.ExpressionTask" DTS:Description="Expression Task" DTS:DTSID="{3CB194DB-0BDC-4CCD-AD45-526CAC3EB940}" DTS:ExecutableType="Microsoft.ExpressionTask" DTS:LocaleID="-1" DTS:ObjectName="Capturar Error Redshift">
+                  <DTS:Variables/>
+                  <DTS:ObjectData>
+                    <ExpressionTask Expression="@[User::v_error_detalle] =  @[User::v_error_detalle] + &quot;\r\n&quot; + @[System::ErrorDescription]"/>
+                  </DTS:ObjectData>
+                </DTS:Executable>
+              </DTS:Executables>
+            </DTS:EventHandler>
+            <DTS:EventHandler DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnTaskFailed]" DTS:CreationName="OnTaskFailed" DTS:DTSID="{FBFFAE91-8ED1-4FA5-9D76-D8ED04F690A6}" DTS:EventID="6619235" DTS:EventName="OnTaskFailed" DTS:LocaleID="-1">
+              <DTS:Variables>
+                <DTS:Variable DTS:CreationName="" DTS:Description="The propagate property of the event" DTS:DTSID="{6E10804D-ECE5-4B65-9CD7-DFD75E1479DA}" DTS:IncludeInDebugDump="6789" DTS:Namespace="System" DTS:ObjectName="Propagate">
+                  <DTS:VariableValue DTS:DataType="11">-1</DTS:VariableValue>
+                </DTS:Variable>
+              </DTS:Variables>
+              <DTS:Executables>
+                <DTS:Executable DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnTaskFailed]\Enviar correo de error" DTS:CreationName="Microsoft.SendMailTask" DTS:Description="Send Mail Task" DTS:DTSID="{8BD25867-4E40-49DF-AF07-5FC92A464036}" DTS:ExecutableType="Microsoft.SendMailTask" DTS:LocaleID="-1" DTS:ObjectName="Enviar correo de error">
+                  <DTS:Variables/>
+                  <DTS:PropertyExpression DTS:Name="MessageSource">"ERROR EN EL PROCESAMIENTO DE REASEGUROS"
++ "\r\n\r\n"
++ "Motor de base de datos: Amazon Redshift"
++ "\r\n"
++ "Procedimiento: ipa.pro_reaseguros"
++ "\r\n"
++ "Periodo contable: "
++ (DT_WSTR,10)  @[User::periodo_contable]
++ "\r\n"
++ "Fecha cargue fuente: "
++  @[User::fecha_cargue_fuente]
++ "\r\n\r\n"
++ "Detalle del error"
++ "\r\n"
++ @[User::v_error_detalle]</DTS:PropertyExpression>
+                  <DTS:PropertyExpression DTS:Name="Subject">"ERROR IPA REASEGUROS - Periodo " + (DT_WSTR,10)  @[User::periodo_contable]</DTS:PropertyExpression>
+                  <DTS:PropertyExpression DTS:Name="ToLine">@[User::v_mailto]</DTS:PropertyExpression>
+                  <DTS:ObjectData>
+                    <SendMailTask:SendMailTaskData xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" SendMailTask:SMTPServer="{62575D33-FBB2-4CFE-BC85-6626D1034420}" SendMailTask:From="dwh@hdiseguros.com.co" SendMailTask:To="Wilson.Casallas@outsourcing.hdiseguros.com.co" SendMailTask:Subject="ERROR IPA REASEGUROS - Periodo 0" SendMailTask:MessageSource="ERROR EN EL PROCESAMIENTO DE REASEGUROS&#10;&#10;Motor de base de datos: Amazon Redshift&#10;Procedimiento: ipa.pro_reaseguros&#10;Periodo contable: 0&#10;Fecha cargue fuente: &#10;&#10;Detalle del error&#10;"/>
+                  </DTS:ObjectData>
+                </DTS:Executable>
+                <DTS:Executable DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnTaskFailed]\Incrementar Contador de errores" DTS:CreationName="Microsoft.ExpressionTask" DTS:Description="Expression Task" DTS:DTSID="{A7E27E29-01ED-46DA-BEF4-95AF23DFF5BE}" DTS:ExecutableType="Microsoft.ExpressionTask" DTS:LocaleID="-1" DTS:ObjectName="Incrementar Contador de errores">
+                  <DTS:Variables/>
+                  <DTS:ObjectData>
+                    <ExpressionTask Expression="@[User::v_errores] =  @[User::v_errores] + 1"/>
+                  </DTS:ObjectData>
+                </DTS:Executable>
+              </DTS:Executables>
+              <DTS:PrecedenceConstraints>
+                <DTS:PrecedenceConstraint DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnTaskFailed].PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{74D9CE79-7648-45F9-A857-888A95D6B4BA}" DTS:From="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnTaskFailed]\Incrementar Contador de errores" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnTaskFailed]\Enviar correo de error"/>
+              </DTS:PrecedenceConstraints>
+            </DTS:EventHandler>
+          </DTS:EventHandlers>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{CD6DBA8B-A048-4900-93C2-C513D5A54F3F}" SQLTask:SqlStatementSource="CALL ipa.pro_reaseguros(?,?)">
+              <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::periodo_contable" SQLTask:ParameterDirection="Input" SQLTask:DataType="11" SQLTask:ParameterSize="-1"/>
+              <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::fecha_cargue_fuente" SQLTask:ParameterDirection="Input" SQLTask:DataType="16" SQLTask:ParameterSize="20"/>
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros_Valida" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="CALL periodo 0" DTS:DTSID="{013B4776-AF4B-44E4-9AE6-05194294A460}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:FailPackageOnFailure="True" DTS:FailParentOnFailure="True" DTS:LocaleID="-1" DTS:ObjectName="SP Pro_Reaseguros_Valida" DTS:ThreadHint="0">
+          <DTS:Variables/>
+          <DTS:PropertyExpression DTS:Name="Description">"CALL periodo " + (DT_WSTR,10) @[User::periodo_contable]</DTS:PropertyExpression>
+          <DTS:EventHandlers>
+            <DTS:EventHandler DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnError]" DTS:CreationName="OnError" DTS:DTSID="{70E01A7E-6159-4597-A164-64B346350A4C}" DTS:EventID="0" DTS:EventName="OnError" DTS:LocaleID="-1">
+              <DTS:Variables>
+                <DTS:Variable DTS:CreationName="" DTS:Description="The propagate property of the event" DTS:DTSID="{92E66D19-3FD2-4DE9-A518-28B5F42B3A29}" DTS:IncludeInDebugDump="6789" DTS:Namespace="System" DTS:ObjectName="Propagate">
+                  <DTS:VariableValue DTS:DataType="11">-1</DTS:VariableValue>
+                </DTS:Variable>
+              </DTS:Variables>
+              <DTS:Executables>
+                <DTS:Executable DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnError]\Capturar Error Redshift" DTS:CreationName="Microsoft.ExpressionTask" DTS:Description="Expression Task" DTS:DTSID="{EA689BEF-D1C4-456E-8E6F-33CF7CCAF952}" DTS:ExecutableType="Microsoft.ExpressionTask" DTS:LocaleID="-1" DTS:ObjectName="Capturar Error Redshift">
+                  <DTS:Variables/>
+                  <DTS:ObjectData>
+                    <ExpressionTask Expression="@[User::v_error_detalle] =  @[User::v_error_detalle] + &quot;\r\n&quot; + @[System::ErrorDescription]"/>
+                  </DTS:ObjectData>
+                </DTS:Executable>
+              </DTS:Executables>
+            </DTS:EventHandler>
+            <DTS:EventHandler DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnTaskFailed]" DTS:CreationName="OnTaskFailed" DTS:DTSID="{8DC59A3F-E732-48B7-BA7B-20249016363D}" DTS:EventID="6619235" DTS:EventName="OnTaskFailed" DTS:LocaleID="-1">
+              <DTS:Variables>
+                <DTS:Variable DTS:CreationName="" DTS:Description="The propagate property of the event" DTS:DTSID="{3E526303-8BA8-4415-8C83-275538049F4E}" DTS:IncludeInDebugDump="6789" DTS:Namespace="System" DTS:ObjectName="Propagate">
+                  <DTS:VariableValue DTS:DataType="11">-1</DTS:VariableValue>
+                </DTS:Variable>
+              </DTS:Variables>
+              <DTS:Executables>
+                <DTS:Executable DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnTaskFailed]\Enviar correo de error" DTS:CreationName="Microsoft.SendMailTask" DTS:Description="Send Mail Task" DTS:DTSID="{0B37BF24-31EF-4317-9101-3BF11B4553E6}" DTS:ExecutableType="Microsoft.SendMailTask" DTS:LocaleID="-1" DTS:ObjectName="Enviar correo de error">
+                  <DTS:Variables/>
+                  <DTS:PropertyExpression DTS:Name="MessageSource">"ERROR EN EL PROCESAMIENTO DE REASEGUROS"
++ "\r\n\r\n"
++ "Motor de base de datos: Amazon Redshift"
++ "\r\n"
++ "Procedimiento: ipa.pro_reaseguros_valida"
++ "\r\n"
++ "Periodo contable: "
++ (DT_WSTR,10)  @[User::periodo_contable]
++ "\r\n"
++ "Fecha cargue fuente: "
++  @[User::fecha_cargue_fuente]
++ "\r\n\r\n"
++ "Detalle del error"
++ "\r\n"
++ @[User::v_error_detalle]</DTS:PropertyExpression>
+                  <DTS:PropertyExpression DTS:Name="Subject">"ERROR IPA REASEGUROS - Periodo " + (DT_WSTR,10)  @[User::periodo_contable]</DTS:PropertyExpression>
+                  <DTS:PropertyExpression DTS:Name="ToLine">@[User::v_mailto]</DTS:PropertyExpression>
+                  <DTS:ObjectData>
+                    <SendMailTask:SendMailTaskData xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" SendMailTask:SMTPServer="{62575D33-FBB2-4CFE-BC85-6626D1034420}" SendMailTask:From="dwh@hdiseguros.com.co" SendMailTask:To="Wilson.Casallas@outsourcing.hdiseguros.com.co" SendMailTask:Subject="ERROR IPA REASEGUROS - Periodo 0" SendMailTask:MessageSource="ERROR EN EL PROCESAMIENTO DE REASEGUROS&#10;&#10;Motor de base de datos: Amazon Redshift&#10;Procedimiento: ipa.pro_reaseguros_valida&#10;Periodo contable: 0&#10;Fecha cargue fuente: &#10;&#10;Detalle del error&#10;"/>
+                  </DTS:ObjectData>
+                </DTS:Executable>
+                <DTS:Executable DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnTaskFailed]\Incrementar Contador de errores" DTS:CreationName="Microsoft.ExpressionTask" DTS:Description="Expression Task" DTS:DTSID="{B22781BD-D251-4801-B1BB-2742C66D96FD}" DTS:ExecutableType="Microsoft.ExpressionTask" DTS:LocaleID="-1" DTS:ObjectName="Incrementar Contador de errores">
+                  <DTS:Variables/>
+                  <DTS:ObjectData>
+                    <ExpressionTask Expression="@[User::v_errores] =  @[User::v_errores] + 1"/>
+                  </DTS:ObjectData>
+                </DTS:Executable>
+              </DTS:Executables>
+              <DTS:PrecedenceConstraints>
+                <DTS:PrecedenceConstraint DTS:refId="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnTaskFailed].PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{1F6DADB0-9BA9-4463-8F87-61D511BEC08B}" DTS:From="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnTaskFailed]\Incrementar Contador de errores" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnTaskFailed]\Enviar correo de error"/>
+              </DTS:PrecedenceConstraints>
+            </DTS:EventHandler>
+          </DTS:EventHandlers>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{CD6DBA8B-A048-4900-93C2-C513D5A54F3F}" SQLTask:SqlStatementSource="CALL ipa.pro_reaseguros_valida(?,?)">
+              <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::periodo_contable" SQLTask:ParameterDirection="Input" SQLTask:DataType="11" SQLTask:ParameterSize="-1"/>
+              <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::fecha_cargue_fuente" SQLTask:ParameterDirection="Input" SQLTask:DataType="16" SQLTask:ParameterSize="20"/>
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint DTS:refId="Package\Loop Periodos.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{276DA171-F7BA-468B-BF40-8D07E0FDC7A6}" DTS:From="Package\Loop Periodos\SP Pro_Reaseguros" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\Loop Periodos\SP Pro_Reaseguros_Valida"/>
+      </DTS:PrecedenceConstraints>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping DTS:CreationName="" DTS:DTSID="{CE37A7F7-031C-4437-837F-A70D07C42330}" DTS:ObjectName="{CE37A7F7-031C-4437-837F-A70D07C42330}" DTS:ValueIndex="0" DTS:VariableName="User::periodo_contable"/>
+        <DTS:ForEachVariableMapping DTS:CreationName="" DTS:DTSID="{5241566C-1628-4096-8804-C4B5DFDB3419}" DTS:ObjectName="{5241566C-1628-4096-8804-C4B5DFDB3419}" DTS:ValueIndex="1" DTS:VariableName="User::fecha_cargue_fuente"/>
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\08_2 Publica interfaces" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:DTSID="{5bf42ea0-a0c9-42b1-b6a6-2f580fc49126}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="08_2 Publica interfaces" DTS:ThreadHint="0" DTS:Disabled="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe" Arguments="&quot;G:\Archivos\_Python\financiero\IPA_genera_interfaz.py&quot; reaseguros" WorkingDirectory="G:\Archivos\_Python\financiero\"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\08_3 Publica validacion" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:DTSID="{58f56e36-3204-46ec-80b7-f09be8fd0cf2}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="08_3 Publica validacion" DTS:ThreadHint="0" DTS:Disabled="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe" Arguments="&quot;G:\Archivos\_Python\financiero\IPA_genera_validacion.py&quot; reaseguros" WorkingDirectory="G:\Archivos\_Python\financiero\"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{504E17FE-83A9-4635-A090-50D36B12317B}" DTS:From="Package\Get Periodos" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\Get Destinatarios"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 1]" DTS:CreationName="" DTS:DTSID="{F722C183-4F6D-4507-8343-3F3F847F0984}" DTS:From="Package\Get Destinatarios" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 1" DTS:To="Package\Loop Periodos"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 2]" DTS:CreationName="" DTS:DTSID="{1CBC2B95-3F09-4F7C-8E86-740B37AA5458}" DTS:From="Package\Loop Periodos" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 2" DTS:To="Package\08_2 Publica interfaces"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 3]" DTS:CreationName="" DTS:DTSID="{BFD8BDDF-134E-4D73-958C-1102CEE5F854}" DTS:From="Package\08_2 Publica interfaces" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 3" DTS:To="Package\08_3 Publica validacion"/>
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler DTS:refId="Package.EventHandlers[OnError]" DTS:CreationName="OnError" DTS:DTSID="{0B4934FA-7521-4057-8B3A-5739C675B795}" DTS:EventID="1588321288" DTS:EventName="OnError" DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable DTS:CreationName="" DTS:Description="The propagate property of the event" DTS:DTSID="{D55555EF-3311-40A9-8F59-A515313FB4FE}" DTS:IncludeInDebugDump="6789" DTS:Namespace="System" DTS:ObjectName="Propagate">
+          <DTS:VariableValue DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables/>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<Objects Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" Capacity="16">
+        <NodeLayout Size="190.666666666667,42.6666666666667" Id="Package\08_2 Publica interfaces" TopLeft="528.16665062929,486.659646688311"/>
+        <NodeLayout Size="192,42.6666666666667" Id="Package\08_3 Publica validacion" TopLeft="527.458320080613,569.371928705375"/>
+        <NodeLayout Size="162.666666666667,42.6666666666667" Id="Package\Get Destinatarios" TopLeft="548.749975468965,132.812864038817"/>
+        <NodeLayout Size="141.333333333334,42.6666666666667" Id="Package\Get Periodos" TopLeft="549.374975441024,54.7990424605184"/>
+        <NodeLayout Size="208.666666666667,42.6666666666667" Id="Package\Loop Periodos\SP Pro_Reaseguros" TopLeft="31.9564203522034,26.8378492551523"/>
+        <NodeLayout Size="237.333333333334,42.6666666666667" Id="Package\Loop Periodos\SP Pro_Reaseguros_Valida" TopLeft="16.0763714809184,93.1237780391128"/>
+        <EdgeLayout Id="Package\Loop Periodos.PrecedenceConstraints[Constraint]" TopLeft="135.516395916561,69.504515921819">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,23.6192621172938" Start="0,0" End="0,16.1192621172938">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,16.1192621172938"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout HeaderHeight="43" IsExpanded="True" PanelSize="274.666666666667,192" Size="274.666666666667,234.666666666667" Id="Package\Loop Periodos" TopLeft="489.324473074986,209.58957770938"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint]" TopLeft="620.041642107691,97.4657091271851">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="10.0416666946073,35.3471549116319" Start="0,0" End="10.0416666946073,27.8471549116319">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,13.673577455816"/>
+                  <mssgle:CubicBezierSegment Point1="0,13.673577455816" Point2="0,17.673577455816" Point3="4,17.673577455816"/>
+                  <mssgle:LineSegment End="6.04166669460733,17.673577455816"/>
+                  <mssgle:CubicBezierSegment Point1="6.04166669460733,17.673577455816" Point2="10.0416666946073,17.673577455816" Point3="10.0416666946073,21.673577455816"/>
+                  <mssgle:LineSegment End="10.0416666946073,27.8471549116319"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 1]" TopLeft="628.370557605309,175.479530705484">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,34.1100470038964" Start="0,0" End="0,26.6100470038964">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,26.6100470038964"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 2]" TopLeft="625.078895185471,444.256244376047">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,42.4034023122643" Start="0,0" End="0,34.9034023122643">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,34.9034023122643"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 3]" TopLeft="623.479152021618,529.326313354977">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,40.0456153503978" Start="0,0" End="0,32.5456153503978">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,32.5456153503978"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout Text="PROYECTO MIGRACIÓN SQL SERVER A AMAZON REDSHIFT&#10;Proveedor/Outsourcing: Kibernum&#10;Ingeniero Responsable: Wilson Casallas Castro&#10;Fecha: 2026-12-22&#10;Proceso: IPA-07-2 Reaseguros | Paso 1&#10;&#10;- Get Periodos: último periodo de base_reaseguros_h.&#10;- Fecha ExtractID: último día del periodo, 12:34:56.&#10;- ForEach: pro_reaseguros y pro_reaseguros_valida.&#10;- Event Handlers: captura y correo de error.&#10;- Fecha de lectura: hora de Bogotá.&#10;- Publicación Python inactiva hasta migrar los pasos 08_2 y 08_3." ParentId="Package" FontInfo="{assembly:Null}" Size="446.666666666667,263.333333333334" Id="30c07189-bb71-4bb9-920b-58894d19f1cc" TopLeft="14.9999993294477,18.4736840076889"/>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler design-time-name="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnTaskFailed]">
+    <LayoutInfo>
+      <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph" Capacity="4">
+        <NodeLayout Size="182.666666666667,42.6666666666667" Id="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnTaskFailed]\Enviar correo de error" TopLeft="444.615371364814,149.230764783346"/>
+        <NodeLayout Size="234.666666666667,42.6666666666667" Id="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnTaskFailed]\Incrementar Contador de errores" TopLeft="421.153833602484,61.7692289283643"/>
+        <EdgeLayout Id="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnTaskFailed].PrecedenceConstraints[Constraint]" TopLeft="537.217935816982,104.435895595031">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,44.7948691883149" Start="0,0" End="0,37.2948691883149">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,37.2948691883149"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel BoundingBox="0,0,0,0" RelativePosition="Any"/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler design-time-name="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" Capacity="4">
+        <NodeLayout Size="189.333333333334,42.6666666666667" Id="Package\Loop Periodos\SP Pro_Reaseguros.EventHandlers[OnError]\Capturar Error Redshift" TopLeft="356.666656037172,64.6666647394499"/>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler design-time-name="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnTaskFailed]">
+    <LayoutInfo>
+      <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph" Capacity="4">
+        <NodeLayout Size="182.666666666667,42.6666666666667" Id="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnTaskFailed]\Enviar correo de error" TopLeft="444.615371364814,149.230764783346"/>
+        <NodeLayout Size="234.666666666667,42.6666666666667" Id="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnTaskFailed]\Incrementar Contador de errores" TopLeft="421.153833602484,61.7692289283643"/>
+        <EdgeLayout Id="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnTaskFailed].PrecedenceConstraints[Constraint]" TopLeft="537.217935816982,104.435895595031">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,44.7948691883149" Start="0,0" End="0,37.2948691883149">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,37.2948691883149"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel BoundingBox="0,0,0,0" RelativePosition="Any"/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler design-time-name="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" Capacity="4">
+        <NodeLayout Size="189.333333333334,42.6666666666667" Id="Package\Loop Periodos\SP Pro_Reaseguros_Valida.EventHandlers[OnError]\Capturar Error Redshift" TopLeft="356.666656037172,64.6666647394499"/>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>
+]]></DTS:DesignTimeProperties>
+</DTS:Executable>
