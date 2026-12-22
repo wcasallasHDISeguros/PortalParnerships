@@ -41,7 +41,8 @@ AS $$
 DECLARE
 	v_cnt      bigint;
 	v_suma     numeric(18,0);
-	v_detalle  varchar(2000);
+	v_detalle  varchar(65535);
+	v_total_detalle bigint;
 BEGIN
 
 	RAISE INFO 'IPA.PRO_SOBRECOMISIONES % / %', p_periodo, p_fecha_cargue_fuente;
@@ -336,19 +337,74 @@ BEGIN
 	FROM ipa.dwh_dia
 	WHERE sapglaccount IS NULL;
 
-	IF v_cnt > 0 THEN
-		SELECT listagg(x, ', ') WITHIN GROUP (ORDER BY x) INTO v_detalle
-		FROM (
-			SELECT DISTINCT coalesce(sapextractname,'?') || '/' || coalesce(sapcompanycode,'?') AS x
-			FROM ipa.dwh_dia
-			WHERE sapglaccount IS NULL
-			LIMIT 10
-		) s;
+    IF v_cnt > 0 THEN
+        -- Identificar las combinaciones de origen que no encuentran GLAccount
+        -- usando las mismas opciones 1/2/3 de homologacion del cargue.
+        -- Limitar a las companias SAP que realmente tienen filas nulas en DWH_DIA.
+        SELECT COALESCE(LISTAGG(
+                   'Cia local=' || COALESCE(CAST(compania_local AS VARCHAR(32)), '(nulo)')
+                   || '; Cia SAP=' || COALESCE(CAST(compania_sap AS VARCHAR(32)), '(nulo)')
+                   || '; Cuenta=' || COALESCE(CAST(cuenta_local AS VARCHAR(32)), '(nulo)')
+                   || '; Subcuenta=' || COALESCE(CAST(subcuenta_local AS VARCHAR(32)), '(nulo)')
+                   || '; Tipo mov=' || COALESCE(CAST(tipo_movimiento_poliza AS VARCHAR(32)), '(nulo)')
+                   || '; Moneda=' || COALESCE(CAST(moneda AS VARCHAR(16)), '(nulo)')
+                   || '; Reg fuente=' || CAST(registros_fuente AS VARCHAR(32))
+                   || '; Valor fuente=' || COALESCE(CAST(valor_fuente AS VARCHAR(64)), '(nulo)'),
+                   ' | '
+               ) WITHIN GROUP (ORDER BY rn), '(sin combinaciones fuente identificadas)'),
+               COALESCE(MAX(total_grupos), 0)
+        INTO v_detalle, v_total_detalle
+        FROM (
+            SELECT c.*,
+                   COUNT(*) OVER () AS total_grupos,
+                   ROW_NUMBER() OVER (
+                       ORDER BY compania_sap, compania_local, cuenta_local,
+                                subcuenta_local, tipo_movimiento_poliza, moneda
+                   ) AS rn
+            FROM (
+                    SELECT b.compania AS compania_local,
+                           hc.mapped_sapcompanycode AS compania_sap,
+                           b.cuenta_local AS cuenta_local,
+                           b.subcuenta_local AS subcuenta_local,
+                           b.tipo_movimiento_poliza AS tipo_movimiento_poliza,
+                           b.moneda AS moneda,
+                           COUNT(*) AS registros_fuente,
+                           SUM(CAST(b.valor_apunte_absoluto AS NUMERIC(18,0))) AS valor_fuente
+                    FROM middleware.dwh_sobrecomisiones_h b
+                    JOIN ipa.homologa_company hc
+                        ON b.compania = hc.compania
+                    LEFT JOIN ipa.homologa_coa_gl_account hg1
+                        ON b.compania = hg1.compania
+                        AND b.cuenta_local = hg1.cuenta_local
+                        AND b.subcuenta_local = hg1.subcuenta_local
+                        AND b.tipo_movimiento_poliza = hg1.tipo_movimiento_poliza
+                        AND hg1.opcion = 1
+                    LEFT JOIN ipa.homologa_coa_gl_account hg2
+                        ON b.compania = hg2.compania
+                        AND b.cuenta_local = hg2.cuenta_local
+                        AND b.subcuenta_local = hg2.subcuenta_local
+                        AND hg2.opcion = 2
+                    LEFT JOIN ipa.homologa_coa_gl_account hg3
+                        ON b.compania = hg3.compania
+                        AND b.cuenta_local = hg3.cuenta_local
+                        AND hg3.opcion = 3
+                    WHERE b.periodo_contable = p_periodo
+                      AND to_char(b.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS') = p_fecha_cargue_fuente
+                      AND COALESCE(hg1.mapped_sapglaccount, hg2.mapped_sapglaccount, hg3.mapped_sapglaccount) IS NULL
+                      AND EXISTS (
+                          SELECT 1
+                          FROM ipa.dwh_dia d
+                          WHERE d.sapglaccount IS NULL
+                            AND d.sapcompanycode = hc.mapped_sapcompanycode
+                      )
+                    GROUP BY b.compania, hc.mapped_sapcompanycode, b.cuenta_local, b.subcuenta_local, b.tipo_movimiento_poliza, b.moneda
+                ) c
+        ) numerados
+        WHERE rn <= 10;
 
-		v_detalle := coalesce(v_detalle, '(sin muestra)');
-        RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - GLAccount vacio: periodo %, % registro(s) con SAPGLAccount nulo. Muestra ExtractName/CompanyCode: %'
-              , p_periodo, v_cnt, v_detalle;
-	END IF;
+        RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - GLAccount vacio. Periodo %, fecha fuente %, filas DWH sin cuenta SAP %, grupos candidatos fuente % (max. 10): %',
+            p_periodo, p_fecha_cargue_fuente, v_cnt, v_total_detalle, v_detalle;
+    END IF;
 
 /*-----------------------------------------------------------------------------
   2.2 Abortar el proceso si hay faltantes en HOMOLOGA_CAMPOS_POR_CUENTA
@@ -363,22 +419,37 @@ BEGIN
 		WHERE cc.sapglaccount IS NULL
 	) x;
 
-	IF v_cnt > 0 THEN
-		SELECT listagg(x, ', ') WITHIN GROUP (ORDER BY x) INTO v_detalle
-		FROM (
-			SELECT DISTINCT coalesce(a.sapglaccount,'(nulo)') || '/' || coalesce(a.sapcompanycode,'(nulo)') AS x
-			FROM ipa.dwh_dia a
-			LEFT JOIN ipa.homologa_campos_por_cuenta cc
-				   ON a.sapglaccount = cc.sapglaccount
-				  AND a.sapcompanycode = cc.sapcompanycode
-			WHERE cc.sapglaccount IS NULL
-			LIMIT 10
-		) s;
+    IF v_cnt > 0 THEN
+        -- Mostrar las mismas combinaciones SAP/compania del control original,
+        -- enriquecidas con cantidad de filas e importe de DWH_DIA.
+        SELECT COALESCE(LISTAGG(
+                   'GLAccount=' || COALESCE(CAST(sapglaccount AS VARCHAR(32)), '(nulo)')
+                   || '; Cia SAP=' || COALESCE(CAST(sapcompanycode AS VARCHAR(32)), '(nulo)')
+                   || '; Reg DWH=' || CAST(registros AS VARCHAR(32))
+                   || '; Valor=' || COALESCE(CAST(valor AS VARCHAR(64)), '(nulo)'),
+                   ' | '
+               ) WITHIN GROUP (ORDER BY rn), '(sin detalle)')
+        INTO v_detalle
+        FROM (
+            SELECT f.*,
+                   ROW_NUMBER() OVER (ORDER BY sapcompanycode, sapglaccount) AS rn
+            FROM (
+                    SELECT a.sapglaccount, a.sapcompanycode,
+                           COUNT(*) AS registros,
+                           SUM(CAST(a.sapamount AS NUMERIC(18,0))) AS valor
+                    FROM ipa.dwh_dia a
+                    LEFT JOIN ipa.homologa_campos_por_cuenta cc
+                        ON a.sapglaccount = cc.sapglaccount
+                       AND a.sapcompanycode = cc.sapcompanycode
+                    WHERE cc.sapglaccount IS NULL
+                    GROUP BY a.sapglaccount, a.sapcompanycode
+                ) f
+        ) numerados
+        WHERE rn <= 10;
 
-		v_detalle := coalesce(v_detalle, '(sin muestra)');
-        RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - Homologa Campos por Cuenta: periodo %, % combinacion(es) GLAccount/CompanyCode sin homologar. Muestra GLAccount/CompanyCode: %'
-              , p_periodo, v_cnt, v_detalle;
-	END IF;
+        RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - Homologa Campos por Cuenta. Periodo %, fecha fuente %, combinaciones sin homologar % (max. 10): %',
+            p_periodo, p_fecha_cargue_fuente, v_cnt, v_detalle;
+    END IF;
 
 /*-----------------------------------------------------------------------------
   2.3 Abortar el proceso si la interfaz no está balanceada
@@ -386,20 +457,36 @@ BEGIN
 	SELECT sum(cast(sapamount AS numeric(18,0))) INTO v_suma
 	FROM ipa.dwh_dia;
 
-	IF v_suma <> 0 THEN
-		SELECT listagg(x, ', ') WITHIN GROUP (ORDER BY x) INTO v_detalle
-		FROM (
-			SELECT coalesce(sapglaccount,'(nulo)') || '=' || cast(sum(cast(sapamount AS numeric(18,0))) AS varchar) AS x
-			FROM ipa.dwh_dia
-			GROUP BY sapglaccount
-			ORDER BY 1
-			LIMIT 10
-		) s;
+    IF v_suma <> 0 THEN
+        -- Conservar la suma GLOBAL como condicion. Los saldos individuales no son
+        -- errores por si mismos: solo se muestran para facilitar el diagnostico.
+        SELECT COALESCE(LISTAGG(
+                   'GLAccount=' || COALESCE(CAST(sapglaccount AS VARCHAR(32)), '(nulo)')
+                   || '; Reg DWH=' || CAST(registros AS VARCHAR(32))
+                   || '; Saldo=' || COALESCE(CAST(saldo AS VARCHAR(64)), '(nulo)'),
+                   ' | '
+               ) WITHIN GROUP (ORDER BY rn), '(sin detalle)'),
+               COALESCE(MAX(total_grupos), 0)
+        INTO v_detalle, v_total_detalle
+        FROM (
+            SELECT s.*,
+                   COUNT(*) OVER () AS total_grupos,
+                   ROW_NUMBER() OVER (
+                       ORDER BY ABS(saldo) DESC NULLS LAST, sapglaccount
+                   ) AS rn
+            FROM (
+                    SELECT sapglaccount,
+                           COUNT(*) AS registros,
+                           SUM(CAST(sapamount AS NUMERIC(18,0))) AS saldo
+                    FROM ipa.dwh_dia
+                    GROUP BY sapglaccount
+                ) s
+        ) numerados
+        WHERE rn <= 10;
 
-		v_detalle := coalesce(v_detalle, '(sin muestra)'); 
-        RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - Interfaz no balanceada: periodo %, la suma de SAPAmount es %. Muestra GLAccount=Suma: %'
-              , p_periodo, v_suma, v_detalle;
-	END IF;
+        RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - Interfaz no balanceada. Periodo %, fecha fuente %, suma SAPAmount %, cuentas % (max. 10 mayores saldos absolutos): %',
+            p_periodo, p_fecha_cargue_fuente, v_suma, v_total_detalle, v_detalle;
+    END IF;
 
 /*-----------------------------------------------------------------------------
   3. Trae valores por defecto
@@ -603,9 +690,74 @@ BEGIN
 	FROM ipa.dwh_dia
 	WHERE sapglaccount IS NULL;
 
-	IF v_cnt > 0 THEN
-		RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - Hay SAPGLAccount vacios: periodo %, % registro(s)', p_periodo, v_cnt;
-	END IF;
+    IF v_cnt > 0 THEN
+        -- Identificar las combinaciones de origen que no encuentran GLAccount
+        -- usando las mismas opciones 1/2/3 de homologacion del cargue.
+        -- Limitar a las companias SAP que realmente tienen filas nulas en DWH_DIA.
+        SELECT COALESCE(LISTAGG(
+                   'Cia local=' || COALESCE(CAST(compania_local AS VARCHAR(32)), '(nulo)')
+                   || '; Cia SAP=' || COALESCE(CAST(compania_sap AS VARCHAR(32)), '(nulo)')
+                   || '; Cuenta=' || COALESCE(CAST(cuenta_local AS VARCHAR(32)), '(nulo)')
+                   || '; Subcuenta=' || COALESCE(CAST(subcuenta_local AS VARCHAR(32)), '(nulo)')
+                   || '; Tipo mov=' || COALESCE(CAST(tipo_movimiento_poliza AS VARCHAR(32)), '(nulo)')
+                   || '; Moneda=' || COALESCE(CAST(moneda AS VARCHAR(16)), '(nulo)')
+                   || '; Reg fuente=' || CAST(registros_fuente AS VARCHAR(32))
+                   || '; Valor fuente=' || COALESCE(CAST(valor_fuente AS VARCHAR(64)), '(nulo)'),
+                   ' | '
+               ) WITHIN GROUP (ORDER BY rn), '(sin combinaciones fuente identificadas)'),
+               COALESCE(MAX(total_grupos), 0)
+        INTO v_detalle, v_total_detalle
+        FROM (
+            SELECT c.*,
+                   COUNT(*) OVER () AS total_grupos,
+                   ROW_NUMBER() OVER (
+                       ORDER BY compania_sap, compania_local, cuenta_local,
+                                subcuenta_local, tipo_movimiento_poliza, moneda
+                   ) AS rn
+            FROM (
+                    SELECT b.compania AS compania_local,
+                           hc.mapped_sapcompanycode AS compania_sap,
+                           b.cuenta_local AS cuenta_local,
+                           b.subcuenta_local AS subcuenta_local,
+                           b.tipo_movimiento_poliza AS tipo_movimiento_poliza,
+                           b.moneda AS moneda,
+                           COUNT(*) AS registros_fuente,
+                           SUM(CAST(b.valor_apunte_absoluto AS NUMERIC(18,0))) AS valor_fuente
+                    FROM middleware.dwh_sobrecomisiones_h b
+                    JOIN ipa.homologa_company hc
+                        ON b.compania = hc.compania
+                    LEFT JOIN ipa.homologa_coa_gl_account hg1
+                        ON b.compania = hg1.compania
+                        AND b.cuenta_local = hg1.cuenta_local
+                        AND b.subcuenta_local = hg1.subcuenta_local
+                        AND b.tipo_movimiento_poliza = hg1.tipo_movimiento_poliza
+                        AND hg1.opcion = 1
+                    LEFT JOIN ipa.homologa_coa_gl_account hg2
+                        ON b.compania = hg2.compania
+                        AND b.cuenta_local = hg2.cuenta_local
+                        AND b.subcuenta_local = hg2.subcuenta_local
+                        AND hg2.opcion = 2
+                    LEFT JOIN ipa.homologa_coa_gl_account hg3
+                        ON b.compania = hg3.compania
+                        AND b.cuenta_local = hg3.cuenta_local
+                        AND hg3.opcion = 3
+                    WHERE b.periodo_contable = p_periodo
+                      AND to_char(b.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS') = p_fecha_cargue_fuente
+                      AND COALESCE(hg1.mapped_sapglaccount, hg2.mapped_sapglaccount, hg3.mapped_sapglaccount) IS NULL
+                      AND EXISTS (
+                          SELECT 1
+                          FROM ipa.dwh_dia d
+                          WHERE d.sapglaccount IS NULL
+                            AND d.sapcompanycode = hc.mapped_sapcompanycode
+                      )
+                    GROUP BY b.compania, hc.mapped_sapcompanycode, b.cuenta_local, b.subcuenta_local, b.tipo_movimiento_poliza, b.moneda
+                ) c
+        ) numerados
+        WHERE rn <= 10;
+
+        RAISE EXCEPTION 'ERROR IPA SOBRECOMISIONES - Hay SAPGLAccount vacios (control posterior a valores por defecto). Periodo %, fecha fuente %, filas DWH sin cuenta SAP %, grupos candidatos fuente % (max. 10): %',
+            p_periodo, p_fecha_cargue_fuente, v_cnt, v_total_detalle, v_detalle;
+    END IF;
 
 /*-----------------------------------------------------------------------------
   3. Registro datos históricos
