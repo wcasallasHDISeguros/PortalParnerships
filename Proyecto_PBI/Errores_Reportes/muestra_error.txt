@@ -338,26 +338,47 @@ SSIS package "D:\Reporte_Migracion\Wilson Casallas\Proyecto_Middleware ssis\Midd
 PROYECTO MIGRACIÓN SQL SERVER A AMAZON REDSHIFT
 
 Cliente: HDI Seguros Colombia
-
 Proveedor / Outsourcing: Kibernum
-
 Ingeniero responsable: Wilson Casallas Castro
-
-Fecha de migración: 16/12/2026
-
-Proceso: IPA - 06 SobreComisiones
-
+Fecha de migración: 22/12/2026
+Proceso: IPA-07 Reaseguros
 Versión: 1.0
 
-Descripción de cambios:
-- Migración de procedimientos almacenados de SQL Server a Amazon Redshift.
-- Adecuación del paquete SSIS y su flujo de ejecución.
-- Implementación de ForEach para el procesamiento de periodos contables.
-- Manejo de excepciones mediante Event Handlers.
-- Ajuste de fecha_lectura a la zona horaria de Bogotá, Colombia.
-- Adecuación de los scripts Python de interfaz y validación.
-- Validación de registros y cifras entre SQL Server y Redshift.
-- Conservación de las reglas de negocio originales.
+DESCRIPCIÓN DE LOS CAMBIOS REALIZADOS:
+
+- Migración del procedimiento almacenado PRO_DWH_REASEGURO_DIA
+  de SQL Server a Amazon Redshift.
+
+- Reemplazo de las consultas OPENQUERY por tareas Data Flow
+  para la extracción de información desde AS400 e IAXIS (Oracle).
+
+- Generación de archivos planos CSV y cargue de información
+  a las tablas staging de Redshift mediante Python.
+
+- Implementación de controles de cantidad de registros entre
+  los sistemas fuente y las tablas staging de Redshift.
+
+- Adecuación del procedimiento almacenado para la consolidación
+  y el cargue de las tablas diarias e históricas.
+
+- Ajuste de los campos de fecha y hora de ingesta a la zona
+  horaria de Colombia (America/Bogota).
+
+- Migración del Data Flow de generación del archivo de
+  validación, utilizando una conexión ODBC a Redshift.
+
+- Implementación de la compresión del archivo CSV mediante
+  Python 3.12 y el módulo zipfile.
+
+- Reemplazo del envío de correo mediante sp_send_dbmail
+  de SQL Server por un Send Mail Task de SSIS.
+
+- Parametrización de destinatarios, asunto y archivo adjunto.
+
+- Consultas de validación de cantidad de registros e importes
+  monetarios entre SQL Server y Amazon Redshift.
+
+- Conservación de las reglas de negocio del proceso original.
 
 
 /*************************************************************************/
