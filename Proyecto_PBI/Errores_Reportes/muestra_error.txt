@@ -787,3 +787,13 @@ tabla	cantidad_registros	cantidad_extractid	valor_positivo	valor_negativo	balanc
 04. dwh_reaseguros_h	6,685	1	759,280,213,838	-759,280,213,838	0	0
 05. dwh_valida	12,364	1	2,029,388,169,245	-2,029,388,169,245	0	0
 06. dwh_reaseguros_valida	12,364	1	2,029,388,169,245	-2,029,388,169,245	0	0	0
+
+
+---Resultado validacion SQLSERVER
+periodo_contable	tabla	cantidad_registros	cantidad_extractid	valor_positivo	valor_negativo	balance_contable	cuentas_nulas	dif_registros	dif_positivos	dif_negativos	estado
+202,611	ipa.secuencia_extract_id	1	1	[NULL]	[NULL]	[NULL]	[NULL]	[NULL]	[NULL]	[NULL]	OK
+202,611	ipa.dwh_dia	0	0	0	0	[NULL]	0	0	0	0	REVISAR
+202,611	ipa.dwh_reaseguros_dia	6,685	1	759,280,213,838	-759,280,213,838	0	0	6,685	759,280,213,838	-759,280,213,838	REVISAR
+202,611	ipa.dwh_reaseguros_h	6,685	1	759,280,213,838	-759,280,213,838	0	0	6,685	759,280,213,838	-759,280,213,838	REVISAR
+202,611	ipa.dwh_valida	0	0	0	0	[NULL]	0	0	0	0	REVISAR
+202,611	ipa.dwh_reaseguros_valida	12,364	1	2,029,388,169,245	-2,029,388,169,245	0	0	12,364	2,029,388,169,245	-2,029,388,169,245	REVISAR
