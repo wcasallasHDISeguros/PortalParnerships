@@ -776,3 +776,14 @@ LEFT JOIN importes i
 GROUP BY t.tabla
 
 ORDER BY 1;
+
+
+-----Resultados query validación cifras
+
+tabla	cantidad_registros	cantidad_extractid	valor_positivo	valor_negativo	balance_contable	cuentas_nulas
+01. secuencia_extract_id	1	1	[NULL]	[NULL]	[NULL]	[NULL]
+02. dwh_dia	6,685	1	759,280,213,838	-759,280,213,838	0	0
+03. dwh_reaseguros_dia	6,685	1	759,280,213,838	-759,280,213,838	0	0
+04. dwh_reaseguros_h	6,685	1	759,280,213,838	-759,280,213,838	0	0
+05. dwh_valida	12,364	1	2,029,388,169,245	-2,029,388,169,245	0	0
+06. dwh_reaseguros_valida	12,364	1	2,029,388,169,245	-2,029,388,169,245	0	0	0
