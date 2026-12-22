@@ -598,3 +598,18 @@ ORDER BY 4,5;
 --resultado consultas
 periodo_contable	compania	sapcompanycode	cuenta_local	subcuenta_local	sapglaccount_opcion_2	sapglaccount_opcion_3	cantidad_registros	valor_total
 202611	1	2675	155300	0201			1	-1316873
+
+
+-- 1. Validar homologación en SQL Server
+SELECT *
+FROM liberty.ipa.homologa_coa_gl_account_reaseguros
+WHERE compania = '1'
+  AND cuenta_local = '155300'
+ORDER BY opcion, subcuenta_local;
+
+2. Validar homologación en Redshift
+SELECT *
+FROM ipa.homologa_coa_gl_account_reaseguros
+WHERE compania = '1'
+  AND cuenta_local = '155300'
+ORDER BY opcion, subcuenta_local;
