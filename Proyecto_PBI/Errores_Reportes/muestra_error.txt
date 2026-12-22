@@ -625,3 +625,37 @@ compania	cuenta_local	subcuenta_local	mapped_sapglaccount	sapglaccountdescriptio
 1	155,300	0211	2,502,030		2	2024-09-30 14:02:46.897	Inicial
 
 
+--Verifica que cuentas faltan por homologar en Redshift
+
+SELECT
+    CAST(b.mdpek AS INTEGER) AS periodo_contable,
+    b.mdco AS compania_local,
+    hc.mapped_sapcompanycode AS compania_sap,
+    b.mdobj AS cuenta_local,
+    b.mdsct AS subcuenta_local,
+    b.mdcrcd AS moneda,
+    hg2.mapped_sapglaccount AS sapglaccount_opcion_2,
+    hg3.mapped_sapglaccount AS sapglaccount_opcion_3,
+    COUNT(*) AS registros_fuente,
+    SUM(
+        (CASE WHEN b.mdnat = 'H' THEN -1 ELSE 1 END)
+        * CAST(b.mdaag AS NUMERIC(18,0))
+    ) AS valor_fuente
+FROM middleware.base_reaseguros_h b
+JOIN ipa.homologa_company_reaseguros hc
+    ON b.mdco = hc.compania
+LEFT JOIN ipa.homologa_coa_gl_account_reaseguros hg2
+    ON b.mdco = hg2.compania
+    AND b.mdobj = hg2.cuenta_local
+    AND b.mdsct = hg2.subcuenta_local
+    AND hg2.opcion = 2
+LEFT JOIN ipa.homologa_coa_gl_account_reaseguros hg3
+    ON b.mdco = hg3.compania
+    AND b.mdobj = hg3.cuenta_local
+    AND hg3.opcion = 3
+WHERE CAST(b.mdpek AS INTEGER) = 202611
+  AND COALESCE(hg2.mapped_sapglaccount, hg3.mapped_sapglaccount) IS NULL
+  AND hc.mapped_sapcompanycode IS NOT NULL
+GROUP BY 1,2,3,4,5,6,7,8
+ORDER BY 3,2,4,5,6;
+
