@@ -386,78 +386,6 @@ DESCRIPCIÓN DE LOS CAMBIOS REALIZADOS:
 
 /*************************************************************************/
 
-SELECT
-    '01. MIDDLEWARE HISTORICO' AS tabla,
-    COUNT(*) AS cantidad_registros
-FROM middleware_pruebas.dwh_sobrecomisiones_h
-WHERE periodo_contable = '202605'
-  AND TO_CHAR(fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
-      = '20260521_155626'
-
-UNION ALL
-
-SELECT
-    '02. SECUENCIA EXTRACT ID',
-    COUNT(*)
-FROM ipa_pruebas.secuencia_extract_id
-WHERE periodo_contable = 202605
-  AND interfaz = 'COLSOBRECOMISIONES'
-  AND fecha_cargue_fuente = '20260521_155626'
-
-UNION ALL
-
-SELECT
-    '03. DWH DIA',
-    COUNT(*)
-FROM ipa_pruebas.dwh_dia
-WHERE periodo_contable = 202605
-  AND fecha_cargue_fuente = '20260521_155626'
-
-UNION ALL
-
-SELECT
-    '04. SOBRECOMISIONES DIA',
-    COUNT(*)
-FROM ipa_pruebas.dwh_sobrecomisiones_dia
-WHERE periodo_contable = 202605
-  AND fecha_cargue_fuente = '20260521_155626'
-
-UNION ALL
-
-SELECT
-    '05. SOBRECOMISIONES HISTORICO',
-    COUNT(*)
-FROM ipa_pruebas.dwh_sobrecomisiones_h
-WHERE periodo_contable = 202605
-  AND fecha_cargue_fuente = '20260521_155626'
-
-ORDER BY 1;
-
-
-
-
-SELECT
-    b.compania,
-    hc.mapped_sapcompanycode AS sapcompanycode,
-    COUNT(*) AS cantidad_registros
-FROM middleware_pruebas.dwh_sobrecomisiones_h b
-LEFT JOIN ipa.homologa_company hc
-    ON b.compania = hc.compania
-WHERE b.periodo_contable = '202605'
-  AND TO_CHAR(b.fecha_ejecucion_dwh, 'YYYYMMDD_HH24MISS')
-      = '20260521_155626'
-GROUP BY 1, 2
-ORDER BY 1, 2;
-
-
-SELECT *
-FROM ipa_pruebas.secuencia_extract_id
-WHERE periodo_contable = 202605
-  AND interfaz = 'COLSOBRECOMISIONES';
-
-
-
-
 
 
   /******************************************/*
@@ -501,7 +429,7 @@ ORDER BY periodo_contable, tabla, fecha_cargue_fuente;
 
 
 /**********************************************************************************/
--- IPA_07
+-- IPA_07 -01
 
 SELECT
       MDSS
@@ -622,3 +550,47 @@ WHERE MDPEK = CAST(
         'YYYYMM'
     ) AS INTEGER
 )
+
+
+/*****************************************************************************************/
+--IPA 07_02
+
+
+SELECT
+    b.mdpek AS periodo_contable,
+    b.mdco AS compania,
+    hc.mapped_sapcompanycode AS sapcompanycode,
+    b.mdobj AS cuenta_local,
+    b.mdsct AS subcuenta_local,
+    hg2.mapped_sapglaccount AS sapglaccount_opcion_2,
+    hg3.mapped_sapglaccount AS sapglaccount_opcion_3,
+    COUNT(*) AS cantidad_registros,
+    SUM(
+        CASE WHEN b.mdnat = 'H' THEN -1 ELSE 1 END
+        * CAST(b.mdaag AS NUMERIC(18,0))
+    ) AS valor_total
+FROM middleware.base_reaseguros_h b
+
+LEFT JOIN ipa.homologa_company_reaseguros hc
+    ON b.mdco = hc.compania
+
+LEFT JOIN ipa.homologa_coa_gl_account_reaseguros hg2
+    ON b.mdco = hg2.compania
+    AND b.mdobj = hg2.cuenta_local
+    AND b.mdsct = hg2.subcuenta_local
+    AND hg2.opcion = 2
+
+LEFT JOIN ipa.homologa_coa_gl_account_reaseguros hg3
+    ON b.mdco = hg3.compania
+    AND b.mdobj = hg3.cuenta_local
+    AND hg3.opcion = 3
+
+WHERE CAST(b.mdpek AS INTEGER) = 202611
+  AND hc.mapped_sapcompanycode = '2675'
+  AND COALESCE(
+        hg2.mapped_sapglaccount,
+        hg3.mapped_sapglaccount
+      ) IS NULL
+
+GROUP BY 1,2,3,4,5,6,7
+ORDER BY 4,5;
