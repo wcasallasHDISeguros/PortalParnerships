@@ -582,3 +582,19 @@ FROM middleware.dwh_reaseguro_h
 WHERE periodo = '202611'
 GROUP BY periodo, compania, moneda
 ORDER BY periodo, compania, moneda;
+
+
+
+WHERE MDPEK = CAST(
+    TO_CHAR(
+        DATEADD(
+            day, -5,
+            CONVERT_TIMEZONE(
+                CURRENT_SETTING('timezone'),
+                'America/Bogota',
+                GETDATE()
+            )
+        ),
+        'YYYYMM'
+    ) AS INTEGER
+)
