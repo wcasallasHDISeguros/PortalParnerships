@@ -607,9 +607,21 @@ WHERE compania = '1'
   AND cuenta_local = '155300'
 ORDER BY opcion, subcuenta_local;
 
+--Resultado SQL SERVER
+COMPANIA	CUENTA_LOCAL	SUBCUENTA_LOCAL	Mapped_SAPGLAccount	SAPGLAccountDescription	OPCION	FECHA_INSERCION	REQUERIMIENTO
+1	155,300	0201	9,102,012	EXCLUSIONES DEL MAPEO	2	2026-12-03 00:38:15.283	AITSSD-12713
+1	155,300	0211	2,502,030		2	2024-09-30 14:02:46.897	Inicial
+
+
 2. Validar homologación en Redshift
 SELECT *
 FROM ipa.homologa_coa_gl_account_reaseguros
 WHERE compania = '1'
   AND cuenta_local = '155300'
 ORDER BY opcion, subcuenta_local;
+
+--Resultado Redshift
+compania	cuenta_local	subcuenta_local	mapped_sapglaccount	sapglaccountdescription	opcion	fecha_insercion	requerimiento
+1	155,300	0211	2,502,030		2	2024-09-30 14:02:46.897	Inicial
+
+
