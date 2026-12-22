@@ -34,6 +34,7 @@ DECLARE
     v_cnt BIGINT;
     v_suma NUMERIC(38,0);
     v_detalle VARCHAR(65535);
+    v_total_detalle BIGINT;
 BEGIN
     -- GETDATE usa la zona horaria de la sesion; se evita el doble ajuste de -5 horas.
     v_fecha_proceso := CONVERT_TIMEZONE(
@@ -387,17 +388,66 @@ having sum(b.mdaag) <> 0
     WHERE sapglaccount IS NULL;
 
     IF v_cnt > 0 THEN
-        SELECT LISTAGG(x, ', ') WITHIN GROUP (ORDER BY x) INTO v_detalle
+        -- Identificar las combinaciones de origen que no encuentran GLAccount
+        -- usando las mismas opciones 2/3 de homologacion del cargue.
+        -- Limitar a las companias SAP que realmente tienen filas nulas en DWH_DIA.
+        SELECT COALESCE(LISTAGG(
+                   'Cia local=' || COALESCE(CAST(compania_local AS VARCHAR(32)), '(nulo)')
+                   || '; Cia SAP=' || COALESCE(CAST(compania_sap AS VARCHAR(32)), '(nulo)')
+                   || '; Cuenta=' || COALESCE(CAST(cuenta_local AS VARCHAR(32)), '(nulo)')
+                   || '; Subcuenta=' || COALESCE(CAST(subcuenta_local AS VARCHAR(32)), '(nulo)')
+                   || '; Moneda=' || COALESCE(CAST(moneda AS VARCHAR(16)), '(nulo)')
+                   || '; Reg fuente=' || CAST(registros_fuente AS VARCHAR(32))
+                   || '; Valor fuente=' || COALESCE(CAST(valor_fuente AS VARCHAR(64)), '(nulo)'),
+                   ' | '
+               ) WITHIN GROUP (ORDER BY rn), '(sin combinaciones fuente identificadas)'),
+               COALESCE(MAX(total_grupos), 0)
+        INTO v_detalle, v_total_detalle
         FROM (
-            SELECT DISTINCT COALESCE(CAST(sapextractname AS VARCHAR(500)), '(nulo)')
-                || '/' || COALESCE(CAST(sapcompanycode AS VARCHAR(500)), '(nulo)') AS x
-            FROM ipa.dwh_dia
-            WHERE sapglaccount IS NULL
-            ORDER BY x
-            LIMIT 10
-        ) s;
-        RAISE EXCEPTION 'ERROR IPA REASEGUROS - GLAccount vacio. Periodo %, fecha fuente %, registros %, muestra ExtractName/CompanyCode: %',
-            p_periodo, p_fecha_cargue_fuente, v_cnt, v_detalle;
+            SELECT c.*,
+                   COUNT(*) OVER () AS total_grupos,
+                   ROW_NUMBER() OVER (
+                       ORDER BY compania_sap, compania_local, cuenta_local,
+                                subcuenta_local, moneda
+                   ) AS rn
+            FROM (
+                    SELECT b.mdco AS compania_local,
+                           hc.mapped_sapcompanycode AS compania_sap,
+                           b.mdobj AS cuenta_local,
+                           b.mdsct AS subcuenta_local,
+                           b.mdcrcd AS moneda,
+                           COUNT(*) AS registros_fuente,
+                           SUM(
+                               (CASE WHEN b.mdnat = 'H' THEN -1 ELSE 1 END)
+                               * CAST(b.mdaag AS NUMERIC(18,0))
+                           ) AS valor_fuente
+                    FROM middleware.base_reaseguros_h b
+                    JOIN ipa.homologa_company_reaseguros hc
+                        ON b.mdco = hc.compania
+                    LEFT JOIN ipa.homologa_coa_gl_account_reaseguros hg2
+                        ON b.mdco = hg2.compania
+                        AND b.mdobj = hg2.cuenta_local
+                        AND b.mdsct = hg2.subcuenta_local
+                        AND hg2.opcion = 2
+                    LEFT JOIN ipa.homologa_coa_gl_account_reaseguros hg3
+                        ON b.mdco = hg3.compania
+                        AND b.mdobj = hg3.cuenta_local
+                        AND hg3.opcion = 3
+                    WHERE CAST(b.mdpek AS INTEGER) = p_periodo
+                      AND COALESCE(hg2.mapped_sapglaccount, hg3.mapped_sapglaccount) IS NULL
+                      AND EXISTS (
+                          SELECT 1
+                          FROM ipa.dwh_dia d
+                          WHERE d.sapglaccount IS NULL
+                            AND d.sapcompanycode = hc.mapped_sapcompanycode
+                      )
+                    GROUP BY b.mdco, hc.mapped_sapcompanycode, b.mdobj, b.mdsct, b.mdcrcd
+                ) c
+        ) numerados
+        WHERE rn <= 10;
+
+        RAISE EXCEPTION 'ERROR IPA REASEGUROS - GLAccount vacio. Periodo %, fecha fuente %, filas DWH sin cuenta SAP %, grupos candidatos fuente % (max. 10): %',
+            p_periodo, p_fecha_cargue_fuente, v_cnt, v_total_detalle, v_detalle;
     END IF;
 
 /*-------------------------------------------------------------------------------------------
@@ -414,19 +464,34 @@ having sum(b.mdaag) <> 0
     ) e;
 
     IF v_cnt > 0 THEN
-        SELECT LISTAGG(x, ', ') WITHIN GROUP (ORDER BY x) INTO v_detalle
+        -- Mostrar las mismas combinaciones SAP/compania del control original,
+        -- enriquecidas con cantidad de filas e importe de DWH_DIA.
+        SELECT COALESCE(LISTAGG(
+                   'GLAccount=' || COALESCE(CAST(sapglaccount AS VARCHAR(32)), '(nulo)')
+                   || '; Cia SAP=' || COALESCE(CAST(sapcompanycode AS VARCHAR(32)), '(nulo)')
+                   || '; Reg DWH=' || CAST(registros AS VARCHAR(32))
+                   || '; Valor=' || COALESCE(CAST(valor AS VARCHAR(64)), '(nulo)'),
+                   ' | '
+               ) WITHIN GROUP (ORDER BY rn), '(sin detalle)')
+        INTO v_detalle
         FROM (
-            SELECT DISTINCT COALESCE(CAST(a.sapglaccount AS VARCHAR(500)), '(nulo)')
-                || '/' || COALESCE(CAST(a.sapcompanycode AS VARCHAR(500)), '(nulo)') AS x
-            FROM ipa.dwh_dia a
-            LEFT JOIN ipa.homologa_campos_por_cuenta cc
-                ON a.sapglaccount = cc.sapglaccount
-               AND a.sapcompanycode = cc.sapcompanycode
-            WHERE cc.sapglaccount IS NULL
-            ORDER BY x
-            LIMIT 10
-        ) e;
-        RAISE EXCEPTION 'ERROR IPA REASEGUROS - Homologa Campos por Cuenta. Periodo %, fecha fuente %, combinaciones %, muestra GLAccount/CompanyCode: %',
+            SELECT f.*,
+                   ROW_NUMBER() OVER (ORDER BY sapcompanycode, sapglaccount) AS rn
+            FROM (
+                    SELECT a.sapglaccount, a.sapcompanycode,
+                           COUNT(*) AS registros,
+                           SUM(CAST(a.sapamount AS NUMERIC(18,0))) AS valor
+                    FROM ipa.dwh_dia a
+                    LEFT JOIN ipa.homologa_campos_por_cuenta cc
+                        ON a.sapglaccount = cc.sapglaccount
+                       AND a.sapcompanycode = cc.sapcompanycode
+                    WHERE cc.sapglaccount IS NULL
+                    GROUP BY a.sapglaccount, a.sapcompanycode
+                ) f
+        ) numerados
+        WHERE rn <= 10;
+
+        RAISE EXCEPTION 'ERROR IPA REASEGUROS - Homologa Campos por Cuenta. Periodo %, fecha fuente %, combinaciones sin homologar % (max. 10): %',
             p_periodo, p_fecha_cargue_fuente, v_cnt, v_detalle;
     END IF;
 
@@ -437,17 +502,34 @@ having sum(b.mdaag) <> 0
     FROM ipa.dwh_dia;
 
     IF v_suma <> 0 THEN
-        SELECT LISTAGG(x, ', ') WITHIN GROUP (ORDER BY x) INTO v_detalle
+        -- Conservar la suma GLOBAL como condicion. Los saldos individuales no son
+        -- errores por si mismos: solo se muestran para facilitar el diagnostico.
+        SELECT COALESCE(LISTAGG(
+                   'GLAccount=' || COALESCE(CAST(sapglaccount AS VARCHAR(32)), '(nulo)')
+                   || '; Reg DWH=' || CAST(registros AS VARCHAR(32))
+                   || '; Saldo=' || COALESCE(CAST(saldo AS VARCHAR(64)), '(nulo)'),
+                   ' | '
+               ) WITHIN GROUP (ORDER BY rn), '(sin detalle)'),
+               COALESCE(MAX(total_grupos), 0)
+        INTO v_detalle, v_total_detalle
         FROM (
-            SELECT COALESCE(CAST(sapglaccount AS VARCHAR(500)), '(nulo)') || '='
-                || CAST(SUM(CAST(sapamount AS NUMERIC(18,0))) AS VARCHAR(64)) AS x
-            FROM ipa.dwh_dia
-            GROUP BY sapglaccount
-            ORDER BY x
-            LIMIT 10
-        ) s;
-        RAISE EXCEPTION 'ERROR IPA REASEGUROS - Interfaz no balanceada. Periodo %, fecha fuente %, suma SAPAmount %, muestra GLAccount=Suma: %',
-            p_periodo, p_fecha_cargue_fuente, v_suma, v_detalle;
+            SELECT s.*,
+                   COUNT(*) OVER () AS total_grupos,
+                   ROW_NUMBER() OVER (
+                       ORDER BY ABS(saldo) DESC NULLS LAST, sapglaccount
+                   ) AS rn
+            FROM (
+                    SELECT sapglaccount,
+                           COUNT(*) AS registros,
+                           SUM(CAST(sapamount AS NUMERIC(18,0))) AS saldo
+                    FROM ipa.dwh_dia
+                    GROUP BY sapglaccount
+                ) s
+        ) numerados
+        WHERE rn <= 10;
+
+        RAISE EXCEPTION 'ERROR IPA REASEGUROS - Interfaz no balanceada. Periodo %, fecha fuente %, suma SAPAmount %, cuentas % (max. 10 mayores saldos absolutos): %',
+            p_periodo, p_fecha_cargue_fuente, v_suma, v_total_detalle, v_detalle;
     END IF;
 
 /*-------------------------------------------------------------------------------------------
