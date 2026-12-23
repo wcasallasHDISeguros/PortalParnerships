@@ -838,3 +838,338 @@ HINT:  No function matches the given name and argument types. You may need to ad
 CONTEXT:  SQL statement "UPDATE middleware.base_payroll_h SET texto = apoyo.fn_stripcharacters_payroll". Possible failure reasons: Problems with the query, "ResultSet" property not set correctly, parameters not set correctly, or connection not established correctly.
 Task failed: SP Pro_Payroll
 SSIS package "D:\Reporte_Migracion\Wilson Casallas\Proyecto_Middleware ssis\Middleware\Middleware\IPA - 10 Payroll 2 Genera IPA_New.dtsx" finished: Failure.
+
+
+------Validacion cifras SQLSERVER VS REDSHIFT
+
+--REDSHIFT
+WITH parametros AS (
+    SELECT DISTINCT
+        CAST(b.mdpek AS INTEGER) AS periodo_contable,
+        LEFT(REPLACE(UPPER(b.nombre_archivo), 'COPAYROLL', ''), 8)
+        || '_' ||
+        RIGHT(
+            LEFT(REPLACE(UPPER(b.nombre_archivo), 'COPAYROLL', ''), 14),
+            6
+        ) AS fecha_cargue_fuente
+    FROM middleware.base_payroll_h b
+    WHERE CAST(b.mdpek AS INTEGER) = (
+        SELECT MAX(CAST(mdpek AS INTEGER))
+        FROM middleware.base_payroll_h
+        WHERE mdss NOT ILIKE 'COPay%'
+    )
+    ORDER BY periodo_contable DESC, fecha_cargue_fuente DESC
+    LIMIT 1
+),
+datos AS (
+
+    SELECT '02. ipa.dwh_dia' AS tabla,
+           extractid, sapamount, sapglaccount, fecha_lectura
+    FROM ipa.dwh_dia t
+    CROSS JOIN parametros p
+    WHERE t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+      AND t.sapextractname = 'COPayroll'
+
+    UNION ALL
+
+    SELECT '03. ipa.dwh_payroll_dia',
+           extractid, sapamount, sapglaccount, fecha_lectura
+    FROM ipa.dwh_payroll_dia t
+    CROSS JOIN parametros p
+    WHERE t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+
+    UNION ALL
+
+    SELECT '04. ipa.dwh_payroll_h',
+           extractid, sapamount, sapglaccount, fecha_lectura
+    FROM ipa.dwh_payroll_h t
+    CROSS JOIN parametros p
+    WHERE t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+
+    UNION ALL
+
+    SELECT '05. ipa.dwh_valida_payroll',
+           extractid, sapamount, sapglaccount, fecha_lectura
+    FROM ipa.dwh_valida_payroll t
+    CROSS JOIN parametros p
+    WHERE t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+
+    UNION ALL
+
+    SELECT '06. ipa.dwh_payroll_valida',
+           extractid, sapamount, sapglaccount, fecha_lectura
+    FROM ipa.dwh_payroll_valida t
+    CROSS JOIN parametros p
+    WHERE t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+),
+auditoria AS (
+
+    SELECT
+        '01. ipa.secuencia_extract_id' AS tabla,
+        COUNT(*) AS cantidad_registros,
+        COUNT(DISTINCT extractid) AS cantidad_extractid,
+        NULL::NUMERIC(38,0) AS valor_positivo,
+        NULL::NUMERIC(38,0) AS valor_negativo,
+        NULL::NUMERIC(38,0) AS balance_contable,
+        NULL::BIGINT AS cuentas_nulas,
+        NULL::BIGINT AS fechas_lectura_nulas,
+        NULL::TIMESTAMP AS ultima_fecha_lectura
+    FROM ipa.secuencia_extract_id t
+    CROSS JOIN parametros p
+    WHERE t.interfaz = 'COPAYROLL'
+      AND t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+
+    UNION ALL
+
+    SELECT
+        tabla,
+        COUNT(*) AS cantidad_registros,
+        COUNT(DISTINCT extractid) AS cantidad_extractid,
+
+        SUM(
+            CASE WHEN CAST(sapamount AS NUMERIC(18,0)) > 0
+                 THEN CAST(sapamount AS NUMERIC(18,0))
+                 ELSE 0
+            END
+        ) AS valor_positivo,
+
+        SUM(
+            CASE WHEN CAST(sapamount AS NUMERIC(18,0)) < 0
+                 THEN CAST(sapamount AS NUMERIC(18,0))
+                 ELSE 0
+            END
+        ) AS valor_negativo,
+
+        SUM(CAST(sapamount AS NUMERIC(18,0)))
+            AS balance_contable,
+
+        SUM(
+            CASE WHEN sapglaccount IS NULL
+                   OR TRIM(sapglaccount) = ''
+                 THEN 1 ELSE 0
+            END
+        ) AS cuentas_nulas,
+
+        SUM(
+            CASE WHEN fecha_lectura IS NULL
+                 THEN 1 ELSE 0
+            END
+        ) AS fechas_lectura_nulas,
+
+        MAX(CAST(fecha_lectura AS TIMESTAMP))
+            AS ultima_fecha_lectura
+    FROM datos
+    GROUP BY tabla
+),
+tablas AS (
+    SELECT '01. ipa.secuencia_extract_id' AS tabla
+    UNION ALL SELECT '02. ipa.dwh_dia'
+    UNION ALL SELECT '03. ipa.dwh_payroll_dia'
+    UNION ALL SELECT '04. ipa.dwh_payroll_h'
+    UNION ALL SELECT '05. ipa.dwh_valida_payroll'
+    UNION ALL SELECT '06. ipa.dwh_payroll_valida'
+)
+SELECT
+    p.periodo_contable,
+    p.fecha_cargue_fuente,
+    t.tabla,
+    COALESCE(a.cantidad_registros, 0) AS cantidad_registros,
+    COALESCE(a.cantidad_extractid, 0) AS cantidad_extractid,
+    a.valor_positivo,
+    a.valor_negativo,
+    a.balance_contable,
+    a.cuentas_nulas,
+    a.fechas_lectura_nulas,
+    a.ultima_fecha_lectura,
+    CASE
+        WHEN COALESCE(a.cantidad_registros, 0) = 0
+            THEN 'REVISAR'
+        WHEN t.tabla = '01. ipa.secuencia_extract_id'
+            THEN 'OK'
+        WHEN a.balance_contable = 0
+         AND a.cuentas_nulas = 0
+         AND a.fechas_lectura_nulas = 0
+            THEN 'OK'
+        ELSE 'REVISAR'
+    END AS estado
+FROM tablas t
+CROSS JOIN parametros p
+LEFT JOIN auditoria a
+    ON t.tabla = a.tabla
+ORDER BY t.tabla;
+
+
+
+---SQLSERVER
+USE Liberty;
+GO
+
+;WITH parametros AS (
+    SELECT DISTINCT TOP (1)
+        CAST(b.mdpek AS INT) AS periodo_contable,
+        LEFT(REPLACE(UPPER(b.nombre_archivo), 'COPAYROLL', ''), 8)
+        + '_' +
+        RIGHT(
+            LEFT(REPLACE(UPPER(b.nombre_archivo), 'COPAYROLL', ''), 14),
+            6
+        ) AS fecha_cargue_fuente
+    FROM middleware.base_payroll_h b
+    WHERE CAST(b.mdpek AS INT) = (
+        SELECT MAX(CAST(mdpek AS INT))
+        FROM middleware.base_payroll_h
+        WHERE mdss NOT LIKE 'COPay%'
+    )
+    ORDER BY periodo_contable DESC, fecha_cargue_fuente DESC
+),
+datos AS (
+
+    SELECT '02. ipa.dwh_dia' AS tabla,
+           extractid, sapamount, sapglaccount, fecha_lectura
+    FROM ipa.dwh_dia t
+    CROSS JOIN parametros p
+    WHERE t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+      AND t.sapextractname = 'COPayroll'
+
+    UNION ALL
+
+    SELECT '03. ipa.dwh_payroll_dia',
+           extractid, sapamount, sapglaccount, fecha_lectura
+    FROM ipa.dwh_payroll_dia t
+    CROSS JOIN parametros p
+    WHERE t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+
+    UNION ALL
+
+    SELECT '04. ipa.dwh_payroll_h',
+           extractid, sapamount, sapglaccount, fecha_lectura
+    FROM ipa.dwh_payroll_h t
+    CROSS JOIN parametros p
+    WHERE t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+
+    UNION ALL
+
+    SELECT '05. ipa.dwh_valida_payroll',
+           extractid, sapamount, sapglaccount, fecha_lectura
+    FROM ipa.dwh_valida_payroll t
+    CROSS JOIN parametros p
+    WHERE t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+
+    UNION ALL
+
+    SELECT '06. ipa.dwh_payroll_valida',
+           extractid, sapamount, sapglaccount, fecha_lectura
+    FROM ipa.dwh_payroll_valida t
+    CROSS JOIN parametros p
+    WHERE t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+),
+auditoria AS (
+
+    SELECT
+        '01. ipa.secuencia_extract_id' AS tabla,
+        COUNT_BIG(*) AS cantidad_registros,
+        COUNT(DISTINCT extractid) AS cantidad_extractid,
+        CAST(NULL AS NUMERIC(38,0)) AS valor_positivo,
+        CAST(NULL AS NUMERIC(38,0)) AS valor_negativo,
+        CAST(NULL AS NUMERIC(38,0)) AS balance_contable,
+        CAST(NULL AS BIGINT) AS cuentas_nulas,
+        CAST(NULL AS BIGINT) AS fechas_lectura_nulas,
+        CAST(NULL AS DATETIME2) AS ultima_fecha_lectura
+    FROM ipa.secuencia_extract_id t
+    CROSS JOIN parametros p
+    WHERE t.interfaz = 'COPAYROLL'
+      AND t.periodo_contable = p.periodo_contable
+      AND t.fecha_cargue_fuente = p.fecha_cargue_fuente
+
+    UNION ALL
+
+    SELECT
+        tabla,
+        COUNT_BIG(*) AS cantidad_registros,
+        COUNT(DISTINCT extractid) AS cantidad_extractid,
+
+        SUM(
+            CASE WHEN CAST(sapamount AS NUMERIC(18,0)) > 0
+                 THEN CAST(sapamount AS NUMERIC(18,0))
+                 ELSE 0
+            END
+        ) AS valor_positivo,
+
+        SUM(
+            CASE WHEN CAST(sapamount AS NUMERIC(18,0)) < 0
+                 THEN CAST(sapamount AS NUMERIC(18,0))
+                 ELSE 0
+            END
+        ) AS valor_negativo,
+
+        SUM(CAST(sapamount AS NUMERIC(18,0)))
+            AS balance_contable,
+
+        SUM(
+            CAST(
+                CASE WHEN sapglaccount IS NULL
+                       OR LTRIM(RTRIM(sapglaccount)) = ''
+                     THEN 1 ELSE 0
+                END AS BIGINT
+            )
+        ) AS cuentas_nulas,
+
+        SUM(
+            CAST(
+                CASE WHEN fecha_lectura IS NULL
+                     THEN 1 ELSE 0
+                END AS BIGINT
+            )
+        ) AS fechas_lectura_nulas,
+
+        MAX(CAST(fecha_lectura AS DATETIME2))
+            AS ultima_fecha_lectura
+    FROM datos
+    GROUP BY tabla
+),
+tablas AS (
+    SELECT '01. ipa.secuencia_extract_id' AS tabla
+    UNION ALL SELECT '02. ipa.dwh_dia'
+    UNION ALL SELECT '03. ipa.dwh_payroll_dia'
+    UNION ALL SELECT '04. ipa.dwh_payroll_h'
+    UNION ALL SELECT '05. ipa.dwh_valida_payroll'
+    UNION ALL SELECT '06. ipa.dwh_payroll_valida'
+)
+SELECT
+    p.periodo_contable,
+    p.fecha_cargue_fuente,
+    t.tabla,
+    COALESCE(a.cantidad_registros, 0) AS cantidad_registros,
+    COALESCE(a.cantidad_extractid, 0) AS cantidad_extractid,
+    a.valor_positivo,
+    a.valor_negativo,
+    a.balance_contable,
+    a.cuentas_nulas,
+    a.fechas_lectura_nulas,
+    a.ultima_fecha_lectura,
+    CASE
+        WHEN COALESCE(a.cantidad_registros, 0) = 0
+            THEN 'REVISAR'
+        WHEN t.tabla = '01. ipa.secuencia_extract_id'
+            THEN 'OK'
+        WHEN a.balance_contable = 0
+         AND a.cuentas_nulas = 0
+         AND a.fechas_lectura_nulas = 0
+            THEN 'OK'
+        ELSE 'REVISAR'
+    END AS estado
+FROM tablas t
+CROSS JOIN parametros p
+LEFT JOIN auditoria a
+    ON t.tabla = a.tabla
+ORDER BY t.tabla;
