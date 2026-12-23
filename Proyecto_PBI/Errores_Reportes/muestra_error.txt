@@ -797,3 +797,31 @@ periodo_contable	tabla	cantidad_registros	cantidad_extractid	valor_positivo	valo
 202,611	ipa.dwh_reaseguros_h	6,685	1	759,280,213,838	-759,280,213,838	0	0	6,685	759,280,213,838	-759,280,213,838	REVISAR
 202,611	ipa.dwh_valida	0	0	0	0	[NULL]	0	0	0	0	REVISAR
 202,611	ipa.dwh_reaseguros_valida	12,364	1	2,029,388,169,245	-2,029,388,169,245	0	0	12,364	2,029,388,169,245	-2,029,388,169,245	REVISAR
+
+
+
+
+/*************************************************************************************/
+IPA_10 Payroll
+--Validacion cifras SQLSERVER VS REDSHIFT
+SELECT
+    mdpek AS periodo_contable,
+    nombre_archivo,
+    mdcrcd AS moneda,
+    mdnat AS naturaleza,
+    COUNT(*) AS cantidad_registros,
+    COUNT(*) - COUNT(mdaag) AS importes_nulos,
+    SUM(CAST(mdaag AS DECIMAL(38,6))) AS valor_total,
+    SUM(ABS(CAST(mdaag AS DECIMAL(38,6)))) AS valor_absoluto
+FROM liberty.middleware.base_payroll_h
+WHERE mdpek = 202611
+GROUP BY
+    mdpek,
+    nombre_archivo,
+    mdcrcd,
+    mdnat
+ORDER BY
+    mdpek,
+    nombre_archivo,
+    mdcrcd,
+    mdnat;
