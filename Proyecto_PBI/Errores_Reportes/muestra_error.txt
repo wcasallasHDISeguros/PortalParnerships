@@ -869,3 +869,22 @@ FROM datos
 WHERE periodo_contable = 202611
 GROUP BY tabla, periodo_contable, fecha_cargue_fuente
 ORDER BY tabla, fecha_cargue_fuente;
+
+
+
+-----Validacion tablas del SP valida
+SELECT
+    'dwh_valida_payroll' AS tabla,
+    COUNT(*) AS registros,
+    SUM(ABS(CAST(sapamount AS NUMERIC(18,0)))) AS importe_total,
+    MAX(fecha_lectura) AS fecha_ejecucion
+FROM ipa.dwh_valida_payroll
+
+UNION ALL
+
+SELECT
+    'dwh_payroll_valida',
+    COUNT(*),
+    SUM(ABS(CAST(sapamount AS NUMERIC(18,0)))),
+    MAX(fecha_lectura)
+FROM ipa.dwh_payroll_valida;
