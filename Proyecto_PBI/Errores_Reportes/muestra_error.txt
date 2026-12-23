@@ -833,9 +833,10 @@ ORDER BY
 
 --error sp
 SSIS package "D:\Reporte_Migracion\Wilson Casallas\Proyecto_Middleware ssis\Middleware\Middleware\IPA - 10 Payroll 2 Genera IPA_New.dtsx" starting.
-Error: 0xC002F210 at SP Pro_Payroll, Execute SQL Task: Executing the query "CALL ipa.pro_payroll(?,?)" failed with the following error: "ERROR [42883] [Redshift][ODBC Driver][Server]42883:ERROR:  function apoyo.fn_stripcharacters_payroll(character varying) does not exist
-HINT:  No function matches the given name and argument types. You may need to add explicit type casts.
-CONTEXT:  SQL statement "UPDATE middleware.base_payroll_h SET texto = apoyo.fn_stripcharacters_payroll". Possible failure reasons: Problems with the query, "ResultSet" property not set correctly, parameters not set correctly, or connection not established correctly.
+Error: 0xC002F210 at SP Pro_Payroll, Execute SQL Task: Executing the query "CALL ipa.pro_payroll(?,?)" failed with the following error: "ERROR [0A000] [Redshift][ODBC Driver][Server]0A000:ERROR:  Stored procedure created in one transaction mode cannot be invoked from another procedure in a different transaction mode
+CONTEXT:  SQL statement "CALL  ipa.pro_payroll_valida( $1 ,  $2 )"
+PL/pgSQL function "pro_payroll" line 520 at call
+". Possible failure reasons: Problems with the query, "ResultSet" property not set correctly, parameters not set correctly, or connection not established correctly.
 Task failed: SP Pro_Payroll
 SSIS package "D:\Reporte_Migracion\Wilson Casallas\Proyecto_Middleware ssis\Middleware\Middleware\IPA - 10 Payroll 2 Genera IPA_New.dtsx" finished: Failure.
 
