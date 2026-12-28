@@ -941,3 +941,16 @@ select 'siniestros', periodo_contable, count(*)
 from liberty.financiero.revaluo_reaseguro_4_siniestros
 group by periodo_contable
 order by 1, 2
+
+
+***Error Python
+
+Traceback (most recent call last):
+  File "D:\Archivos\_Python\financiero\Revaluo_Reaseguros_Extrae_Tecnico.py", line 549, in <module>
+    main(solo_periodo=args.solo_periodo)
+  File "D:\Archivos\_Python\financiero\Revaluo_Reaseguros_Extrae_Tecnico.py", line 536, in main
+    with closing(p_conexion_ora()) as cnx_ora:
+                 ^^^^^^^^^^^^^^^^
+  File "D:\Archivos\_Python\financiero\Revaluo_Reaseguros_Extrae_Tecnico.py", line 73, in p_conexion_ora
+    import oracledb
+ModuleNotFoundError: No module named 'oracledb'
