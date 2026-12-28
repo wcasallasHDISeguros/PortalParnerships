@@ -924,3 +924,20 @@ GROUP BY nombre_archivo;
     'America/Bogota',
     GETDATE()
 )
+
+
+/*****************************************************************/
+--- IPA_15 Revaluo Reaseguros
+
+select 'proporcional' tabla, periodo_contable, count(*) filas
+from liberty.financiero.revaluo_reaseguro_1_proporcional_facultativo
+group by periodo_contable
+union all
+select 'reembolso', periodo_contable, count(*)
+from liberty.financiero.revaluo_reaseguro_3_reembolso
+group by periodo_contable
+union all
+select 'siniestros', periodo_contable, count(*)
+from liberty.financiero.revaluo_reaseguro_4_siniestros
+group by periodo_contable
+order by 1, 2
