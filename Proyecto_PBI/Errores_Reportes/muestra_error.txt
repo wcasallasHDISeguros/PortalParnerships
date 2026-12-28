@@ -945,8 +945,14 @@ order by 1, 2
 
 ***Error Python
 
-Get-ChildItem -Path C:\,D:\ -Filter tnsnames.ora -Recurse -ErrorAction SilentlyContinue |
-    Select-Object FullName
+import oracledb
 
+oracledb.init_oracle_client(lib_dir=r'C:\app\client_64\WINDOWS.X64_193000_client_home\bin')
 
-$env:TNS_ADMIN = "C:\Oracle\client64\network\admin"    
+cnx_ora = oracledb.connect(
+    user=username,
+    password=password,
+    host='iaxisdbprodro.hdicolombia.com.co',
+    port=5961,
+    sid='cosiaxis'
+)    
