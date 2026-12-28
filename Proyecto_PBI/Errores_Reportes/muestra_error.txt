@@ -917,3 +917,10 @@ SELECT
 FROM middleware.base_gastos_bancarios_h
 WHERE nombre_archivo = 'COLGTOSBANCARIOS20261203114059.csv'
 GROUP BY nombre_archivo;
+
+---Archivo .py cambio hora al campo fecha_cargue
+%s, CONVERT_TIMEZONE(
+    CURRENT_SETTING('timezone'),
+    'America/Bogota',
+    GETDATE()
+)
