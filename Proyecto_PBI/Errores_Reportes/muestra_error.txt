@@ -951,6 +951,21 @@ Traceback (most recent call last):
   File "D:\Archivos\_Python\financiero\Revaluo_Reaseguros_Extrae_Tecnico.py", line 536, in main
     with closing(p_conexion_ora()) as cnx_ora:
                  ^^^^^^^^^^^^^^^^
-  File "D:\Archivos\_Python\financiero\Revaluo_Reaseguros_Extrae_Tecnico.py", line 73, in p_conexion_ora
-    import oracledb
-ModuleNotFoundError: No module named 'oracledb'
+  File "D:\Archivos\_Python\financiero\Revaluo_Reaseguros_Extrae_Tecnico.py", line 77, in p_conexion_ora
+    return oracledb.connect(user=data["user"], password=data["pwd"], dsn=data["dsn"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cosvcpdwhcdp\AppData\Roaming\Python\Python312\site-packages\oracledb\connection.py", line 2157, in connect
+    return conn_class(dsn=dsn, pool=pool, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cosvcpdwhcdp\AppData\Roaming\Python\Python312\site-packages\oracledb\connection.py", line 1393, in __init__
+    impl.prepare_connect_args(dsn, pool, params, kwargs)
+  File "src/oracledb/impl/base/connection.pyx", line 383, in oracledb.base_impl.BaseConnImpl.prepare_connect_args
+  File "src/oracledb/impl/base/connect_params.pyx", line 690, in oracledb.base_impl.ConnectParamsImpl.process_args
+  File "src/oracledb/impl/base/connect_params.pyx", line 625, in oracledb.base_impl.ConnectParamsImpl.parse_connect_string
+  File "src/oracledb/impl/base/connect_params.pyx", line 623, in oracledb.base_impl.ConnectParamsImpl.parse_connect_string
+  File "src/oracledb/impl/base/connect_params.pyx", line 380, in oracledb.base_impl.ConnectParamsImpl._parse_connect_string
+  File "src/oracledb/impl/base/connect_params.pyx", line 1476, in oracledb.base_impl.TnsnamesFileReader.read_tnsnames
+  File "C:\Users\cosvcpdwhcdp\AppData\Roaming\Python\Python312\site-packages\oracledb\errors.py", line 215, in _raise_err
+    raise _create_exception(error_num, context_error_message, cause, **args)
+oracledb.exceptions.DatabaseError: DPY-4027: no configuration directory specified
+PS C:\Users\cosvcpdwhcdp>
