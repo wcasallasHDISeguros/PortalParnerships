@@ -14,10 +14,10 @@ def p_conexion():
     data = json.load(f)
 
     #Get Sharepoint conexion data
-    username = data["cnx bd ora iaxis"]["user"]
-    password = data["cnx bd ora iaxis"]["pwd"]
-    dsn = data["cnx bd ora iaxis"]["dsn"]
-    port = 5961
+    username = data["cnx bd ora iaxis dg"]["user"]
+    password = data["cnx bd ora iaxis dg"]["pwd"]
+    dsn = data["cnx bd ora iaxis dg"]["dsn"]
+    port = data["cnx bd ora iaxis dg"]["port"]
     encoding = 'UTF-8'
 
     cnx_ora = None
@@ -30,10 +30,26 @@ def p_conexion():
     except cx_Oracle.Error as error:
         print(error)
 
-    cnx_sql = pyodbc.connect('DRIVER={SQL Server};SERVER=wdbanal-dwhp01;DATABASE=liberty;TRUSTED_CONNECTION=1', autocommit=True)
+    cnx_sql = pyodbc.connect('DRIVER={SQL Server};SERVER=wdbanal-dwhp01.hdicolombia.com.co;DATABASE=liberty;uid=marioa.caycedo;pwd=momimomi', autocommit=True)
 
     return cnx_ora, cnx_sql
 
+#------------------------------------------------
+# Traer el periodo de SQL
+#------------------------------------------------
+def f_periodo_registro_diario():
+    #------------------------------------------------
+    # Traer el periodo
+    #------------------------------------------------
+    cnx_ora, cnx_sql = p_conexion()
+    cursor = cnx_sql.cursor()
+    cursor.execute("select year(getdate() - 12) * 100 + month(getdate() - 12) periodo")
+    rows = cursor.fetchall()
+    cnx_ora.close()
+    cnx_sql.close()
+    return list(rows)[0][0]
+
+    
 #----------------------------------------------------------------------
 # 2.Ejecutar las queries de lectura e insercion
 #----------------------------------------------------------------------
@@ -68,7 +84,6 @@ def p_lee_inserta(cnx_ora, cnx_sql, sql_ora, sql_sql, sql_sql_t):
 def p_1_proporcional_facultativo(cnx_ora, cnx_sql, periodo):
     print('\n\n Consulta 1 Proporcional \n')
     sql_ora = """
-    --select * from (
     SELECT @periodo periodo_contable
         ,DECODE(axis.PAC_CUADRE_ADM.F_ES_VIDA(m.SSEGURO), 1, '02', '01') compania
         ,axis.PAC_ADM.F_CNVPRODGARAN_EXT(m.SPRODUC, dt.CGARANT) RAMO_CONTABLE
@@ -105,15 +120,27 @@ def p_1_proporcional_facultativo(cnx_ora, cnx_sql, periodo):
                     WHERE SSEGURO = D.SSEGURO
                     AND NMOVIMI <= D.NMOVIMI
                 ) NMOV_CORRETAJE
-            --select *
             FROM axis.detreaseguro d 
             join axis.companias c
                 on d.ccompani = c.ccompani
-            --WHERE fcierre = TO_DATE('31/03/2026','DD/MM/YYYY')
             WHERE to_char(d.fcierre, 'YYYYMM') = '@periodo'
             AND d.sproces = (select a.sproces from axis.cierres a where a.ctipo = 4 and to_char(a.fperfin, 'YYYYMM') = @periodo)
-            AND d.scontra = 800087 --sale de axis.agr_contratos/axis.v_productos, pendiente por automatizar
-            --AND ctramo <> 5 --Este es proporcional, con = 5 seria facultativo
+            AND d.scontra in (
+				select distinct g.scontra
+				from axis.agr_contratos g
+				join axis.codicontratos c 
+					on c.scontra = g.scontra
+				join axis.productos a
+					on a.cramo = g.cramo
+				where a.sproduc not in (6006, 6008)
+				and a.cdivisa = 6
+				and c.ctiprea = 1
+                
+                union all
+                
+                select 0 scontra
+                from dual
+			)	
             AND d.cgenera <> 2
         ) dt
         ,(
@@ -126,15 +153,13 @@ def p_1_proporcional_facultativo(cnx_ora, cnx_sql, periodo):
             FROM axis.MOVSEGURO m2
             INNER JOIN axis.seguros s 
                 ON s.sseguro = m2.sseguro 
-                AND s.sproduc = 800008
+                AND s.sproduc in (select a.sproduc ramo_prod from axis.productos a where a.sproduc not in (6006, 6008) and a.cdivisa = 6)
         ) M
         ,axis.AGE_CORRETAJE AC
     WHERE m.sseguro = dt.sseguro
     AND M.NMOVIMI = dt.NMOVIMI
     and ac.sseguro(+) = dt.sseguro
     AND AC.NMOVIMI(+) = dt.NMOV_CORRETAJE
-    --)
-    --where coalesce(icesion, 0) + coalesce(icomisi, 0) + coalesce(ireserva, 0) + coalesce(iretefu, 0) <> 0
     """
 
     sql_sql_t = "delete a from liberty.financiero.revaluo_reaseguro_1_proporcional_facultativo a where a.periodo_contable = @periodo"
@@ -210,7 +235,6 @@ def p_3_reembolso(cnx_ora, cnx_sql, periodo):
             ,PP.SNIP TERCERO
             ,c.cafili cafili
             ,c.ccasamat ccasamat -- JMG - 0051528 Se agregan nuevos campos reaseguro
-            ,R.FCONTAB
             ,R.FCIERRE
             ,PR.CDIVISA DIVISA_PROD
             ,(SELECT CMONEDA FROM CODICONTRATOS WHERE SCONTRA = R.SCONTRA) MONEDA_CONTRATO
@@ -240,8 +264,6 @@ def p_3_reembolso(cnx_ora, cnx_sql, periodo):
                     ,CAGENTE
                     ,(SELECT MAX(NMOVIMI) FROM AGE_CORRETAJE WHERE SSEGURO = DT.SSEGURO AND NMOVIMI <= DT.NMOVIMI) NMOV_CORRETAJE
                     ,FCIERRE
-                    --,(SELECT fcierre FROM cierres WHERE ctipo = 4 AND fperfin = :wFECHA) FCONTAB
-                    ,(SELECT fcierre FROM cierres WHERE ctipo = 4 and to_char(fperfin, 'YYYY/MM/DD') = '2026/03/31') FCONTAB
                     ,(
                         SELECT NVL(CES.CRESREA,-1) 
                         FROM cuafacul cua
@@ -261,8 +283,7 @@ def p_3_reembolso(cnx_ora, cnx_sql, periodo):
                     ,fvencim fvencim_ces
                     ,NVL(IRESERVA ,0) IREEMBOLSO
                     ,NVL(IRESERVA_MONCON ,0) IREEMBOLSO_MONCON
-                    ,NVL(IINTRESFUT ,0) IINTERES --,
-                    --,:wsproces sproces
+                    ,NVL(IINTRESFUT ,0) IINTERES
                     ,(select a.sproces from axis.cierres a where a.ctipo = 4 and to_char(a.fperfin, 'YYYYMM') = @periodo)  sproces_rea
                     ,sproces sproces
                     ,( 
@@ -272,7 +293,7 @@ def p_3_reembolso(cnx_ora, cnx_sql, periodo):
                         AND c.nversio = dt.nversio
                         AND c.ctramo = dt.ctramo
                         AND c.ccompani = dt.ccompani
-                        AND dt.ctramo <>5
+                        AND dt.ctramo <> 5
                     ) pintres
                 FROM DETREASEGURO dt
             ) R
@@ -289,8 +310,6 @@ def p_3_reembolso(cnx_ora, cnx_sql, periodo):
         AND AC.NMOVIMI(+) = R.NMOV_CORRETAJE
         AND cgenera  <> 2
         and to_char(fcierre, 'YYYYMM') = (
-                --SELECT ADD_MONTHS(:wFECHA, -NVL(cfreres,12))
-                --SELECT ADD_MONTHS(to_date('2026/03/31', 'YYYY/MM/DD'), -NVL(cfreres,12))
                 select to_char(ADD_MONTHS(to_date('@periodo', 'YYYYMM'), -NVL(cfreres,12)), 'YYYYMM')
                 FROM CUADROCES c
                 WHERE c.scontra = r.scontra
@@ -299,14 +318,13 @@ def p_3_reembolso(cnx_ora, cnx_sql, periodo):
                 AND c.ccompani  = r.ccompani
                 AND r.ctramo   <>5
                 UNION
-                --SELECT ADD_MONTHS(:wFECHA, -NVL(cfreres,12))
-                --SELECT ADD_MONTHS(to_date('2026/03/31', 'YYYY/MM/DD'), -NVL(cfreres,12))
                 select to_char(ADD_MONTHS(to_date('@periodo', 'YYYYMM'), -NVL(cfreres,12)), 'YYYYMM')
                 FROM CUACESFAC c
                 WHERE c.sfacult = r.sfacult
                 AND r.ctramo    = 5
                 AND c.ccompani  = r.ccompani
             )
+        and s.sproduc in (select a.sproduc from axis.productos a where a.sproduc not in (6006, 6008) and a.cdivisa = 6)
     )
     SELECT @periodo periodo_contable
         ,compania
@@ -326,7 +344,22 @@ def p_3_reembolso(cnx_ora, cnx_sql, periodo):
         ,iretinteres
         ,iretinteres_moncon
     FROM temp 
-    WHERE scontra = 800087 
+    where scontra in (
+            select distinct g.scontra
+            from axis.agr_contratos g
+            join axis.codicontratos c 
+                on c.scontra = g.scontra
+            join axis.productos a
+                on a.cramo = g.cramo
+            where a.sproduc not in (6006, 6008)
+            and a.cdivisa = 6
+            and c.ctiprea = 1
+            
+            union all
+            
+            select 0 scontra
+            from dual
+        )
     AND ctramo <> 5
     """
 
@@ -400,13 +433,20 @@ def p_4_siniestros(cnx_ora, cnx_sql, periodo):
                 AND ss.nsinies = d.nsinies
             join axis.companias c
                 on d.ccompani = c.ccompani
-            --WHERE fcierre = TO_DATE('31/03/2026','DD/MM/YYYY')
-            --AND sproces = 207689548 --***************************************************
             WHERE to_char(d.fcierre, 'YYYYMM') = '@periodo'
             AND d.sproces = (select a.sproces from axis.cierres a where a.ctipo = 4 and to_char(a.fperfin, 'YYYYMM') = @periodo)
-            AND scontra = 800087
-            --AND ctramo <> 5
-            AND cgenera=2
+            and scontra in (
+				select distinct g.scontra
+				from axis.agr_contratos g
+				join axis.codicontratos c 
+					on c.scontra = g.scontra
+				join axis.productos a
+					on a.cramo = g.cramo
+				where a.sproduc not in (6006, 6008)
+				and a.cdivisa = 6
+				and c.ctiprea = 1
+			)	
+            AND cgenera = 2
         ) dt
         ,(
             SELECT s.sproduc
@@ -418,7 +458,8 @@ def p_4_siniestros(cnx_ora, cnx_sql, periodo):
             FROM MOVSEGURO m2
             INNER JOIN seguros s 
                 ON s.sseguro = m2.sseguro 
-                AND s.sproduc=800008
+                --AND s.sproduc = 800008
+                AND s.sproduc in (select a.sproduc ramo_prod from axis.productos a where a.sproduc not in (6006, 6008) and a.cdivisa = 6)
         ) M
         , AGE_CORRETAJE AC
     WHERE m.sseguro = dt.sseguro
@@ -474,10 +515,7 @@ def main(periodo):
 #----------------------------------------------------------------------
 # 
 #----------------------------------------------------------------------
-periodo = 202604
-#main(202512)
-#main(202601)
-#main(202602)
-main(202603)
+periodo = f_periodo_registro_diario()
 main(periodo)
+
 
