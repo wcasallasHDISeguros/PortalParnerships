@@ -903,3 +903,17 @@ SELECT
     SUM(ABS(CAST(sapamount AS NUMERIC(18,0)))),
     MAX(fecha_lectura)
 FROM ipa.dwh_payroll_valida;
+
+
+
+
+/*******************************************************************************/
+--Gastos Bancarios 
+
+SELECT
+    nombre_archivo,
+    COUNT(*) AS registros,
+    MAX(fecha_cargue) AS fecha_ingesta
+FROM middleware.base_gastos_bancarios_h
+WHERE nombre_archivo = 'COLGTOSBANCARIOS20261203114059.csv'
+GROUP BY nombre_archivo;
