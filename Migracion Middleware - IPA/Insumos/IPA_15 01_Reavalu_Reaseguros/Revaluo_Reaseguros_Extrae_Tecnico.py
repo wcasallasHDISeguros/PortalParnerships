@@ -61,22 +61,30 @@ def conectar():
 
 
 def p_conexion_ora():
+
+    import oracledb
+
     path = Path(os.environ["USERPROFILE"]) / ".python" / "config.json"
+
     with path.open(encoding="utf-8-sig") as f:
         data = json.load(f)["cnx bd ora iaxis"]
 
-    # Se conserva la configuracion Oracle del proceso original.
-    # python-oracledb permite ejecutar el mismo SQL en Python 3.12.
-    try:
-        import cx_Oracle
-    except ImportError:
-        import oracledb
-        lib_dir = os.environ.get("ORACLE_CLIENT_LIB_DIR")
-        if lib_dir:
-            oracledb.init_oracle_client(lib_dir=lib_dir)
-        return oracledb.connect(user=data["user"], password=data["pwd"], dsn=data["dsn"])
-    else:
-        return cx_Oracle.connect(data["user"], data["pwd"], data["dsn"], encoding="UTF-8")
+    username = data["user"]
+    password = data["pwd"]
+
+    oracledb.init_oracle_client(
+        lib_dir=r"C:\app\client_64\WINDOWS.X64_193000_client_home\bin"
+    )
+
+    cnx_ora = oracledb.connect(
+        user=username,
+        password=password,
+        host="iaxisdbprodro.hdicolombia.com.co",
+        port=5961,
+        sid="cosiaxis"
+    )
+
+    return cnx_ora
 
 
 def obtener_periodo(cnx_rs):
