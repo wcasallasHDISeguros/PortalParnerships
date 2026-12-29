@@ -943,16 +943,7 @@ group by periodo_contable
 order by 1, 2
 
 
-***Error Python
-
-import oracledb
-
-oracledb.init_oracle_client(lib_dir=r'C:\app\client_64\WINDOWS.X64_193000_client_home\bin')
-
-cnx_ora = oracledb.connect(
-    user=username,
-    password=password,
-    host='iaxisdbprodro.hdicolombia.com.co',
-    port=5961,
-    sid='cosiaxis'
-)    
+SELECT MIN(CAST(mdpek AS INTEGER)) AS periodo_contable
+FROM stg_liberty.middleware.reaseguro_iaxis
+WHERE mdpek IS NOT NULL
+HAVING COUNT(DISTINCT CAST(mdpek AS INTEGER)) = 1;
