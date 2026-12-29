@@ -1,83 +1,143 @@
-import cx_Oracle
-import pyodbc
-import os
+# -*- coding: utf-8 -*-
+r"""
+IPA-15 Revaluo Reaseguros 1 - Task 15_0 Extrae Data Tecnica.
+Migracion SQL Server -> Redshift (HDI Colombia / Kibernum).
+
+- El periodo se obtiene de stg_liberty.middleware.reaseguro_iaxis,
+  la misma fuente que usa PRO_DWH_REVALUO_REASEGURO_DIA.
+- Se exige un unico periodo contable valido; no se usa fecha del sistema.
+- Consultas Oracle IAXIS de la ultima version recibida (DG), incluidos sus nuevos
+  filtros de contratos y productos y columnas originales
+  sin cambios. Solo se reemplaza la conexion y DML de destino por Redshift.
+- Se conserva el DELETE por periodo antes del INSERT, con una transaccion
+  para las tres extracciones: si alguna falla, se revierte todo el cargue.
+- No incluye la migracion de los OPENQUERY del SP (task 15_1).
+
+Configuracion:
+  RS_PASSWORD se define directamente en el bloque de conexion, como en Payroll.
+  La conexion y TABLA_STG siguen el patron de IPA_Lee_COPayroll.py: dbname=liberty
+  y nombre calificado de tres partes para leer staging.
+  IAXIS conserva el archivo %USERPROFILE%\.python\config.json y la seccion
+  "cnx bd ora iaxis dg" de la ultima version recibida.
+  Si cx_Oracle no esta instalado, se usa python-oracledb con el cliente Oracle
+  de 64 bits (ORACLE_CLIENT_LIB_DIR permite cambiar la ruta). Para un alias TNS,
+  debe estar configurado el directorio de Oracle Net (TNS_ADMIN si aplica).
+
+Prueba de solo lectura: python Revaluo_Reaseguros_Extrae_Tecnico_Redshift_v4.py --solo-periodo
+"""
+
+import argparse
 import json
+import os
+from contextlib import closing
+from pathlib import Path
+
+import psycopg2
+from psycopg2.extras import execute_values
+
+RS_HOST = 'corshftanltc-dprogramp.hdicolombia.com.co'
+RS_PORT = 9519
+RS_DB = 'liberty'
+RS_USER = 'liberty_wh_user'
+RS_PASSWORD = 'Liberty@321user'
+
+TABLA_STG = 'stg_liberty.middleware.reaseguro_iaxis'
+LOTE = 500
 
 #-----------------------------------------------------------------------------------------------
-# 1.Conexión a las bases de datos
+# 1. Conexiones
 #-----------------------------------------------------------------------------------------------
-def p_conexion():
-    path = os.environ['USERPROFILE']
-    f = open(path + "\.python\config.json")
+def conectar():
+    if not RS_PASSWORD:
+        raise RuntimeError("Configurar RS_PASSWORD en el bloque de conexion.")
+    cnx = psycopg2.connect(
+        host=RS_HOST,
+        port=RS_PORT,
+        dbname=RS_DB,
+        user=RS_USER,
+        password=RS_PASSWORD,
+        sslmode="require",
+        connect_timeout=30,
+    )
+    cnx.autocommit = False  # Se conserva la transaccion de las tres cargas.
+    return cnx
 
-    # returns JSON object as a dictionary
-    data = json.load(f)
 
-    #Get Sharepoint conexion data
-    username = data["cnx bd ora iaxis dg"]["user"]
-    password = data["cnx bd ora iaxis dg"]["pwd"]
-    dsn = data["cnx bd ora iaxis dg"]["dsn"]
-    port = data["cnx bd ora iaxis dg"]["port"]
-    encoding = 'UTF-8'
+def p_conexion_ora():
+    path = Path(os.environ["USERPROFILE"]) / ".python" / "config.json"
+    with path.open(encoding="utf-8-sig") as f:
+        data = json.load(f)["cnx bd ora iaxis dg"]
 
-    cnx_ora = None
-
+    # Se conserva la configuracion Oracle del proceso original.
+    # python-oracledb permite ejecutar el mismo SQL en Python 3.12.
     try:
-        cnx_ora = cx_Oracle.connect(username, password, dsn, encoding=encoding)
-        # show the version of the Oracle Database
-        #print(cnx_ora.version)
-       
-    except cx_Oracle.Error as error:
-        print(error)
+        import cx_Oracle
+    except ImportError:
+        import oracledb
+        lib_dir = os.environ.get(
+            "ORACLE_CLIENT_LIB_DIR",
+            r"C:\app\client_64\WINDOWS.X64_193000_client_home\bin"
+        )
+        config_dir = os.environ.get("TNS_ADMIN")
+        if config_dir:
+            oracledb.init_oracle_client(lib_dir=lib_dir, config_dir=config_dir)
+        else:
+            oracledb.init_oracle_client(lib_dir=lib_dir)
+        return oracledb.connect(user=data["user"], password=data["pwd"], dsn=data["dsn"])
+    else:
+        return cx_Oracle.connect(data["user"], data["pwd"], data["dsn"], encoding="UTF-8")
 
-    cnx_sql = pyodbc.connect('DRIVER={SQL Server};SERVER=wdbanal-dwhp01.hdicolombia.com.co;DATABASE=liberty;uid=marioa.caycedo;pwd=momimomi', autocommit=True)
 
-    return cnx_ora, cnx_sql
+def obtener_periodo(cnx_rs):
+    """Unico periodo disponible en staging, antes de ejecutar cualquier DELETE."""
+    with cnx_rs.cursor() as cursor:
+        cursor.execute(f"""
+            SELECT DISTINCT CAST(mdpek AS INTEGER) AS periodo_contable
+            FROM {TABLA_STG}
+            WHERE mdpek IS NOT NULL
+            ORDER BY 1
+        """)
+        periodos = [fila[0] for fila in cursor.fetchall()]
 
-#------------------------------------------------
-# Traer el periodo de SQL
-#------------------------------------------------
-def f_periodo_registro_diario():
-    #------------------------------------------------
-    # Traer el periodo
-    #------------------------------------------------
-    cnx_ora, cnx_sql = p_conexion()
-    cursor = cnx_sql.cursor()
-    cursor.execute("select year(getdate() - 12) * 100 + month(getdate() - 12) periodo")
-    rows = cursor.fetchall()
-    cnx_ora.close()
-    cnx_sql.close()
-    return list(rows)[0][0]
+    if len(periodos) != 1:
+        raise RuntimeError(
+            "IPA-15: se esperaba un unico periodo contable en "
+            f"{TABLA_STG}; "
+            f"se encontraron {len(periodos)}: {periodos}. "
+            "Validar la carga del IPA-07 antes de continuar."
+        )
 
-    
+    periodo = periodos[0]
+    if not 100001 <= periodo <= 999912 or not 1 <= periodo % 100 <= 12:
+        raise RuntimeError(f"IPA-15: periodo contable invalido: {periodo}. Se espera YYYYMM.")
+    return periodo
+
+
 #----------------------------------------------------------------------
-# 2.Ejecutar las queries de lectura e insercion
+# 2. Ejecutar queries de lectura e insercion
 #----------------------------------------------------------------------
 def p_lee_inserta(cnx_ora, cnx_sql, sql_ora, sql_sql, sql_sql_t):
-    cursor_sql = cnx_sql.cursor()
-    cursor_sql.execute(sql_sql_t)
-    cursor_sql = cnx_sql.cursor()
+    with closing(cnx_ora.cursor()) as cursor_ora, cnx_sql.cursor() as cursor_sql:
+        cursor_ora.arraysize = LOTE
+        cursor_ora.execute("alter session set current_schema = AXIS")
+        cursor_ora.execute(sql_ora)
 
-    cursor_ora = cnx_ora.cursor()
-    cursor_ora.execute("alter session set current_schema = AXIS")
-    cursor_ora.execute(sql_ora)
-    i = 0
-    while True:
-        row = cursor_ora.fetchone()
-        if row is None:
-            break
-        #print(row)
-        cursor_sql.execute(sql_sql, row)
-        i = i + 1
-        if i % 10 == 0:
-            if i % 100 == 0:
-                print("!", end='', flush=True)
-            else:
-                print(".", end='', flush=True)
-            if i % 1000 == 0:
-                print("")
+        # DELETE por periodo; se confirma solo al finalizar las tres cargas.
+        cursor_sql.execute(sql_sql_t)
+        eliminados = cursor_sql.rowcount
+        cargados = 0
+        while True:
+            filas = cursor_ora.fetchmany(LOTE)
+            if not filas:
+                break
+            execute_values(cursor_sql, sql_sql, filas, page_size=LOTE)
+            cargados += len(filas)
+            if cargados % 5000 == 0:
+                print(f"Registros cargados: {cargados}", flush=True)
 
-    
+        print(f"Eliminados del periodo: {eliminados}; cargados: {cargados}", flush=True)
+
+
 #-----------------------------------------------------------------------------------------------
 # 3.1.Consulta 1 Proporcional
 #-----------------------------------------------------------------------------------------------
@@ -162,7 +222,7 @@ def p_1_proporcional_facultativo(cnx_ora, cnx_sql, periodo):
     AND AC.NMOVIMI(+) = dt.NMOV_CORRETAJE
     """
 
-    sql_sql_t = "delete a from liberty.financiero.revaluo_reaseguro_1_proporcional_facultativo a where a.periodo_contable = @periodo"
+    sql_sql_t = "DELETE FROM liberty.financiero.revaluo_reaseguro_1_proporcional_facultativo WHERE periodo_contable = @periodo"
 
     sql_sql = """
     insert into liberty.financiero.revaluo_reaseguro_1_proporcional_facultativo (
@@ -187,7 +247,7 @@ def p_1_proporcional_facultativo(cnx_ora, cnx_sql, periodo):
         ,iretefu
         ,iretefu_moncon
     )
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    VALUES %s
     """
 
     p_lee_inserta(cnx_ora, cnx_sql, sql_ora.replace('@periodo', str(periodo)), sql_sql.replace('@periodo', str(periodo)), sql_sql_t.replace('@periodo', str(periodo)))
@@ -363,7 +423,7 @@ def p_3_reembolso(cnx_ora, cnx_sql, periodo):
     AND ctramo <> 5
     """
 
-    sql_sql_t = "delete a from liberty.financiero.revaluo_reaseguro_3_reembolso a where a.periodo_contable = @periodo"
+    sql_sql_t = "DELETE FROM liberty.financiero.revaluo_reaseguro_3_reembolso WHERE periodo_contable = @periodo"
 
     sql_sql = """
     insert into liberty.financiero.revaluo_reaseguro_3_reembolso (
@@ -385,7 +445,7 @@ def p_3_reembolso(cnx_ora, cnx_sql, periodo):
         ,iretinteres
         ,iretinteres_moncon
     )
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    VALUES %s
     """
 
     p_lee_inserta(cnx_ora, cnx_sql, sql_ora.replace('@periodo', str(periodo)), sql_sql.replace('@periodo', str(periodo)), sql_sql_t.replace('@periodo', str(periodo)))
@@ -468,7 +528,7 @@ def p_4_siniestros(cnx_ora, cnx_sql, periodo):
     AND AC.NMOVIMI(+) = dt.NMOV_CORRETAJE
     """
     
-    sql_sql_t = "delete a from liberty.financiero.revaluo_reaseguro_4_siniestros a where a.periodo_contable = @periodo"
+    sql_sql_t = "DELETE FROM liberty.financiero.revaluo_reaseguro_4_siniestros WHERE periodo_contable = @periodo"
 
     sql_sql = """
     insert into liberty.financiero.revaluo_reaseguro_4_siniestros (
@@ -487,35 +547,37 @@ def p_4_siniestros(cnx_ora, cnx_sql, periodo):
         ,icesion
         ,icesion_moncon
     )
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    VALUES %s
     """
 
     p_lee_inserta(cnx_ora, cnx_sql, sql_ora.replace('@periodo', str(periodo)), sql_sql.replace('@periodo', str(periodo)), sql_sql_t.replace('@periodo', str(periodo)))
 
 #-----------------------------------------------------------------------------------------------
-# 9.main
+# 9. main: un periodo dinamico, no hay periodos quemados
 #-----------------------------------------------------------------------------------------------
-def main(periodo):
-    print("Se va a cargar el periodo:", periodo)
-    cnx_ora, cnx_sql = p_conexion()
-    
-    p_1_proporcional_facultativo(cnx_ora, cnx_sql, periodo)
-    print()
-    
-    p_3_reembolso(cnx_ora, cnx_sql, periodo)
-    print()
-    
-    p_4_siniestros(cnx_ora, cnx_sql, periodo)
-    print()
-    
-    cnx_ora.close()
-    cnx_sql.close()
-   
+def main(solo_periodo=False):
+    with closing(conectar()) as cnx_sql:
+        # Una transaccion Redshift valida y carga las tres tablas.
+        # El contexto hace rollback si cualquiera de las extracciones falla.
+        with cnx_sql:
+            periodo = obtener_periodo(cnx_sql)
+            print("Periodo contable obtenido de staging:", periodo, flush=True)
 
-#----------------------------------------------------------------------
-# 
-#----------------------------------------------------------------------
-periodo = f_periodo_registro_diario()
-main(periodo)
+            if solo_periodo:
+                print("Modo solo lectura: no se ejecutaron DELETE ni INSERT.", flush=True)
+                return
+
+            with closing(p_conexion_ora()) as cnx_ora:
+                p_1_proporcional_facultativo(cnx_ora, cnx_sql, periodo)
+                p_3_reembolso(cnx_ora, cnx_sql, periodo)
+                p_4_siniestros(cnx_ora, cnx_sql, periodo)
+
+        print(f"IPA-15: cargue tecnico confirmado para el periodo {periodo}.", flush=True)
 
 
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="IPA-15 - Extraccion tecnica IAXIS a Redshift")
+    parser.add_argument("--solo-periodo", action="store_true",
+                        help="Consultar el periodo de staging sin cargar tablas.")
+    args = parser.parse_args()
+    main(solo_periodo=args.solo_periodo)
