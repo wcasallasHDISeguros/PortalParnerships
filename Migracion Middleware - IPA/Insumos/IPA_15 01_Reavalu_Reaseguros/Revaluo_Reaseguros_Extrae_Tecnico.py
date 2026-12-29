@@ -6,15 +6,9 @@ Migracion SQL Server -> Redshift (HDI Colombia / Kibernum).
 - El periodo se obtiene de stg_liberty.middleware.reaseguro_iaxis,
   la misma fuente que usa PRO_DWH_REVALUO_REASEGURO_DIA.
 - Se exige un unico periodo contable valido; no se usa fecha del sistema.
-<<<<<<< HEAD
 - Consultas Oracle IAXIS de la ultima version recibida, incluidos sus nuevos
   filtros de contratos y productos y columnas originales
   sin cambios. Se adapta la conexion Oracle y la conexion y DML de destino a Redshift.
-=======
-- Consultas Oracle IAXIS de la ultima version recibida (DG), incluidos sus nuevos
-  filtros de contratos y productos y columnas originales
-  sin cambios. Solo se reemplaza la conexion y DML de destino por Redshift.
->>>>>>> 25ac82125baf432044b6a9e6089b5c46eba1a779
 - Se conserva el DELETE por periodo antes del INSERT, con una transaccion
   para las tres extracciones: si alguna falla, se revierte todo el cargue.
 - No incluye la migracion de los OPENQUERY del SP (task 15_1).
@@ -23,21 +17,11 @@ Configuracion:
   RS_PASSWORD se define directamente en el bloque de conexion, como en Payroll.
   La conexion y TABLA_STG siguen el patron de IPA_Lee_COPayroll.py: dbname=liberty
   y nombre calificado de tres partes para leer staging.
-<<<<<<< HEAD
   IAXIS usa las credenciales de la seccion "cnx bd ora iaxis" del archivo
   %USERPROFILE%\.python\config.json, con python-oracledb en modo Thick.
   Conexion directa por host, puerto y SID: no requiere alias TNS.
 
 Prueba de solo lectura: python Revaluo_Reaseguros_Extrae_Tecnico_Redshift_v5.py --solo-periodo
-=======
-  IAXIS conserva el archivo %USERPROFILE%\.python\config.json y la seccion
-  "cnx bd ora iaxis dg" de la ultima version recibida.
-  Si cx_Oracle no esta instalado, se usa python-oracledb con el cliente Oracle
-  de 64 bits (ORACLE_CLIENT_LIB_DIR permite cambiar la ruta). Para un alias TNS,
-  debe estar configurado el directorio de Oracle Net (TNS_ADMIN si aplica).
-
-Prueba de solo lectura: python Revaluo_Reaseguros_Extrae_Tecnico_Redshift_v4.py --solo-periodo
->>>>>>> 25ac82125baf432044b6a9e6089b5c46eba1a779
 """
 
 import argparse
@@ -78,7 +62,6 @@ def conectar():
 
 
 def p_conexion_ora():
-<<<<<<< HEAD
     import oracledb
 
     path = Path(os.environ["USERPROFILE"]) / ".python" / "config.json"
@@ -106,43 +89,6 @@ def obtener_periodo(cnx_rs):
         """)
         periodos = [fila[0] for fila in cursor.fetchall()]
 
-=======
-    path = Path(os.environ["USERPROFILE"]) / ".python" / "config.json"
-    with path.open(encoding="utf-8-sig") as f:
-        data = json.load(f)["cnx bd ora iaxis dg"]
-
-    # Se conserva la configuracion Oracle del proceso original.
-    # python-oracledb permite ejecutar el mismo SQL en Python 3.12.
-    try:
-        import cx_Oracle
-    except ImportError:
-        import oracledb
-        lib_dir = os.environ.get(
-            "ORACLE_CLIENT_LIB_DIR",
-            r"C:\app\client_64\WINDOWS.X64_193000_client_home\bin"
-        )
-        config_dir = os.environ.get("TNS_ADMIN")
-        if config_dir:
-            oracledb.init_oracle_client(lib_dir=lib_dir, config_dir=config_dir)
-        else:
-            oracledb.init_oracle_client(lib_dir=lib_dir)
-        return oracledb.connect(user=data["user"], password=data["pwd"], dsn=data["dsn"])
-    else:
-        return cx_Oracle.connect(data["user"], data["pwd"], data["dsn"], encoding="UTF-8")
-
-
-def obtener_periodo(cnx_rs):
-    """Unico periodo disponible en staging, antes de ejecutar cualquier DELETE."""
-    with cnx_rs.cursor() as cursor:
-        cursor.execute(f"""
-            SELECT DISTINCT CAST(mdpek AS INTEGER) AS periodo_contable
-            FROM {TABLA_STG}
-            WHERE mdpek IS NOT NULL
-            ORDER BY 1
-        """)
-        periodos = [fila[0] for fila in cursor.fetchall()]
-
->>>>>>> 25ac82125baf432044b6a9e6089b5c46eba1a779
     if len(periodos) != 1:
         raise RuntimeError(
             "IPA-15: se esperaba un unico periodo contable en "
