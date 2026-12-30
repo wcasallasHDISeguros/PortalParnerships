@@ -11,11 +11,110 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="IPA - 15 Revaluo Reaseguros 1 Validacion"
   DTS:PackageType="5"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{C0EF8AFC-3B87-44CB-AA64-121984CB9ED3}">
+  DTS:VersionBuild="32"
+  DTS:VersionGUID="{E83AFBC4-17D3-45B6-A234-0884B6BBC1DD}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_eco_tipocambio]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{9EB49F5A-A947-4601-B672-9CAB0E0EF17F}"
+      DTS:ObjectName="CM_eco_tipocambio">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x007E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="D:\Archivos\files\stg_liberty.as400.eco_tipocambio.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="9"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CMONORI"
+              DTS:DTSID="{A2029128-A460-45E8-A3DF-BF61FBB63B6C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="9"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CMONDES"
+              DTS:DTSID="{5B73985F-E5C6-458C-9331-9AC9143D1698}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="130"
+              DTS:ObjectName="FCAMBIO"
+              DTS:DTSID="{D5E29B08-1A0F-4BF4-A057-D0A68A77AEE3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:ObjectName="ITASA"
+              DTS:DTSID="{5C6C4959-D5BA-4D22-A398-2FA64A0D7493}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="90"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CUSUALT"
+              DTS:DTSID="{A1AD8CBB-D350-4E67-A06F-B034BC98B07C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="19"
+              DTS:DataType="130"
+              DTS:ObjectName="FALTA"
+              DTS:DTSID="{8FD84EE6-E163-43E4-93B7-D09CB726C18E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="90"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CUSUMOD"
+              DTS:DTSID="{2BB88D3E-C535-477A-8334-79555CE15C74}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="19"
+              DTS:DataType="130"
+              DTS:ObjectName="FMODIFI"
+              DTS:DTSID="{448D6FEF-EE7B-4714-9E6B-E333C81D9FDB}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7A1B646E-D826-4871-9573-FDF4D3874DD9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="PeriodoContable">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
       DTS:refId="Package\15_0 Extrae Data Tecnica"
@@ -25,19 +124,42 @@
       DTS:ExecutableType="Microsoft.ExecuteProcess"
       DTS:LocaleID="-1"
       DTS:ObjectName="15_0 Extrae Data Tecnica"
-      DTS:ThreadHint="0">
+      DTS:ThreadHint="1">
       <DTS:Variables />
       <DTS:ObjectData>
         <ExecuteProcessData
-          Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe"
-          Arguments="&quot;G:\Archivos\_Python\financiero\Revaluo_Reaseguros_Extrae_Tecnico.py&quot;"
-          WorkingDirectory="G:\Archivos\_Python\financiero\" />
+          Executable="C:\Program Files\Python312\python.exe"
+          Arguments="&quot;D:\Archivos\_Python\financiero\Revaluo_Reaseguros_Extrae_Tecnico.py&quot;"
+          WorkingDirectory="D:\Archivos\_Python\financiero\" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\15_0A Obtener periodo contable"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{0ba4e6db-714b-4729-80bb-0baebe915377}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="15_0A Obtener periodo contable"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}"
+          SQLTask:SqlStatementSource="SELECT MIN(CAST(mdpek AS INTEGER)) AS periodo_contable&#xA;FROM stg_liberty.middleware.reaseguro_iaxis&#xA;WHERE mdpek IS NOT NULL&#xA;HAVING COUNT(DISTINCT CAST(mdpek AS INTEGER)) = 1;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::PeriodoContable" />
+        </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\15_1 Calculo de revaluo de Reaseguros"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
+      DTS:Disabled="True"
       DTS:DTSID="{3E8D2BED-D224-4816-B7F3-D28B3A628225}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
@@ -51,9 +173,481 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:refId="Package\15_1A Limpiar STG Revaluo XL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{a28c90d7-c9f8-42e2-8419-69bcfef971cc}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="15_1A Limpiar STG Revaluo XL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE middleware.revaluo_reaseguro_xl;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\15_1B Extraer Pagos XL de IAXIS"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{d17fcb21-63e8-412e-a1e8-73c30f5a8857}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="15_1B Extraer Pagos XL de IAXIS"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Destination"
+              localeId="1033"
+              name="Archivo de carga"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_eco_tipocambio]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_eco_tipocambio]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[CMONORI]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="CMONORI"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CMONORI]"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CMONORI]" />
+                    <inputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[CMONDES]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="CMONDES"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CMONDES]"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CMONDES]" />
+                    <inputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[FCAMBIO]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="FCAMBIO"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[FCAMBIO]"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[FCAMBIO]" />
+                    <inputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[ITASA]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="ITASA"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[ITASA]"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[ITASA]" />
+                    <inputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[CUSUALT]"
+                      cachedDataType="wstr"
+                      cachedLength="90"
+                      cachedName="CUSUALT"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CUSUALT]"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CUSUALT]" />
+                    <inputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[FALTA]"
+                      cachedDataType="wstr"
+                      cachedLength="19"
+                      cachedName="FALTA"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[FALTA]"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[FALTA]" />
+                    <inputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[CUSUMOD]"
+                      cachedDataType="wstr"
+                      cachedLength="90"
+                      cachedName="CUSUMOD"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CUSUMOD]"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CUSUMOD]" />
+                    <inputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[FMODIFI]"
+                      cachedDataType="wstr"
+                      cachedLength="19"
+                      cachedName="FMODIFI"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[FMODIFI]"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[FMODIFI]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CMONORI]"
+                      dataType="wstr"
+                      length="9"
+                      name="CMONORI" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CMONDES]"
+                      dataType="wstr"
+                      length="9"
+                      name="CMONDES" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[FCAMBIO]"
+                      dataType="wstr"
+                      length="10"
+                      name="FCAMBIO" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[ITASA]"
+                      dataType="wstr"
+                      length="30"
+                      name="ITASA" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CUSUALT]"
+                      dataType="wstr"
+                      length="90"
+                      name="CUSUALT" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[FALTA]"
+                      dataType="wstr"
+                      length="19"
+                      name="FALTA" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CUSUMOD]"
+                      dataType="wstr"
+                      length="90"
+                      name="CUSUMOD" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[FMODIFI]"
+                      dataType="wstr"
+                      length="19"
+                      name="FMODIFI" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server."
+              name="Consulta eco_tipocambio de IAXIS"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement used by the component to extract data."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select to_char(cmonori) cmonori
+     , to_char(cmondes) cmondes
+     , to_char(fcambio, 'YYYY-MM-DD') fcambio
+     , to_char(round(itasa, 10), 'FM9999999999999999990.0000000000', 'NLS_NUMERIC_CHARACTERS=''.,''') itasa
+     , to_char(cusualt) cusualt
+     , to_char(falta, 'YYYY-MM-DD HH24:MI:SS') falta
+     , to_char(cusumod) cusumod
+     , to_char(fmodifi, 'YYYY-MM-DD HH24:MI:SS') fmodifi
+from axis.eco_tipocambio
+where cmonori = 'USD'</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="The Source database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the mode to retrieve external column information"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Connections[IDbConnection]"
+                  connectionManagerID="{6A6A8063-3313-40A9-83C9-8AD15E2AFA18}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cnx_adonet_iaxis]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output]"
+                  name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CMONORI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CMONORI]"
+                      length="9"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CMONORI]"
+                      name="CMONORI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CMONDES]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CMONDES]"
+                      length="9"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CMONDES]"
+                      name="CMONDES"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[FCAMBIO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[FCAMBIO]"
+                      length="10"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[FCAMBIO]"
+                      name="FCAMBIO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[ITASA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[ITASA]"
+                      length="30"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[ITASA]"
+                      name="ITASA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CUSUALT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CUSUALT]"
+                      length="90"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CUSUALT]"
+                      name="CUSUALT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[FALTA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[FALTA]"
+                      length="19"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[FALTA]"
+                      name="FALTA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CUSUMOD]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CUSUMOD]"
+                      length="90"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[CUSUMOD]"
+                      name="CUSUMOD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[FMODIFI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[FMODIFI]"
+                      length="19"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].Columns[FMODIFI]"
+                      name="FMODIFI"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CMONORI]"
+                      dataType="wstr"
+                      length="9"
+                      name="CMONORI" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CMONDES]"
+                      dataType="wstr"
+                      length="9"
+                      name="CMONDES" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[FCAMBIO]"
+                      dataType="wstr"
+                      length="10"
+                      name="FCAMBIO" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[ITASA]"
+                      dataType="wstr"
+                      length="30"
+                      name="ITASA" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CUSUALT]"
+                      dataType="wstr"
+                      length="90"
+                      name="CUSUALT" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[FALTA]"
+                      dataType="wstr"
+                      length="19"
+                      name="FALTA" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CUSUMOD]"
+                      dataType="wstr"
+                      length="90"
+                      name="CUSUMOD" />
+                    <externalMetadataColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[FMODIFI]"
+                      dataType="wstr"
+                      length="19"
+                      name="FMODIFI" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output]"
+                  isErrorOut="true"
+                  name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[CMONORI]"
+                      dataType="wstr"
+                      length="9"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[CMONORI]"
+                      name="CMONORI" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[CMONDES]"
+                      dataType="wstr"
+                      length="9"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[CMONDES]"
+                      name="CMONDES" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[FCAMBIO]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[FCAMBIO]"
+                      name="FCAMBIO" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[ITASA]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[ITASA]"
+                      name="ITASA" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[CUSUALT]"
+                      dataType="wstr"
+                      length="90"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[CUSUALT]"
+                      name="CUSUALT" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[FALTA]"
+                      dataType="wstr"
+                      length="19"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[FALTA]"
+                      name="FALTA" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[CUSUMOD]"
+                      dataType="wstr"
+                      length="90"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[CUSUMOD]"
+                      name="CUSUMOD" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[FMODIFI]"
+                      dataType="wstr"
+                      length="19"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[FMODIFI]"
+                      name="FMODIFI" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow."
+              name="Contar filas extraidas">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::FilasEcoTipoCambio</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\15_1B Extraer Pagos XL de IAXIS.Paths[ADO NET Source Output]"
+              endId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]"
+              name="ADO NET Source Output"
+              startId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS.Outputs[ADO NET Source Output]" />
+            <path
+              refId="Package\15_1B Extraer Pagos XL de IAXIS.Paths[Row Count Output 1]"
+              endId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
       DTS:refId="Package\15_2 Publica archivo tecnico"
       DTS:CreationName="Microsoft.ExecuteProcess"
       DTS:Description="Execute Process Task"
+      DTS:Disabled="True"
       DTS:DTSID="{E03C52E8-33D4-4EFD-A9BE-FC39184FCF04}"
       DTS:ExecutableType="Microsoft.ExecuteProcess"
       DTS:LocaleID="-1"
@@ -71,6 +665,7 @@
       DTS:refId="Package\15_3 Publica archivo contable"
       DTS:CreationName="Microsoft.ExecuteProcess"
       DTS:Description="Execute Process Task"
+      DTS:Disabled="True"
       DTS:DTSID="{52376195-7f46-43ba-8790-e342d9834918}"
       DTS:ExecutableType="Microsoft.ExecuteProcess"
       DTS:LocaleID="-1"
@@ -88,6 +683,7 @@
       DTS:refId="Package\15_4 Envia correo archivos"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
+      DTS:Disabled="True"
       DTS:DTSID="{AF202093-AEE3-4280-847E-4A7AFD172132}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
@@ -104,6 +700,7 @@
       DTS:refId="Package\15_5 Genera IPA"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
+      DTS:Disabled="True"
       DTS:DTSID="{895E7F1D-1296-4D94-919D-FBA294D5FEFD}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
       DTS:LocaleID="-1"
@@ -154,11 +751,27 @@
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
       DTS:CreationName=""
-      DTS:DTSID="{5039FB49-893F-43DD-B423-823D6537091D}"
+      DTS:DTSID="{995FD2FC-9012-48A8-A0B3-B3A497D98571}"
       DTS:From="Package\15_0 Extrae Data Tecnica"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 4"
-      DTS:To="Package\15_1 Calculo de revaluo de Reaseguros" />
+      DTS:To="Package\15_0A Obtener periodo contable" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{6D17BA2E-07FD-4A3C-BBCF-F4462EC2A1EE}"
+      DTS:From="Package\15_0A Obtener periodo contable"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\15_1A Limpiar STG Revaluo XL" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{35525BA9-6842-4081-B7E8-2DF6F08E6300}"
+      DTS:From="Package\15_1A Limpiar STG Revaluo XL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\15_1B Extraer Pagos XL de IAXIS" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -175,19 +788,19 @@
         <NodeLayout
           Size="206,42"
           Id="Package\15_0 Extrae Data Tecnica"
-          TopLeft="130,63.157896565599" />
+          TopLeft="458.12498533167,24.8421075126146" />
         <NodeLayout
           Size="274.666666666667,42"
           Id="Package\15_1 Calculo de revaluo de Reaseguros"
-          TopLeft="73,144.315789481197" />
+          TopLeft="89.2499992735684,141.578947405983" />
         <NodeLayout
           Size="218.666666666667,42"
           Id="Package\15_2 Publica archivo tecnico"
-          TopLeft="124,236" />
+          TopLeft="117.125000307336,228.473684293164" />
         <NodeLayout
           Size="226,42"
           Id="Package\15_3 Publica archivo contable"
-          TopLeft="133.249999087304,314.26315490691" />
+          TopLeft="115.124999897555,314.26315490691" />
         <NodeLayout
           Size="212,42"
           Id="Package\15_4 Envia correo archivos"
@@ -198,30 +811,18 @@
           TopLeft="155.374999934807,469.157896565599" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="210.333333333333,186.315789481197">
+          TopLeft="226.520833123786,183.578947405983">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="23,49.6842105188033"
+              EndConnector="0,44.8947368871808"
               Start="0,0"
-              End="23,42.1842105188033">
+              End="0,37.3947368871808">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,20.8421052594016" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,20.8421052594016"
-                    Point2="0,24.8421052594016"
-                    Point3="4,24.8421052594016" />
-                  <mssgle:LineSegment
-                    End="19,24.8421052594016" />
-                  <mssgle:CubicBezierSegment
-                    Point1="19,24.8421052594016"
-                    Point2="23,24.8421052594016"
-                    Point3="23,28.8421052594016" />
-                  <mssgle:LineSegment
-                    End="23,42.1842105188033" />
+                    End="0,37.3947368871808" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -254,30 +855,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="233.5,278">
+          TopLeft="227.291666769112,270.473684293164">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="12.749999087304,36.26315490691"
+              EndConnector="0,43.7894706137462"
               Start="0,0"
-              End="12.749999087304,28.76315490691">
+              End="0,36.2894706137462">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,14.131577453455" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,14.131577453455"
-                    Point2="0,18.131577453455"
-                    Point3="4,18.131577453455" />
-                  <mssgle:LineSegment
-                    End="8.74999908730399,18.131577453455" />
-                  <mssgle:CubicBezierSegment
-                    Point1="8.74999908730399,18.131577453455"
-                    Point2="12.749999087304,18.131577453455"
-                    Point3="12.749999087304,22.131577453455" />
-                  <mssgle:LineSegment
-                    End="12.749999087304,28.76315490691" />
+                    End="0,36.2894706137462" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -288,30 +877,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="246.249999087304,356.26315490691">
+          TopLeft="230.249999916181,356.26315490691">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-13.874999152497,40.894741658689"
+              EndConnector="0,40.894741658689"
               Start="0,0"
-              End="-13.874999152497,33.394741658689">
+              End="0,33.394741658689">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,16.4473708293445" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.4473708293445"
-                    Point2="0,20.4473708293445"
-                    Point3="-4,20.4473708293445" />
-                  <mssgle:LineSegment
-                    End="-9.874999152497,20.4473708293445" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-9.874999152497,20.4473708293445"
-                    Point2="-13.874999152497,20.4473708293445"
-                    Point3="-13.874999152497,24.4473708293445" />
-                  <mssgle:LineSegment
-                    End="-13.874999152497,33.394741658689" />
+                    End="0,33.394741658689" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -320,32 +897,76 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="233.333333333334,42.6666666666667"
+          Id="Package\15_0A Obtener periodo contable"
+          TopLeft="440.624980302528,102.105262256395" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="233,105.157896565599">
+          TopLeft="559.208316150432,66.8421075126146">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-22.6666666666667,39.1578929155977"
+              EndConnector="0,35.2631547437806"
               Start="0,0"
-              End="-22.6666666666667,31.6578929155977">
+              End="0,27.7631547437806">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,15.5789464577988" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,15.5789464577988"
-                    Point2="0,19.5789464577988"
-                    Point3="-4,19.5789464577988" />
+                    End="0,27.7631547437806" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="230.666666666667,42.6666666666667"
+          Id="Package\15_1A Limpiar STG Revaluo XL"
+          TopLeft="443.74998016283,181.315787482873" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="558.187480232679,144.771928923062">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.5438585598108"
+              Start="0,0"
+              End="0,29.0438585598108">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
                   <mssgle:LineSegment
-                    End="-18.6666666666667,19.5789464577988" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-18.6666666666667,19.5789464577988"
-                    Point2="-22.6666666666667,19.5789464577988"
-                    Point3="-22.6666666666667,23.5789464577988" />
+                    End="0,29.0438585598108" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="241.333333333334,42.6666666666667"
+          Id="Package\15_1B Extraer Pagos XL de IAXIS"
+          TopLeft="435.624980526045,266.999997287989" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="557.687480344438,223.982454149539">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.0175431384495"
+              Start="0,0"
+              End="0,35.5175431384495">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
                   <mssgle:LineSegment
-                    End="-22.6666666666667,31.6578929155977" />
+                    End="0,35.5175431384495" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -357,5 +978,69 @@
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <TaskHost
+    design-time-name="Package\15_1B Extraer Pagos XL de IAXIS">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas"
+          TopLeft="37.5,108.166666666667" />
+        <NodeLayout
+          Size="244,42.6666666666667"
+          Id="Package\15_1B Extraer Pagos XL de IAXIS\Consulta eco_tipocambio de IAXIS"
+          TopLeft="5.50000000000001,5.50000000000004" />
+        <NodeLayout
+          Size="160,42.6666666666667"
+          Id="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga"
+          TopLeft="47.5,210.833333333334" />
+        <EdgeLayout
+          Id="Package\15_1B Extraer Pagos XL de IAXIS.Paths[Row Count Output 1]"
+          TopLeft="127.5,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\15_1B Extraer Pagos XL de IAXIS.Paths[ADO NET Source Output]"
+          TopLeft="127.5,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
