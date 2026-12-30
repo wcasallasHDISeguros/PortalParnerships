@@ -1,0 +1,1503 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:CreationDate="5/20/2026 2:45:43 PM" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="WDBANAL-DWHP01" DTS:CreatorName="HDICOLOMBIA\marioa.caycedo" DTS:DTSID="{E425B644-21E7-4787-B4F0-497BCF4EBF3D}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="17.0.1016.0" DTS:LocaleID="1033" DTS:ObjectName="IPA - 15 Revaluo Reaseguros 1 Validacion" DTS:PackageType="5" DTS:VersionBuild="32" DTS:VersionGUID="{E83AFBC4-17D3-45B6-A234-0884B6BBC1DD}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[CM_revaluo_reaseguro_xl]" DTS:CreationName="FLATFILE" DTS:DTSID="{9EB49F5A-A947-4601-B672-9CAB0E0EF17F}" DTS:ObjectName="CM_revaluo_reaseguro_xl">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:Format="Delimited" DTS:LocaleID="1033" DTS:HeaderRowDelimiter="_x000D__x000A_" DTS:RowDelimiter="" DTS:TextQualifier="_x007E_" DTS:CodePage="65001" DTS:ConnectionString="D:\Archivos\files\stg_liberty.middleware.revaluo_reaseguro_xl.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="6" DTS:DataType="130" DTS:ObjectName="PERIODO_CARGA" DTS:DTSID="{F5C75733-606F-4A0A-BD96-E1CE45C645B4}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="50" DTS:DataType="130" DTS:TextQualified="True" DTS:ObjectName="CONCEPTO" DTS:DTSID="{A98D15E1-56C4-4424-B20E-252E484CB8F9}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="6" DTS:DataType="130" DTS:ObjectName="PERIODO_CONTABLE_ANALISIS" DTS:DTSID="{59740B36-E8D9-4120-A773-6DC05EE5BC12}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="6" DTS:DataType="130" DTS:ObjectName="PERIODO_CONTABLE" DTS:DTSID="{7D086389-F623-41FE-BB31-06C59FF8FBE6}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="COD_REASEGURADOR" DTS:DTSID="{EA440993-F3B0-494C-B99D-E8D19CB5AA26}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="100" DTS:DataType="130" DTS:TextQualified="True" DTS:ObjectName="REASEGURADOR" DTS:DTSID="{AFE88FC4-793E-4E14-A515-9BA11ADA6F8B}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:TextQualified="True" DTS:ObjectName="RAMO_PROD" DTS:DTSID="{D19F273A-08CC-480D-BD6C-D707228751DD}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:TextQualified="True" DTS:ObjectName="CONTRATO" DTS:DTSID="{F771C6EF-D2FB-48A1-A171-2335F5176E77}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="36" DTS:DataType="130" DTS:ObjectName="VALOR" DTS:DTSID="{6DE50E1A-2F80-44CD-B952-0510121A2E00}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="36" DTS:DataType="130" DTS:ObjectName="VALOR_PESOS" DTS:DTSID="{5D6C756A-1F33-4CCF-81EB-0EF73184DB11}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x000D__x000A_" DTS:MaximumWidth="36" DTS:DataType="130" DTS:ObjectName="TRM_EMISION" DTS:DTSID="{B7017BFE-2E0D-4F2C-9828-C390D4B1ED62}" DTS:CreationName=""/>
+            </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[CM_revaluo_reaseguro_np_pg_tecnico]" DTS:CreationName="FLATFILE" DTS:DTSID="{4AD8B4CA-C3CD-45AC-B500-7B753D189786}" DTS:ObjectName="CM_revaluo_reaseguro_np_pg_tecnico">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:Format="Delimited" DTS:LocaleID="1033" DTS:HeaderRowDelimiter="_x000D__x000A_" DTS:RowDelimiter="" DTS:TextQualifier="_x007E_" DTS:CodePage="65001" DTS:ConnectionString="D:\Archivos\files\stg_liberty.middleware.revaluo_reaseguro_np_pg_tecnico.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="6" DTS:DataType="130" DTS:ObjectName="PERIODO_CARGA" DTS:DTSID="{D42DCB49-7A61-461B-BC8E-F64E22E72E6C}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="50" DTS:DataType="130" DTS:ObjectName="CONCEPTO" DTS:DTSID="{28B0BC4C-9636-4016-92BE-1D9A54A06311}" DTS:CreationName="" DTS:TextQualified="True"/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="6" DTS:DataType="130" DTS:ObjectName="PERIODO_CONTABLE_ANALISIS" DTS:DTSID="{C8AC1673-4E34-438F-9127-70DAC04060C1}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="6" DTS:DataType="130" DTS:ObjectName="PERIODO_CONTABLE" DTS:DTSID="{DE1EE91D-16A5-4C53-BBF6-11AD8E4C66FC}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="COD_REASEGURADOR" DTS:DTSID="{A0158E08-B60F-498E-84E2-9C5B31667D2F}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="100" DTS:DataType="130" DTS:ObjectName="REASEGURADOR" DTS:DTSID="{6A46A9FA-CE7A-4FAF-A432-3413287FA965}" DTS:CreationName="" DTS:TextQualified="True"/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="RAMO_PROD" DTS:DTSID="{CA744C84-622B-4928-A72C-B3FCA6457963}" DTS:CreationName="" DTS:TextQualified="True"/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="CORREDOR" DTS:DTSID="{6320DC37-8187-42E7-AB95-BFFEFDB796CE}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="2" DTS:DataType="130" DTS:ObjectName="TIPO_CONTRATO" DTS:DTSID="{C9D522A3-26DA-4BF7-9B6A-B1D1374E154A}" DTS:CreationName="" DTS:TextQualified="True"/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="CONTRATO" DTS:DTSID="{A3496A99-61AC-43DD-804D-A43B4233760B}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="36" DTS:DataType="130" DTS:ObjectName="VALOR" DTS:DTSID="{E7B74503-B829-49E6-8E60-0EED3178834C}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="36" DTS:DataType="130" DTS:ObjectName="VALOR_PESOS" DTS:DTSID="{2E3B1E6E-3902-44DD-964F-1036750FAAA0}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x000D__x000A_" DTS:MaximumWidth="36" DTS:DataType="130" DTS:ObjectName="TRM_EMISION" DTS:DTSID="{6025DAAF-1BC3-40AC-BEF3-587550513BF1}" DTS:CreationName=""/>
+            </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[CM_revaluo_reaseguro_np_pg_contable]" DTS:CreationName="FLATFILE" DTS:DTSID="{DDCE1627-97CE-4C5A-B9C3-B6817092E743}" DTS:ObjectName="CM_revaluo_reaseguro_np_pg_contable">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:Format="Delimited" DTS:LocaleID="1033" DTS:HeaderRowDelimiter="_x000D__x000A_" DTS:RowDelimiter="" DTS:TextQualifier="_x007E_" DTS:CodePage="65001" DTS:ConnectionString="D:\Archivos\files\stg_liberty.middleware.revaluo_reaseguro_np_pg_contable.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="6" DTS:DataType="130" DTS:ObjectName="PERIODO_CARGA" DTS:DTSID="{6A3760D0-1043-4407-8FA5-52B2E4528121}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="MDRC" DTS:DTSID="{784BAA24-1D58-4131-B234-0C23FDF1FB3F}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="MDSUL" DTS:DTSID="{7CF96036-E0D7-4D91-B131-72B6510D2BE7}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="MDSUC" DTS:DTSID="{B2A43C1C-61C7-43A1-80A4-5E3A4DEDC920}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="MDCO" DTS:DTSID="{E7948C62-25DD-48F9-9184-17AA718936CC}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="10" DTS:DataType="130" DTS:ObjectName="MDOBJ" DTS:DTSID="{E8C08C04-8C10-431B-835A-A47394E2D993}" DTS:CreationName="" DTS:TextQualified="True"/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="10" DTS:DataType="130" DTS:ObjectName="MDSCT" DTS:DTSID="{E6D852C0-197C-4464-B6D5-E3BDF5CDA45C}" DTS:CreationName="" DTS:TextQualified="True"/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="MDTCO" DTS:DTSID="{92AE3235-683B-4AE0-ACF7-0EF898CE1C38}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="6" DTS:DataType="130" DTS:ObjectName="MDPEK" DTS:DTSID="{FBE3B43A-4B8D-4BF6-BD5C-562EFCD5B000}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="MDAAG" DTS:DTSID="{8AC59442-8AD5-4E45-A46F-0C17A2B03232}" DTS:CreationName=""/>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x000D__x000A_" DTS:MaximumWidth="20" DTS:DataType="130" DTS:ObjectName="LLAVE" DTS:DTSID="{83940B06-ED97-4258-8641-F49BDF76B08D}" DTS:CreationName=""/>
+            </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{7A1B646E-D826-4871-9573-FDF4D3874DD9}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="PeriodoContable">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  <DTS:Variable DTS:CreationName="" DTS:DTSID="{D41BE997-052E-472A-AC2A-74BA536ECB88}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="SqlPagosXL_Base">
+      <DTS:VariableValue DTS:DataType="8">SELECT
+    CAST('@periodo' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA,
+    CAST('PAGOS_SIN_XL' AS VARCHAR2(50 BYTE)) AS CONCEPTO,
+    CAST('@periodo' AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE_ANALISIS,
+    CAST(TO_CHAR(p.fcierre, 'YYYYMM') AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE,
+    CAST(TO_CHAR(p.ccompani) AS VARCHAR2(20 BYTE)) AS COD_REASEGURADOR,
+    CAST(c.tcompani AS VARCHAR2(100 BYTE)) AS REASEGURADOR,
+    CAST(TO_CHAR(a.sproduc) AS VARCHAR2(20 BYTE)) AS RAMO_PROD,
+    CAST(TO_CHAR(p.scontra) AS VARCHAR2(20 BYTE)) AS CONTRATO,
+    CAST(TO_CHAR(ROUND(SUM(p.iliqrea), 6), 'FM9999999999999999999999999990D000000', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR,
+    CAST(TO_CHAR(ROUND(SUM(p.iliqrea_moncon), 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR_PESOS,
+    CAST(TO_CHAR(ROUND(SUM(p.iliqrea_moncon) / SUM(p.iliqrea), 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS TRM_EMISION
+FROM axis.pagosreaxl p
+INNER JOIN axis.companias c ON p.ccompani = c.ccompani
+INNER JOIN axis.agr_contratos ag ON p.scontra = ag.scontra
+INNER JOIN axis.codicontratos ct ON ct.scontra = ag.scontra
+INNER JOIN axis.productos a ON a.cramo = ag.cramo
+WHERE TO_CHAR(p.fcierre, 'YYYYMM') BETWEEN '202603' AND '@periodo'
+  AND a.sproduc NOT IN (6006,6008,800012,900804,900807)
+  AND a.cdivisa = 6
+  AND ct.ctiprea = 3
+GROUP BY TO_CHAR(p.fcierre, 'YYYYMM'), p.ccompani,
+         c.tcompani, a.sproduc, p.scontra</DTS:VariableValue>
+    </DTS:Variable>
+  <DTS:Variable DTS:CreationName="" DTS:DTSID="{D10552F4-4CA1-4953-B7C7-62BEF619FF21}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="SqlPagosXL_Final" DTS:EvaluateAsExpression="True" DTS:Expression="REPLACE(@[User::SqlPagosXL_Base], &quot;@periodo&quot;, (DT_WSTR,6)@[User::PeriodoContable])">
+      <DTS:VariableValue DTS:DataType="8">SELECT
+    CAST('0' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA,
+    CAST('PAGOS_SIN_XL' AS VARCHAR2(50 BYTE)) AS CONCEPTO,
+    CAST('0' AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE_ANALISIS,
+    CAST(TO_CHAR(p.fcierre, 'YYYYMM') AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE,
+    CAST(TO_CHAR(p.ccompani) AS VARCHAR2(20 BYTE)) AS COD_REASEGURADOR,
+    CAST(c.tcompani AS VARCHAR2(100 BYTE)) AS REASEGURADOR,
+    CAST(TO_CHAR(a.sproduc) AS VARCHAR2(20 BYTE)) AS RAMO_PROD,
+    CAST(TO_CHAR(p.scontra) AS VARCHAR2(20 BYTE)) AS CONTRATO,
+    CAST(TO_CHAR(ROUND(SUM(p.iliqrea), 6), 'FM9999999999999999999999999990D000000', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR,
+    CAST(TO_CHAR(ROUND(SUM(p.iliqrea_moncon), 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR_PESOS,
+    CAST(TO_CHAR(ROUND(SUM(p.iliqrea_moncon) / SUM(p.iliqrea), 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS TRM_EMISION
+FROM axis.pagosreaxl p
+INNER JOIN axis.companias c ON p.ccompani = c.ccompani
+INNER JOIN axis.agr_contratos ag ON p.scontra = ag.scontra
+INNER JOIN axis.codicontratos ct ON ct.scontra = ag.scontra
+INNER JOIN axis.productos a ON a.cramo = ag.cramo
+WHERE TO_CHAR(p.fcierre, 'YYYYMM') BETWEEN '202603' AND '0'
+  AND a.sproduc NOT IN (6006,6008,800012,900804,900807)
+  AND a.cdivisa = 6
+  AND ct.ctiprea = 3
+GROUP BY TO_CHAR(p.fcierre, 'YYYYMM'), p.ccompani,
+         c.tcompani, a.sproduc, p.scontra</DTS:VariableValue>
+    </DTS:Variable>
+  <DTS:Variable DTS:CreationName="" DTS:DTSID="{303A35A9-CE4B-44C6-8F40-2D7E06FCBCFA}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="FilasRevaluoXL">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  <DTS:Variable DTS:CreationName="" DTS:DTSID="{25C666E9-A80A-4075-B500-8E0A493DA5AB}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="SqlNP_PG_Tecnico_Base">
+      <DTS:VariableValue DTS:DataType="8">SELECT
+    CAST('@periodo' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA,
+    CAST(mm.concepto AS VARCHAR2(50 BYTE)) AS CONCEPTO,
+    CAST('@periodo' AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE_ANALISIS,
+    CAST(mm.periodo_contable AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE,
+    CAST(TO_CHAR(mm.ccompani) AS VARCHAR2(20 BYTE)) AS COD_REASEGURADOR,
+    CAST(c.tcompani AS VARCHAR2(100 BYTE)) AS REASEGURADOR,
+    CAST(TO_CHAR(mm.sproduc) AS VARCHAR2(20 BYTE)) AS RAMO_PROD,
+    CAST(TO_CHAR(mm.ccorred) AS VARCHAR2(20 BYTE)) AS CORREDOR,
+    CAST(CASE WHEN mm.ctramo &lt;&gt; 5 THEN 'P' ELSE 'F' END AS VARCHAR2(2 BYTE)) AS TIPO_CONTRATO,
+    CAST(TO_CHAR(mm.scontra) AS VARCHAR2(20 BYTE)) AS CONTRATO,
+    CAST(TO_CHAR(ROUND(mm.valor, 6), 'FM9999999999999999999999999990D000000', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR,
+    CAST(TO_CHAR(ROUND(sq.valor_pesos, 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR_PESOS,
+    CAST(TO_CHAR(ROUND(CASE WHEN mm.valor &lt;&gt; 0 THEN sq.valor_pesos / mm.valor ELSE 0 END, 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS TRM_EMISION
+from (
+				SELECT to_char(mm.fliquid, 'yyyymm') periodo_contable
+					,mm.scontra
+					,mm.nversio
+					,mm.ccompani
+					,mm.ctramo
+					,NVL(mm.ccorred,0) ccorred
+					,NVL(mm.sproduc, 0) sproduc 
+					,mm.ccompapr
+					,mm.nnumliq 
+					,case 
+						when mm.cconcep = 10 and lq.ctipo = 'P' then 'Nuestro Pago Cuenta Corriente'
+						when mm.cconcep = 10 and lq.ctipo = 'I' then 'Pagos Recibidos Cuenta Corriente'
+						else ''
+					end concepto
+					,sum(case
+						when mm.cconcep = 10 and lq.ctipo = 'P' then -mm.iimport
+						when mm.cconcep = 10 and lq.ctipo = 'I' then -mm.iimport
+						else 0
+					end) valor
+					,sum(case
+						when mm.cconcep = 10 and lq.ctipo = 'P' then -mm.iimport_moncon
+						when mm.cconcep = 10 and lq.ctipo = 'I' then -mm.iimport_moncon
+						else 0
+					end) valor_pesos
+				FROM axis.movctatecnica mm
+					,axis.liquidaciones_rea lq
+				WHERE mm.nnumliq = lq.nnumliq
+				AND mm.cestado = 0
+				AND to_char(mm.fliquid, 'yyyymm') = '@periodo'
+				group by to_char(mm.fliquid, 'yyyymm')
+					,mm.scontra
+					,mm.nversio
+					,mm.ccompani
+					,mm.ctramo
+					,NVL(mm.ccorred,0)
+					,NVL(mm.sproduc, 0)
+					,mm.ccompapr
+					,mm.nnumliq 
+					,case 
+						when mm.cconcep = 10 and lq.ctipo = 'P' then 'Nuestro Pago Cuenta Corriente'
+						when mm.cconcep = 10 and lq.ctipo = 'I' then 'Pagos Recibidos Cuenta Corriente'
+						else ''
+					end
+			) mm
+		join axis.companias c
+			on mm.ccompani = c.ccompani
+    join (
+      select nnumliq
+        , ctramo
+        , scontra
+        , ccompani
+        , sum(case when tapunte = 'D' then iimport_moncon else 0 end) - sum(case when tapunte = 'H' then iimport_moncon else 0 end) valor_pesos
+      from axis.detalle_contable_realiq 
+      where cenlace = 'IRAL'
+      and ccuenta like '235000%'
+      and ccuenta not in ('235000.9999')
+      group by nnumliq
+        , ctramo
+        , scontra
+        , ccompani
+    ) sq
+      on mm.nnumliq = sq.nnumliq
+      and mm.scontra = sq.scontra
+      and mm.ccompani = sq.ccompani
+		where mm.concepto is not null
+    and mm.sproduc in (select sproduc from axis.productos a where a.sproduc not in (6006, 6008) and a.cdivisa = 6)</DTS:VariableValue>
+    </DTS:Variable>
+  <DTS:Variable DTS:CreationName="" DTS:DTSID="{19589A3A-4F2D-4E50-9DA8-2250CA9D302C}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="SqlNP_PG_Tecnico_Final" DTS:EvaluateAsExpression="True" DTS:Expression="REPLACE(@[User::SqlNP_PG_Tecnico_Base], &quot;@periodo&quot;, (DT_WSTR,6)@[User::PeriodoContable])">
+      <DTS:VariableValue DTS:DataType="8">SELECT
+    CAST('0' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA,
+    CAST(mm.concepto AS VARCHAR2(50 BYTE)) AS CONCEPTO,
+    CAST('0' AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE_ANALISIS,
+    CAST(mm.periodo_contable AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE,
+    CAST(TO_CHAR(mm.ccompani) AS VARCHAR2(20 BYTE)) AS COD_REASEGURADOR,
+    CAST(c.tcompani AS VARCHAR2(100 BYTE)) AS REASEGURADOR,
+    CAST(TO_CHAR(mm.sproduc) AS VARCHAR2(20 BYTE)) AS RAMO_PROD,
+    CAST(TO_CHAR(mm.ccorred) AS VARCHAR2(20 BYTE)) AS CORREDOR,
+    CAST(CASE WHEN mm.ctramo &lt;&gt; 5 THEN 'P' ELSE 'F' END AS VARCHAR2(2 BYTE)) AS TIPO_CONTRATO,
+    CAST(TO_CHAR(mm.scontra) AS VARCHAR2(20 BYTE)) AS CONTRATO,
+    CAST(TO_CHAR(ROUND(mm.valor, 6), 'FM9999999999999999999999999990D000000', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR,
+    CAST(TO_CHAR(ROUND(sq.valor_pesos, 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR_PESOS,
+    CAST(TO_CHAR(ROUND(CASE WHEN mm.valor &lt;&gt; 0 THEN sq.valor_pesos / mm.valor ELSE 0 END, 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS TRM_EMISION
+from (
+				SELECT to_char(mm.fliquid, 'yyyymm') periodo_contable
+					,mm.scontra
+					,mm.nversio
+					,mm.ccompani
+					,mm.ctramo
+					,NVL(mm.ccorred,0) ccorred
+					,NVL(mm.sproduc, 0) sproduc 
+					,mm.ccompapr
+					,mm.nnumliq 
+					,case 
+						when mm.cconcep = 10 and lq.ctipo = 'P' then 'Nuestro Pago Cuenta Corriente'
+						when mm.cconcep = 10 and lq.ctipo = 'I' then 'Pagos Recibidos Cuenta Corriente'
+						else ''
+					end concepto
+					,sum(case
+						when mm.cconcep = 10 and lq.ctipo = 'P' then -mm.iimport
+						when mm.cconcep = 10 and lq.ctipo = 'I' then -mm.iimport
+						else 0
+					end) valor
+					,sum(case
+						when mm.cconcep = 10 and lq.ctipo = 'P' then -mm.iimport_moncon
+						when mm.cconcep = 10 and lq.ctipo = 'I' then -mm.iimport_moncon
+						else 0
+					end) valor_pesos
+				FROM axis.movctatecnica mm
+					,axis.liquidaciones_rea lq
+				WHERE mm.nnumliq = lq.nnumliq
+				AND mm.cestado = 0
+				AND to_char(mm.fliquid, 'yyyymm') = '0'
+				group by to_char(mm.fliquid, 'yyyymm')
+					,mm.scontra
+					,mm.nversio
+					,mm.ccompani
+					,mm.ctramo
+					,NVL(mm.ccorred,0)
+					,NVL(mm.sproduc, 0)
+					,mm.ccompapr
+					,mm.nnumliq 
+					,case 
+						when mm.cconcep = 10 and lq.ctipo = 'P' then 'Nuestro Pago Cuenta Corriente'
+						when mm.cconcep = 10 and lq.ctipo = 'I' then 'Pagos Recibidos Cuenta Corriente'
+						else ''
+					end
+			) mm
+		join axis.companias c
+			on mm.ccompani = c.ccompani
+    join (
+      select nnumliq
+        , ctramo
+        , scontra
+        , ccompani
+        , sum(case when tapunte = 'D' then iimport_moncon else 0 end) - sum(case when tapunte = 'H' then iimport_moncon else 0 end) valor_pesos
+      from axis.detalle_contable_realiq 
+      where cenlace = 'IRAL'
+      and ccuenta like '235000%'
+      and ccuenta not in ('235000.9999')
+      group by nnumliq
+        , ctramo
+        , scontra
+        , ccompani
+    ) sq
+      on mm.nnumliq = sq.nnumliq
+      and mm.scontra = sq.scontra
+      and mm.ccompani = sq.ccompani
+		where mm.concepto is not null
+    and mm.sproduc in (select sproduc from axis.productos a where a.sproduc not in (6006, 6008) and a.cdivisa = 6)</DTS:VariableValue>
+    </DTS:Variable>
+  <DTS:Variable DTS:CreationName="" DTS:DTSID="{D805AE0C-0BA3-4894-8654-9804ADBA3035}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="FilasRevaluoNPPGTecnico">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  <DTS:Variable DTS:CreationName="" DTS:DTSID="{8AA75A27-8387-49CC-81A8-957A54BC32C9}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="SqlNP_PG_Contable_Base">
+      <DTS:VariableValue DTS:DataType="8">SELECT
+    CAST('@periodo' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA,
+    CAST(TO_CHAR(q.mdrc) AS VARCHAR2(20 BYTE)) AS MDRC,
+    CAST(TO_CHAR(q.mdsul) AS VARCHAR2(20 BYTE)) AS MDSUL,
+    CAST(TO_CHAR(q.mdsuc) AS VARCHAR2(20 BYTE)) AS MDSUC,
+    CAST(TO_CHAR(q.mdco) AS VARCHAR2(20 BYTE)) AS MDCO,
+    CAST(q.mdobj AS VARCHAR2(10 BYTE)) AS MDOBJ,
+    CAST(q.mdsct AS VARCHAR2(10 BYTE)) AS MDSCT,
+    CAST(TO_CHAR(q.mdtco) AS VARCHAR2(20 BYTE)) AS MDTCO,
+    CAST(q.mdpek AS VARCHAR2(6 BYTE)) AS MDPEK,
+    CAST(TO_CHAR(ROUND(q.mdaag, 0), 'FM999999999999999990', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(20 BYTE)) AS MDAAG,
+    CAST(TO_CHAR(q.llave) AS VARCHAR2(20 BYTE)) AS LLAVE
+FROM (
+select a.ramo_contable as mdrc
+    , a.sucursal as mdsul
+    , a.sucursal as mdsuc
+    , a.compania as mdco
+    , '235000' as mdobj
+    , '0101' as mdsct
+    , a.ctramo as mdtco
+    , b.mdpek
+    , sum(iapunte) as mdaag
+    , case 
+        when b.ctipo = 'P' and a.ctramo = 1 then 8
+        when b.ctipo = 'I' and a.ctramo = 1 then 9
+        when b.ctipo = 'P' and a.ctramo = 5 then 10
+        when b.ctipo = 'I' and a.ctramo = 5 then 11
+        else 99
+      end as llave
+  from axis.detalle_contable_realiq a
+  inner join (
+    select distinct a.nnumliq, a.scontra, a.sproduc, a.ccompani, b.ctipo, to_char(a.fliquid, 'yyyymm') as mdpek
+    from axis.movctatecnica a
+    inner join axis.liquidaciones_rea b
+      on a.nnumliq = b.nnumliq
+    where a.cestado = 0
+    and a.cconcep = 10
+    and b.ctipo in ('P', 'I')
+    and to_char(a.fliquid, 'yyyymm') = '@periodo'
+  ) b
+    on a.nnumliq = b.nnumliq
+    and a.scontra = b.scontra
+    and a.ccompani = b.ccompani
+  group by a.compania
+    , a.ramo_contable
+    , a.sucursal
+    , a.ctramo
+    , b.mdpek
+    , case 
+        when b.ctipo = 'P' and a.ctramo = 1 then 8
+        when b.ctipo = 'I' and a.ctramo = 1 then 9
+        when b.ctipo = 'P' and a.ctramo = 5 then 10
+        when b.ctipo = 'I' and a.ctramo = 5 then 11
+        else 99
+      end
+) q</DTS:VariableValue>
+    </DTS:Variable>
+  <DTS:Variable DTS:CreationName="" DTS:DTSID="{942B2D17-A3AB-4170-93A6-15139FEA0234}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="SqlNP_PG_Contable_Final" DTS:EvaluateAsExpression="True" DTS:Expression="REPLACE(@[User::SqlNP_PG_Contable_Base], &quot;@periodo&quot;, (DT_WSTR,6)@[User::PeriodoContable])">
+      <DTS:VariableValue DTS:DataType="8">SELECT
+    CAST('0' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA,
+    CAST(TO_CHAR(q.mdrc) AS VARCHAR2(20 BYTE)) AS MDRC,
+    CAST(TO_CHAR(q.mdsul) AS VARCHAR2(20 BYTE)) AS MDSUL,
+    CAST(TO_CHAR(q.mdsuc) AS VARCHAR2(20 BYTE)) AS MDSUC,
+    CAST(TO_CHAR(q.mdco) AS VARCHAR2(20 BYTE)) AS MDCO,
+    CAST(q.mdobj AS VARCHAR2(10 BYTE)) AS MDOBJ,
+    CAST(q.mdsct AS VARCHAR2(10 BYTE)) AS MDSCT,
+    CAST(TO_CHAR(q.mdtco) AS VARCHAR2(20 BYTE)) AS MDTCO,
+    CAST(q.mdpek AS VARCHAR2(6 BYTE)) AS MDPEK,
+    CAST(TO_CHAR(ROUND(q.mdaag, 0), 'FM999999999999999990', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(20 BYTE)) AS MDAAG,
+    CAST(TO_CHAR(q.llave) AS VARCHAR2(20 BYTE)) AS LLAVE
+FROM (
+select a.ramo_contable as mdrc
+    , a.sucursal as mdsul
+    , a.sucursal as mdsuc
+    , a.compania as mdco
+    , '235000' as mdobj
+    , '0101' as mdsct
+    , a.ctramo as mdtco
+    , b.mdpek
+    , sum(iapunte) as mdaag
+    , case 
+        when b.ctipo = 'P' and a.ctramo = 1 then 8
+        when b.ctipo = 'I' and a.ctramo = 1 then 9
+        when b.ctipo = 'P' and a.ctramo = 5 then 10
+        when b.ctipo = 'I' and a.ctramo = 5 then 11
+        else 99
+      end as llave
+  from axis.detalle_contable_realiq a
+  inner join (
+    select distinct a.nnumliq, a.scontra, a.sproduc, a.ccompani, b.ctipo, to_char(a.fliquid, 'yyyymm') as mdpek
+    from axis.movctatecnica a
+    inner join axis.liquidaciones_rea b
+      on a.nnumliq = b.nnumliq
+    where a.cestado = 0
+    and a.cconcep = 10
+    and b.ctipo in ('P', 'I')
+    and to_char(a.fliquid, 'yyyymm') = '0'
+  ) b
+    on a.nnumliq = b.nnumliq
+    and a.scontra = b.scontra
+    and a.ccompani = b.ccompani
+  group by a.compania
+    , a.ramo_contable
+    , a.sucursal
+    , a.ctramo
+    , b.mdpek
+    , case 
+        when b.ctipo = 'P' and a.ctramo = 1 then 8
+        when b.ctipo = 'I' and a.ctramo = 1 then 9
+        when b.ctipo = 'P' and a.ctramo = 5 then 10
+        when b.ctipo = 'I' and a.ctramo = 5 then 11
+        else 99
+      end
+) q</DTS:VariableValue>
+    </DTS:Variable>
+  <DTS:Variable DTS:CreationName="" DTS:DTSID="{D817ACCC-9DBD-40BF-BC63-465AEF44EA5C}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="FilasRevaluoNPPGContable">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\15_0 Extrae Data Tecnica" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:DTSID="{48ea5c38-e2f7-42c0-8b2f-d269b039ab5f}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="15_0 Extrae Data Tecnica" DTS:ThreadHint="1">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="C:\Program Files\Python312\python.exe" Arguments="&quot;D:\Archivos\_Python\financiero\Revaluo_Reaseguros_Extrae_Tecnico.py&quot;" WorkingDirectory="D:\Archivos\_Python\financiero\"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_0A Obtener periodo contable" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{0ba4e6db-714b-4729-80bb-0baebe915377}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:FailPackageOnFailure="True" DTS:LocaleID="-1" DTS:ObjectName="15_0A Obtener periodo contable" DTS:ThreadHint="1">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="SELECT MIN(CAST(mdpek AS INTEGER)) AS periodo_contable&#10;FROM stg_liberty.middleware.reaseguro_iaxis&#10;WHERE mdpek IS NOT NULL&#10;HAVING COUNT(DISTINCT CAST(mdpek AS INTEGER)) = 1;" SQLTask:ResultType="ResultSetType_SingleRow">
+          <SQLTask:ResultBinding SQLTask:ResultName="0" SQLTask:DtsVariableName="User::PeriodoContable"/>
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1 Calculo de revaluo de Reaseguros" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:Disabled="True" DTS:DTSID="{3E8D2BED-D224-4816-B7F3-D28B3A628225}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_1 Calculo de revaluo de Reaseguros" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}" SQLTask:SqlStatementSource="exec liberty.middleware.pro_dwh_revaluo_reaseguro_dia"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1A Limpiar STG Revaluo XL" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{a28c90d7-c9f8-42e2-8419-69bcfef971cc}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_1A Limpiar STG Revaluo XL" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="1">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="TRUNCATE TABLE middleware.revaluo_reaseguro_xl;"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1B Extraer Pagos XL de IAXIS" DTS:CreationName="Microsoft.Pipeline" DTS:DelayValidation="True" DTS:Description="Data Flow Task" DTS:DTSID="{d17fcb21-63e8-412e-a1e8-73c30f5a8857}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="15_1B Extraer Pagos XL de IAXIS" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:PropertyExpression DTS:Name="[Consulta Pagos XL de IAXIS].[SqlCommand]">@[User::SqlPagosXL_Final]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga" componentClassID="Microsoft.FlatFileDestination" contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1" description="Flat File Destination" localeId="1033" name="Archivo de carga" version="1">
+              <properties>
+                <property dataType="System.Boolean" description="Specifies whether the data will overwrite or append to the destination file." name="Overwrite">true</property>
+                <property dataType="System.Null" description="Specifies the text to write to the destination file before any data is written." expressionType="Notify" name="Header"/>
+                <property dataType="System.Boolean" description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not." name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Connections[FlatFileConnection]" connectionManagerID="Package.ConnectionManagers[CM_revaluo_reaseguro_xl]" connectionManagerRefId="Package.ConnectionManagers[CM_revaluo_reaseguro_xl]" name="FlatFileConnection"/>
+              </connections>
+              <inputs>
+                <input refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input]" hasSideEffects="true" name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[PERIODO_CARGA]" cachedDataType="wstr" cachedLength="6" cachedName="PERIODO_CARGA" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CARGA]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CARGA]"/>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[CONCEPTO]" cachedDataType="wstr" cachedLength="50" cachedName="CONCEPTO" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CONCEPTO]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[CONCEPTO]"/>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[PERIODO_CONTABLE_ANALISIS]" cachedDataType="wstr" cachedLength="6" cachedName="PERIODO_CONTABLE_ANALISIS" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CONTABLE_ANALISIS]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE_ANALISIS]"/>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[PERIODO_CONTABLE]" cachedDataType="wstr" cachedLength="6" cachedName="PERIODO_CONTABLE" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CONTABLE]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE]"/>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[COD_REASEGURADOR]" cachedDataType="wstr" cachedLength="20" cachedName="COD_REASEGURADOR" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[COD_REASEGURADOR]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[COD_REASEGURADOR]"/>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[REASEGURADOR]" cachedDataType="wstr" cachedLength="100" cachedName="REASEGURADOR" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[REASEGURADOR]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[REASEGURADOR]"/>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[RAMO_PROD]" cachedDataType="wstr" cachedLength="20" cachedName="RAMO_PROD" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[RAMO_PROD]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[RAMO_PROD]"/>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[CONTRATO]" cachedDataType="wstr" cachedLength="20" cachedName="CONTRATO" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CONTRATO]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[CONTRATO]"/>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[VALOR]" cachedDataType="wstr" cachedLength="36" cachedName="VALOR" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[VALOR]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR]"/>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[VALOR_PESOS]" cachedDataType="wstr" cachedLength="36" cachedName="VALOR_PESOS" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[VALOR_PESOS]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR_PESOS]"/>
+                    <inputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[TRM_EMISION]" cachedDataType="wstr" cachedLength="36" cachedName="TRM_EMISION" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[TRM_EMISION]" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[TRM_EMISION]"/>
+                    </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CARGA]" dataType="wstr" length="6" name="PERIODO_CARGA"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CONCEPTO]" dataType="wstr" length="50" name="CONCEPTO"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CONTABLE_ANALISIS]" dataType="wstr" length="6" name="PERIODO_CONTABLE_ANALISIS"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CONTABLE]" dataType="wstr" length="6" name="PERIODO_CONTABLE"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[COD_REASEGURADOR]" dataType="wstr" length="20" name="COD_REASEGURADOR"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[REASEGURADOR]" dataType="wstr" length="100" name="REASEGURADOR"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[RAMO_PROD]" dataType="wstr" length="20" name="RAMO_PROD"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CONTRATO]" dataType="wstr" length="20" name="CONTRATO"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[VALOR]" dataType="wstr" length="36" name="VALOR"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[VALOR_PESOS]" dataType="wstr" length="36" name="VALOR_PESOS"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[TRM_EMISION]" dataType="wstr" length="36" name="TRM_EMISION"/>
+                    </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS" componentClassID="Microsoft.ManagedComponentHost" contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server." name="Consulta Pagos XL de IAXIS" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.String" description="Specifies the SQL statement used by the component to extract data." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST('202611' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA,
+    CAST('PAGOS_SIN_XL' AS VARCHAR2(50 BYTE)) AS CONCEPTO,
+    CAST('202611' AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE_ANALISIS,
+    CAST(TO_CHAR(p.fcierre, 'YYYYMM') AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE,
+    CAST(TO_CHAR(p.ccompani) AS VARCHAR2(20 BYTE)) AS COD_REASEGURADOR,
+    CAST(c.tcompani AS VARCHAR2(100 BYTE)) AS REASEGURADOR,
+    CAST(TO_CHAR(a.sproduc) AS VARCHAR2(20 BYTE)) AS RAMO_PROD,
+    CAST(TO_CHAR(p.scontra) AS VARCHAR2(20 BYTE)) AS CONTRATO,
+    CAST(TO_CHAR(ROUND(SUM(p.iliqrea), 6), 'FM9999999999999999999999999990D000000', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR,
+    CAST(TO_CHAR(ROUND(SUM(p.iliqrea_moncon), 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR_PESOS,
+    CAST(TO_CHAR(ROUND(SUM(p.iliqrea_moncon) / SUM(p.iliqrea), 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS TRM_EMISION
+FROM axis.pagosreaxl p
+INNER JOIN axis.companias c ON p.ccompani = c.ccompani
+INNER JOIN axis.agr_contratos ag ON p.scontra = ag.scontra
+INNER JOIN axis.codicontratos ct ON ct.scontra = ag.scontra
+INNER JOIN axis.productos a ON a.cramo = ag.cramo
+WHERE TO_CHAR(p.fcierre, 'YYYYMM') BETWEEN '202603' AND '202611'
+  AND a.sproduc NOT IN (6006,6008,800012,900804,900807)
+  AND a.cdivisa = 6
+  AND ct.ctiprea = 3
+GROUP BY TO_CHAR(p.fcierre, 'YYYYMM'), p.ccompani,
+         c.tcompani, a.sproduc, p.scontra</property>
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                <property dataType="System.Boolean" description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns." name="AllowImplicitStringConversion">true</property>
+                <property dataType="System.String" description="The Source database table name." expressionType="Notify" name="TableOrViewName" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"/>
+                <property dataType="System.Int32" description="Specify the mode to retrieve external column information" name="AccessMode" typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property dataType="System.String" name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Connections[IDbConnection]" connectionManagerID="{6A6A8063-3313-40A9-83C9-8AD15E2AFA18}:external" connectionManagerRefId="Project.ConnectionManagers[cnx_adonet_iaxis]" description="Managed connection manager" name="IDbConnection"/>
+              </connections>
+              <outputs>
+                <output refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output]" name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CARGA]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CARGA]" length="6" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CARGA]" name="PERIODO_CARGA" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[CONCEPTO]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CONCEPTO]" length="50" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[CONCEPTO]" name="CONCEPTO" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE_ANALISIS]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CONTABLE_ANALISIS]" length="6" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE_ANALISIS]" name="PERIODO_CONTABLE_ANALISIS" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CONTABLE]" length="6" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE]" name="PERIODO_CONTABLE" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[COD_REASEGURADOR]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[COD_REASEGURADOR]" length="20" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[COD_REASEGURADOR]" name="COD_REASEGURADOR" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[REASEGURADOR]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[REASEGURADOR]" length="100" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[REASEGURADOR]" name="REASEGURADOR" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[RAMO_PROD]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[RAMO_PROD]" length="20" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[RAMO_PROD]" name="RAMO_PROD" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[CONTRATO]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CONTRATO]" length="20" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[CONTRATO]" name="CONTRATO" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[VALOR]" length="36" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR]" name="VALOR" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR_PESOS]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[VALOR_PESOS]" length="36" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR_PESOS]" name="VALOR_PESOS" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[TRM_EMISION]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[TRM_EMISION]" length="36" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].Columns[TRM_EMISION]" name="TRM_EMISION" truncationRowDisposition="FailComponent"/>
+                    </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CARGA]" dataType="wstr" length="6" name="PERIODO_CARGA"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CONCEPTO]" dataType="wstr" length="50" name="CONCEPTO"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CONTABLE_ANALISIS]" dataType="wstr" length="6" name="PERIODO_CONTABLE_ANALISIS"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CONTABLE]" dataType="wstr" length="6" name="PERIODO_CONTABLE"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[COD_REASEGURADOR]" dataType="wstr" length="20" name="COD_REASEGURADOR"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[REASEGURADOR]" dataType="wstr" length="100" name="REASEGURADOR"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[RAMO_PROD]" dataType="wstr" length="20" name="RAMO_PROD"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CONTRATO]" dataType="wstr" length="20" name="CONTRATO"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[VALOR]" dataType="wstr" length="36" name="VALOR"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[VALOR_PESOS]" dataType="wstr" length="36" name="VALOR_PESOS"/>
+                    <externalMetadataColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[TRM_EMISION]" dataType="wstr" length="36" name="TRM_EMISION"/>
+                    </externalMetadataColumns>
+                </output>
+                <output refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output]" isErrorOut="true" name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CARGA]" dataType="wstr" length="6" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CARGA]" name="PERIODO_CARGA"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[CONCEPTO]" dataType="wstr" length="50" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[CONCEPTO]" name="CONCEPTO"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CONTABLE_ANALISIS]" dataType="wstr" length="6" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CONTABLE_ANALISIS]" name="PERIODO_CONTABLE_ANALISIS"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CONTABLE]" dataType="wstr" length="6" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CONTABLE]" name="PERIODO_CONTABLE"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[COD_REASEGURADOR]" dataType="wstr" length="20" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[COD_REASEGURADOR]" name="COD_REASEGURADOR"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[REASEGURADOR]" dataType="wstr" length="100" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[REASEGURADOR]" name="REASEGURADOR"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[RAMO_PROD]" dataType="wstr" length="20" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[RAMO_PROD]" name="RAMO_PROD"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[CONTRATO]" dataType="wstr" length="20" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[CONTRATO]" name="CONTRATO"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[VALOR]" dataType="wstr" length="36" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[VALOR]" name="VALOR"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[VALOR_PESOS]" dataType="wstr" length="36" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[VALOR_PESOS]" name="VALOR_PESOS"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[TRM_EMISION]" dataType="wstr" length="36" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[TRM_EMISION]" name="TRM_EMISION"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+                    <outputColumn refId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+                  </outputColumns>
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas" componentClassID="Microsoft.RowCount" contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Counts rows as they pass through a data flow." name="Contar filas extraidas">
+              <properties>
+                <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::FilasRevaluoXL</property>
+              </properties>
+              <inputs>
+                <input refId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns/>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\15_1B Extraer Pagos XL de IAXIS.Paths[ADO NET Source Output]" endId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]" name="ADO NET Source Output" startId="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS.Outputs[ADO NET Source Output]"/>
+            <path refId="Package\15_1B Extraer Pagos XL de IAXIS.Paths[Row Count Output 1]" endId="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga.Inputs[Flat File Destination Input]" name="Row Count Output 1" startId="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas.Outputs[Row Count Output 1]"/>
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1B1 Cargar STG Revaluo XL" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:DTSID="{573767FD-7864-45C2-AC51-57E064EEA893}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="15_1B1 Cargar STG Revaluo XL" DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="C:\Program Files\Python312\python.exe" Arguments="-X utf8 &quot;D:\Archivos\Procesador\script_carga.py&quot; &quot;D:\Archivos\files\stg_liberty.middleware.revaluo_reaseguro_xl.csv&quot; &quot;stg_liberty&quot; &quot;sp IPA_PRO_DWH_REVALUO_REASEGURO_DIA&quot;" WorkingDirectory="D:\Archivos\Procesador"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1B2 Validar STG Revaluo XL" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{97D9512C-6BF0-4615-954A-1042C298538D}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_1B2 Validar STG Revaluo XL" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True" DTS:DelayValidation="True">
+      <DTS:Variables/>
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"SELECT 1 / (CASE WHEN COUNT(*) = " + (DT_WSTR,12)@[User::FilasRevaluoXL] + " AND COUNT(*) = COUNT(CASE WHEN periodo_carga = " + (DT_WSTR,6)@[User::PeriodoContable] + " AND periodo_contable_analisis = " + (DT_WSTR,6)@[User::PeriodoContable] + " THEN 1 END) THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.revaluo_reaseguro_xl"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="SELECT 1 / (CASE WHEN COUNT(*) = 0 AND COUNT(*) = COUNT(CASE WHEN periodo_carga = 0 AND periodo_contable_analisis = 0 THEN 1 END) THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.revaluo_reaseguro_xl"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1C Limpiar STG NP PG Tecnico" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{A7516F9A-818A-479B-84D8-51BADBE12E5A}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_1C Limpiar STG NP PG Tecnico" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="1" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="TRUNCATE TABLE middleware.revaluo_reaseguro_np_pg_tecnico;"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1D Extraer NP PG Tecnico de IAXIS" DTS:CreationName="Microsoft.Pipeline" DTS:DelayValidation="True" DTS:Description="Data Flow Task" DTS:DTSID="{B6A061EC-2DF4-4A32-A42F-7953E8E8E060}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="15_1D Extraer NP PG Tecnico de IAXIS" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:PropertyExpression DTS:Name="[Consulta NP PG Tecnico de IAXIS].[SqlCommand]">@[User::SqlNP_PG_Tecnico_Final]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga" componentClassID="Microsoft.FlatFileDestination" contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1" description="Flat File Destination" localeId="1033" name="Archivo de carga" version="1">
+              <properties>
+                <property dataType="System.Boolean" description="Specifies whether the data will overwrite or append to the destination file." name="Overwrite">true</property>
+                <property dataType="System.Null" description="Specifies the text to write to the destination file before any data is written." expressionType="Notify" name="Header"/>
+                <property dataType="System.Boolean" description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not." name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Connections[FlatFileConnection]" connectionManagerID="Package.ConnectionManagers[CM_revaluo_reaseguro_np_pg_tecnico]" connectionManagerRefId="Package.ConnectionManagers[CM_revaluo_reaseguro_np_pg_tecnico]" name="FlatFileConnection"/>
+              </connections>
+              <inputs>
+                <input refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input]" hasSideEffects="true" name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[PERIODO_CARGA]" cachedDataType="wstr" cachedLength="6" cachedName="PERIODO_CARGA" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CARGA]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CARGA]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[CONCEPTO]" cachedDataType="wstr" cachedLength="50" cachedName="CONCEPTO" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CONCEPTO]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[CONCEPTO]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[PERIODO_CONTABLE_ANALISIS]" cachedDataType="wstr" cachedLength="6" cachedName="PERIODO_CONTABLE_ANALISIS" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CONTABLE_ANALISIS]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE_ANALISIS]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[PERIODO_CONTABLE]" cachedDataType="wstr" cachedLength="6" cachedName="PERIODO_CONTABLE" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CONTABLE]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[COD_REASEGURADOR]" cachedDataType="wstr" cachedLength="20" cachedName="COD_REASEGURADOR" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[COD_REASEGURADOR]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[COD_REASEGURADOR]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[REASEGURADOR]" cachedDataType="wstr" cachedLength="100" cachedName="REASEGURADOR" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[REASEGURADOR]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[REASEGURADOR]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[RAMO_PROD]" cachedDataType="wstr" cachedLength="20" cachedName="RAMO_PROD" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[RAMO_PROD]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[RAMO_PROD]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[CORREDOR]" cachedDataType="wstr" cachedLength="20" cachedName="CORREDOR" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CORREDOR]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[CORREDOR]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[TIPO_CONTRATO]" cachedDataType="wstr" cachedLength="2" cachedName="TIPO_CONTRATO" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[TIPO_CONTRATO]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[TIPO_CONTRATO]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[CONTRATO]" cachedDataType="wstr" cachedLength="20" cachedName="CONTRATO" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CONTRATO]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[CONTRATO]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[VALOR]" cachedDataType="wstr" cachedLength="36" cachedName="VALOR" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[VALOR]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[VALOR_PESOS]" cachedDataType="wstr" cachedLength="36" cachedName="VALOR_PESOS" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[VALOR_PESOS]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR_PESOS]"/>
+                    <inputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[TRM_EMISION]" cachedDataType="wstr" cachedLength="36" cachedName="TRM_EMISION" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[TRM_EMISION]" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[TRM_EMISION]"/>
+                    </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CARGA]" dataType="wstr" length="6" name="PERIODO_CARGA"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CONCEPTO]" dataType="wstr" length="50" name="CONCEPTO"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CONTABLE_ANALISIS]" dataType="wstr" length="6" name="PERIODO_CONTABLE_ANALISIS"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CONTABLE]" dataType="wstr" length="6" name="PERIODO_CONTABLE"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[COD_REASEGURADOR]" dataType="wstr" length="20" name="COD_REASEGURADOR"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[REASEGURADOR]" dataType="wstr" length="100" name="REASEGURADOR"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[RAMO_PROD]" dataType="wstr" length="20" name="RAMO_PROD"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CORREDOR]" dataType="wstr" length="20" name="CORREDOR"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[TIPO_CONTRATO]" dataType="wstr" length="2" name="TIPO_CONTRATO"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[CONTRATO]" dataType="wstr" length="20" name="CONTRATO"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[VALOR]" dataType="wstr" length="36" name="VALOR"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[VALOR_PESOS]" dataType="wstr" length="36" name="VALOR_PESOS"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[TRM_EMISION]" dataType="wstr" length="36" name="TRM_EMISION"/>
+                    </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS" componentClassID="Microsoft.ManagedComponentHost" contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server." name="Consulta NP PG Tecnico de IAXIS" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.String" description="Specifies the SQL statement used by the component to extract data." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST('202611' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA,
+    CAST(mm.concepto AS VARCHAR2(50 BYTE)) AS CONCEPTO,
+    CAST('202611' AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE_ANALISIS,
+    CAST(mm.periodo_contable AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE,
+    CAST(TO_CHAR(mm.ccompani) AS VARCHAR2(20 BYTE)) AS COD_REASEGURADOR,
+    CAST(c.tcompani AS VARCHAR2(100 BYTE)) AS REASEGURADOR,
+    CAST(TO_CHAR(mm.sproduc) AS VARCHAR2(20 BYTE)) AS RAMO_PROD,
+    CAST(TO_CHAR(mm.ccorred) AS VARCHAR2(20 BYTE)) AS CORREDOR,
+    CAST(CASE WHEN mm.ctramo &lt;&gt; 5 THEN 'P' ELSE 'F' END AS VARCHAR2(2 BYTE)) AS TIPO_CONTRATO,
+    CAST(TO_CHAR(mm.scontra) AS VARCHAR2(20 BYTE)) AS CONTRATO,
+    CAST(TO_CHAR(ROUND(mm.valor, 6), 'FM9999999999999999999999999990D000000', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR,
+    CAST(TO_CHAR(ROUND(sq.valor_pesos, 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR_PESOS,
+    CAST(TO_CHAR(ROUND(CASE WHEN mm.valor &lt;&gt; 0 THEN sq.valor_pesos / mm.valor ELSE 0 END, 2), 'FM99999999999999999999999999999990D00', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS TRM_EMISION
+from (
+				SELECT to_char(mm.fliquid, 'yyyymm') periodo_contable
+					,mm.scontra
+					,mm.nversio
+					,mm.ccompani
+					,mm.ctramo
+					,NVL(mm.ccorred,0) ccorred
+					,NVL(mm.sproduc, 0) sproduc 
+					,mm.ccompapr
+					,mm.nnumliq 
+					,case 
+						when mm.cconcep = 10 and lq.ctipo = 'P' then 'Nuestro Pago Cuenta Corriente'
+						when mm.cconcep = 10 and lq.ctipo = 'I' then 'Pagos Recibidos Cuenta Corriente'
+						else ''
+					end concepto
+					,sum(case
+						when mm.cconcep = 10 and lq.ctipo = 'P' then -mm.iimport
+						when mm.cconcep = 10 and lq.ctipo = 'I' then -mm.iimport
+						else 0
+					end) valor
+					,sum(case
+						when mm.cconcep = 10 and lq.ctipo = 'P' then -mm.iimport_moncon
+						when mm.cconcep = 10 and lq.ctipo = 'I' then -mm.iimport_moncon
+						else 0
+					end) valor_pesos
+				FROM axis.movctatecnica mm
+					,axis.liquidaciones_rea lq
+				WHERE mm.nnumliq = lq.nnumliq
+				AND mm.cestado = 0
+				AND to_char(mm.fliquid, 'yyyymm') = '202611'
+				group by to_char(mm.fliquid, 'yyyymm')
+					,mm.scontra
+					,mm.nversio
+					,mm.ccompani
+					,mm.ctramo
+					,NVL(mm.ccorred,0)
+					,NVL(mm.sproduc, 0)
+					,mm.ccompapr
+					,mm.nnumliq 
+					,case 
+						when mm.cconcep = 10 and lq.ctipo = 'P' then 'Nuestro Pago Cuenta Corriente'
+						when mm.cconcep = 10 and lq.ctipo = 'I' then 'Pagos Recibidos Cuenta Corriente'
+						else ''
+					end
+			) mm
+		join axis.companias c
+			on mm.ccompani = c.ccompani
+    join (
+      select nnumliq
+        , ctramo
+        , scontra
+        , ccompani
+        , sum(case when tapunte = 'D' then iimport_moncon else 0 end) - sum(case when tapunte = 'H' then iimport_moncon else 0 end) valor_pesos
+      from axis.detalle_contable_realiq 
+      where cenlace = 'IRAL'
+      and ccuenta like '235000%'
+      and ccuenta not in ('235000.9999')
+      group by nnumliq
+        , ctramo
+        , scontra
+        , ccompani
+    ) sq
+      on mm.nnumliq = sq.nnumliq
+      and mm.scontra = sq.scontra
+      and mm.ccompani = sq.ccompani
+		where mm.concepto is not null
+    and mm.sproduc in (select sproduc from axis.productos a where a.sproduc not in (6006, 6008) and a.cdivisa = 6)</property>
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                <property dataType="System.Boolean" description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns." name="AllowImplicitStringConversion">true</property>
+                <property dataType="System.String" description="The Source database table name." expressionType="Notify" name="TableOrViewName" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"/>
+                <property dataType="System.Int32" description="Specify the mode to retrieve external column information" name="AccessMode" typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property dataType="System.String" name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Connections[IDbConnection]" connectionManagerID="{6A6A8063-3313-40A9-83C9-8AD15E2AFA18}:external" connectionManagerRefId="Project.ConnectionManagers[cnx_adonet_iaxis]" description="Managed connection manager" name="IDbConnection"/>
+              </connections>
+              <outputs>
+                <output refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output]" name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CARGA]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CARGA]" length="6" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CARGA]" name="PERIODO_CARGA" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[CONCEPTO]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CONCEPTO]" length="50" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[CONCEPTO]" name="CONCEPTO" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE_ANALISIS]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CONTABLE_ANALISIS]" length="6" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE_ANALISIS]" name="PERIODO_CONTABLE_ANALISIS" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CONTABLE]" length="6" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CONTABLE]" name="PERIODO_CONTABLE" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[COD_REASEGURADOR]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[COD_REASEGURADOR]" length="20" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[COD_REASEGURADOR]" name="COD_REASEGURADOR" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[REASEGURADOR]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[REASEGURADOR]" length="100" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[REASEGURADOR]" name="REASEGURADOR" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[RAMO_PROD]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[RAMO_PROD]" length="20" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[RAMO_PROD]" name="RAMO_PROD" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[CORREDOR]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CORREDOR]" length="20" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[CORREDOR]" name="CORREDOR" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[TIPO_CONTRATO]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[TIPO_CONTRATO]" length="2" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[TIPO_CONTRATO]" name="TIPO_CONTRATO" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[CONTRATO]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CONTRATO]" length="20" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[CONTRATO]" name="CONTRATO" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[VALOR]" length="36" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR]" name="VALOR" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR_PESOS]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[VALOR_PESOS]" length="36" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[VALOR_PESOS]" name="VALOR_PESOS" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[TRM_EMISION]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[TRM_EMISION]" length="36" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].Columns[TRM_EMISION]" name="TRM_EMISION" truncationRowDisposition="FailComponent"/>
+                    </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CARGA]" dataType="wstr" length="6" name="PERIODO_CARGA"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CONCEPTO]" dataType="wstr" length="50" name="CONCEPTO"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CONTABLE_ANALISIS]" dataType="wstr" length="6" name="PERIODO_CONTABLE_ANALISIS"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CONTABLE]" dataType="wstr" length="6" name="PERIODO_CONTABLE"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[COD_REASEGURADOR]" dataType="wstr" length="20" name="COD_REASEGURADOR"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[REASEGURADOR]" dataType="wstr" length="100" name="REASEGURADOR"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[RAMO_PROD]" dataType="wstr" length="20" name="RAMO_PROD"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CORREDOR]" dataType="wstr" length="20" name="CORREDOR"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[TIPO_CONTRATO]" dataType="wstr" length="2" name="TIPO_CONTRATO"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[CONTRATO]" dataType="wstr" length="20" name="CONTRATO"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[VALOR]" dataType="wstr" length="36" name="VALOR"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[VALOR_PESOS]" dataType="wstr" length="36" name="VALOR_PESOS"/>
+                    <externalMetadataColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[TRM_EMISION]" dataType="wstr" length="36" name="TRM_EMISION"/>
+                    </externalMetadataColumns>
+                </output>
+                <output refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output]" isErrorOut="true" name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CARGA]" dataType="wstr" length="6" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CARGA]" name="PERIODO_CARGA"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[CONCEPTO]" dataType="wstr" length="50" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[CONCEPTO]" name="CONCEPTO"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CONTABLE_ANALISIS]" dataType="wstr" length="6" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CONTABLE_ANALISIS]" name="PERIODO_CONTABLE_ANALISIS"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CONTABLE]" dataType="wstr" length="6" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CONTABLE]" name="PERIODO_CONTABLE"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[COD_REASEGURADOR]" dataType="wstr" length="20" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[COD_REASEGURADOR]" name="COD_REASEGURADOR"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[REASEGURADOR]" dataType="wstr" length="100" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[REASEGURADOR]" name="REASEGURADOR"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[RAMO_PROD]" dataType="wstr" length="20" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[RAMO_PROD]" name="RAMO_PROD"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[CORREDOR]" dataType="wstr" length="20" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[CORREDOR]" name="CORREDOR"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[TIPO_CONTRATO]" dataType="wstr" length="2" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[TIPO_CONTRATO]" name="TIPO_CONTRATO"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[CONTRATO]" dataType="wstr" length="20" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[CONTRATO]" name="CONTRATO"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[VALOR]" dataType="wstr" length="36" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[VALOR]" name="VALOR"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[VALOR_PESOS]" dataType="wstr" length="36" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[VALOR_PESOS]" name="VALOR_PESOS"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[TRM_EMISION]" dataType="wstr" length="36" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[TRM_EMISION]" name="TRM_EMISION"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+                    <outputColumn refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+                  </outputColumns>
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Contar filas extraidas" componentClassID="Microsoft.RowCount" contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Counts rows as they pass through a data flow." name="Contar filas extraidas">
+              <properties>
+                <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::FilasRevaluoNPPGTecnico</property>
+              </properties>
+              <inputs>
+                <input refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns/>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Contar filas extraidas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\15_1D Extraer NP PG Tecnico de IAXIS.Paths[ADO NET Source Output]" endId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]" name="ADO NET Source Output" startId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS.Outputs[ADO NET Source Output]"/>
+            <path refId="Package\15_1D Extraer NP PG Tecnico de IAXIS.Paths[Row Count Output 1]" endId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga.Inputs[Flat File Destination Input]" name="Row Count Output 1" startId="Package\15_1D Extraer NP PG Tecnico de IAXIS\Contar filas extraidas.Outputs[Row Count Output 1]"/>
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1D1 Cargar STG NP PG Tecnico" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:DTSID="{8F26403F-E9C1-4CEC-8724-AAEA94CA80BA}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="15_1D1 Cargar STG NP PG Tecnico" DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="C:\Program Files\Python312\python.exe" Arguments="-X utf8 &quot;D:\Archivos\Procesador\script_carga.py&quot; &quot;D:\Archivos\files\stg_liberty.middleware.revaluo_reaseguro_np_pg_tecnico.csv&quot; &quot;stg_liberty&quot; &quot;sp IPA_PRO_DWH_REVALUO_REASEGURO_DIA&quot;" WorkingDirectory="D:\Archivos\Procesador"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1D2 Validar STG NP PG Tecnico" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{76A5C48D-BF52-46B4-8B34-3368CDFBCA46}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_1D2 Validar STG NP PG Tecnico" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True" DTS:DelayValidation="True">
+      <DTS:Variables/>
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"SELECT 1 / (CASE WHEN COUNT(*) = " + (DT_WSTR,12)@[User::FilasRevaluoNPPGTecnico] + " AND COUNT(*) = COUNT(CASE WHEN periodo_carga = " + (DT_WSTR,6)@[User::PeriodoContable] + " AND periodo_contable_analisis = " + (DT_WSTR,6)@[User::PeriodoContable] + " THEN 1 END) THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.revaluo_reaseguro_np_pg_tecnico"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="SELECT 1 / (CASE WHEN COUNT(*) = 0 AND COUNT(*) = COUNT(CASE WHEN periodo_carga = 0 AND periodo_contable_analisis = 0 THEN 1 END) THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.revaluo_reaseguro_np_pg_tecnico"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1E Limpiar STG NP PG Contable" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{D188CC2E-DBC5-43BE-8045-60F9E8FBA615}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_1E Limpiar STG NP PG Contable" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="1" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="TRUNCATE TABLE middleware.revaluo_reaseguro_np_pg_contable;"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1F Extraer NP PG Contable de IAXIS" DTS:CreationName="Microsoft.Pipeline" DTS:DelayValidation="True" DTS:Description="Data Flow Task" DTS:DTSID="{BFBE7FD9-C993-48C4-9516-54A79A2C4C53}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="15_1F Extraer NP PG Contable de IAXIS" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:PropertyExpression DTS:Name="[Consulta NP PG Contable de IAXIS].[SqlCommand]">@[User::SqlNP_PG_Contable_Final]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga" componentClassID="Microsoft.FlatFileDestination" contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1" description="Flat File Destination" localeId="1033" name="Archivo de carga" version="1">
+              <properties>
+                <property dataType="System.Boolean" description="Specifies whether the data will overwrite or append to the destination file." name="Overwrite">true</property>
+                <property dataType="System.Null" description="Specifies the text to write to the destination file before any data is written." expressionType="Notify" name="Header"/>
+                <property dataType="System.Boolean" description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not." name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Connections[FlatFileConnection]" connectionManagerID="Package.ConnectionManagers[CM_revaluo_reaseguro_np_pg_contable]" connectionManagerRefId="Package.ConnectionManagers[CM_revaluo_reaseguro_np_pg_contable]" name="FlatFileConnection"/>
+              </connections>
+              <inputs>
+                <input refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input]" hasSideEffects="true" name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[PERIODO_CARGA]" cachedDataType="wstr" cachedLength="6" cachedName="PERIODO_CARGA" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CARGA]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CARGA]"/>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[MDRC]" cachedDataType="wstr" cachedLength="20" cachedName="MDRC" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDRC]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDRC]"/>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[MDSUL]" cachedDataType="wstr" cachedLength="20" cachedName="MDSUL" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDSUL]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDSUL]"/>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[MDSUC]" cachedDataType="wstr" cachedLength="20" cachedName="MDSUC" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDSUC]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDSUC]"/>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[MDCO]" cachedDataType="wstr" cachedLength="20" cachedName="MDCO" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDCO]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDCO]"/>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[MDOBJ]" cachedDataType="wstr" cachedLength="10" cachedName="MDOBJ" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDOBJ]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDOBJ]"/>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[MDSCT]" cachedDataType="wstr" cachedLength="10" cachedName="MDSCT" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDSCT]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDSCT]"/>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[MDTCO]" cachedDataType="wstr" cachedLength="20" cachedName="MDTCO" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDTCO]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDTCO]"/>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[MDPEK]" cachedDataType="wstr" cachedLength="6" cachedName="MDPEK" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDPEK]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDPEK]"/>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[MDAAG]" cachedDataType="wstr" cachedLength="20" cachedName="MDAAG" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDAAG]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDAAG]"/>
+                    <inputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].Columns[LLAVE]" cachedDataType="wstr" cachedLength="20" cachedName="LLAVE" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[LLAVE]" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[LLAVE]"/>
+                    </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[PERIODO_CARGA]" dataType="wstr" length="6" name="PERIODO_CARGA"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDRC]" dataType="wstr" length="20" name="MDRC"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDSUL]" dataType="wstr" length="20" name="MDSUL"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDSUC]" dataType="wstr" length="20" name="MDSUC"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDCO]" dataType="wstr" length="20" name="MDCO"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDOBJ]" dataType="wstr" length="10" name="MDOBJ"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDSCT]" dataType="wstr" length="10" name="MDSCT"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDTCO]" dataType="wstr" length="20" name="MDTCO"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDPEK]" dataType="wstr" length="6" name="MDPEK"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[MDAAG]" dataType="wstr" length="20" name="MDAAG"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input].ExternalColumns[LLAVE]" dataType="wstr" length="20" name="LLAVE"/>
+                    </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS" componentClassID="Microsoft.ManagedComponentHost" contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server." name="Consulta NP PG Contable de IAXIS" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.String" description="Specifies the SQL statement used by the component to extract data." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST('202611' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA,
+    CAST(TO_CHAR(q.mdrc) AS VARCHAR2(20 BYTE)) AS MDRC,
+    CAST(TO_CHAR(q.mdsul) AS VARCHAR2(20 BYTE)) AS MDSUL,
+    CAST(TO_CHAR(q.mdsuc) AS VARCHAR2(20 BYTE)) AS MDSUC,
+    CAST(TO_CHAR(q.mdco) AS VARCHAR2(20 BYTE)) AS MDCO,
+    CAST(q.mdobj AS VARCHAR2(10 BYTE)) AS MDOBJ,
+    CAST(q.mdsct AS VARCHAR2(10 BYTE)) AS MDSCT,
+    CAST(TO_CHAR(q.mdtco) AS VARCHAR2(20 BYTE)) AS MDTCO,
+    CAST(q.mdpek AS VARCHAR2(6 BYTE)) AS MDPEK,
+    CAST(TO_CHAR(ROUND(q.mdaag, 0), 'FM999999999999999990', 'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(20 BYTE)) AS MDAAG,
+    CAST(TO_CHAR(q.llave) AS VARCHAR2(20 BYTE)) AS LLAVE
+FROM (
+select a.ramo_contable as mdrc
+    , a.sucursal as mdsul
+    , a.sucursal as mdsuc
+    , a.compania as mdco
+    , '235000' as mdobj
+    , '0101' as mdsct
+    , a.ctramo as mdtco
+    , b.mdpek
+    , sum(iapunte) as mdaag
+    , case 
+        when b.ctipo = 'P' and a.ctramo = 1 then 8
+        when b.ctipo = 'I' and a.ctramo = 1 then 9
+        when b.ctipo = 'P' and a.ctramo = 5 then 10
+        when b.ctipo = 'I' and a.ctramo = 5 then 11
+        else 99
+      end as llave
+  from axis.detalle_contable_realiq a
+  inner join (
+    select distinct a.nnumliq, a.scontra, a.sproduc, a.ccompani, b.ctipo, to_char(a.fliquid, 'yyyymm') as mdpek
+    from axis.movctatecnica a
+    inner join axis.liquidaciones_rea b
+      on a.nnumliq = b.nnumliq
+    where a.cestado = 0
+    and a.cconcep = 10
+    and b.ctipo in ('P', 'I')
+    and to_char(a.fliquid, 'yyyymm') = '202611'
+  ) b
+    on a.nnumliq = b.nnumliq
+    and a.scontra = b.scontra
+    and a.ccompani = b.ccompani
+  group by a.compania
+    , a.ramo_contable
+    , a.sucursal
+    , a.ctramo
+    , b.mdpek
+    , case 
+        when b.ctipo = 'P' and a.ctramo = 1 then 8
+        when b.ctipo = 'I' and a.ctramo = 1 then 9
+        when b.ctipo = 'P' and a.ctramo = 5 then 10
+        when b.ctipo = 'I' and a.ctramo = 5 then 11
+        else 99
+      end
+) q</property>
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                <property dataType="System.Boolean" description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns." name="AllowImplicitStringConversion">true</property>
+                <property dataType="System.String" description="The Source database table name." expressionType="Notify" name="TableOrViewName" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"/>
+                <property dataType="System.Int32" description="Specify the mode to retrieve external column information" name="AccessMode" typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property dataType="System.String" name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Connections[IDbConnection]" connectionManagerID="{6A6A8063-3313-40A9-83C9-8AD15E2AFA18}:external" connectionManagerRefId="Project.ConnectionManagers[cnx_adonet_iaxis]" description="Managed connection manager" name="IDbConnection"/>
+              </connections>
+              <outputs>
+                <output refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output]" name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CARGA]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CARGA]" length="6" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[PERIODO_CARGA]" name="PERIODO_CARGA" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDRC]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDRC]" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDRC]" name="MDRC" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDSUL]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDSUL]" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDSUL]" name="MDSUL" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDSUC]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDSUC]" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDSUC]" name="MDSUC" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDCO]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDCO]" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDCO]" name="MDCO" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDOBJ]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDOBJ]" length="10" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDOBJ]" name="MDOBJ" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDSCT]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDSCT]" length="10" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDSCT]" name="MDSCT" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDTCO]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDTCO]" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDTCO]" name="MDTCO" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDPEK]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDPEK]" length="6" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDPEK]" name="MDPEK" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDAAG]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDAAG]" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[MDAAG]" name="MDAAG" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[LLAVE]" dataType="wstr" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[LLAVE]" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].Columns[LLAVE]" name="LLAVE" truncationRowDisposition="FailComponent"/>
+                    </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[PERIODO_CARGA]" dataType="wstr" length="6" name="PERIODO_CARGA"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDRC]" dataType="wstr" length="20" name="MDRC"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDSUL]" dataType="wstr" length="20" name="MDSUL"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDSUC]" dataType="wstr" length="20" name="MDSUC"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDCO]" dataType="wstr" length="20" name="MDCO"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDOBJ]" dataType="wstr" length="10" name="MDOBJ"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDSCT]" dataType="wstr" length="10" name="MDSCT"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDTCO]" dataType="wstr" length="20" name="MDTCO"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDPEK]" dataType="wstr" length="6" name="MDPEK"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[MDAAG]" dataType="wstr" length="20" name="MDAAG"/>
+                    <externalMetadataColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output].ExternalColumns[LLAVE]" dataType="wstr" length="20" name="LLAVE"/>
+                    </externalMetadataColumns>
+                </output>
+                <output refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output]" isErrorOut="true" name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CARGA]" dataType="wstr" length="6" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[PERIODO_CARGA]" name="PERIODO_CARGA"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDRC]" dataType="wstr" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDRC]" name="MDRC"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDSUL]" dataType="wstr" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDSUL]" name="MDSUL"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDSUC]" dataType="wstr" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDSUC]" name="MDSUC"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDCO]" dataType="wstr" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDCO]" name="MDCO"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDOBJ]" dataType="wstr" length="10" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDOBJ]" name="MDOBJ"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDSCT]" dataType="wstr" length="10" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDSCT]" name="MDSCT"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDTCO]" dataType="wstr" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDTCO]" name="MDTCO"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDPEK]" dataType="wstr" length="6" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDPEK]" name="MDPEK"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDAAG]" dataType="wstr" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[MDAAG]" name="MDAAG"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[LLAVE]" dataType="wstr" length="20" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[LLAVE]" name="LLAVE"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+                    <outputColumn refId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+                  </outputColumns>
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\15_1F Extraer NP PG Contable de IAXIS\Contar filas extraidas" componentClassID="Microsoft.RowCount" contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Counts rows as they pass through a data flow." name="Contar filas extraidas">
+              <properties>
+                <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::FilasRevaluoNPPGContable</property>
+              </properties>
+              <inputs>
+                <input refId="Package\15_1F Extraer NP PG Contable de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns/>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\15_1F Extraer NP PG Contable de IAXIS\Contar filas extraidas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\15_1F Extraer NP PG Contable de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\15_1F Extraer NP PG Contable de IAXIS.Paths[ADO NET Source Output]" endId="Package\15_1F Extraer NP PG Contable de IAXIS\Contar filas extraidas.Inputs[Row Count Input 1]" name="ADO NET Source Output" startId="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS.Outputs[ADO NET Source Output]"/>
+            <path refId="Package\15_1F Extraer NP PG Contable de IAXIS.Paths[Row Count Output 1]" endId="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga.Inputs[Flat File Destination Input]" name="Row Count Output 1" startId="Package\15_1F Extraer NP PG Contable de IAXIS\Contar filas extraidas.Outputs[Row Count Output 1]"/>
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1F1 Cargar STG NP PG Contable" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:DTSID="{DF47452B-1F71-44C4-8FE0-72E2D4C7E0AE}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="15_1F1 Cargar STG NP PG Contable" DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="C:\Program Files\Python312\python.exe" Arguments="-X utf8 &quot;D:\Archivos\Procesador\script_carga.py&quot; &quot;D:\Archivos\files\stg_liberty.middleware.revaluo_reaseguro_np_pg_contable.csv&quot; &quot;stg_liberty&quot; &quot;sp IPA_PRO_DWH_REVALUO_REASEGURO_DIA&quot;" WorkingDirectory="D:\Archivos\Procesador"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1F2 Validar STG NP PG Contable" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{26376E6C-FDD5-4F8E-B39A-D5EFAE35FF79}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_1F2 Validar STG NP PG Contable" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True" DTS:DelayValidation="True">
+      <DTS:Variables/>
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"SELECT 1 / (CASE WHEN COUNT(*) = " + (DT_WSTR,12)@[User::FilasRevaluoNPPGContable] + " AND COUNT(*) = COUNT(CASE WHEN periodo_carga = " + (DT_WSTR,6)@[User::PeriodoContable] + " AND mdpek = " + (DT_WSTR,6)@[User::PeriodoContable] + " THEN 1 END) THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.revaluo_reaseguro_np_pg_contable"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="SELECT 1 / (CASE WHEN COUNT(*) = 0 AND COUNT(*) = COUNT(CASE WHEN periodo_carga = 0 AND mdpek = 0 THEN 1 END) THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.revaluo_reaseguro_np_pg_contable"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_2 Publica archivo tecnico" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:Disabled="True" DTS:DTSID="{E03C52E8-33D4-4EFD-A9BE-FC39184FCF04}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="15_2 Publica archivo tecnico" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe" Arguments="&quot;G:\Archivos\_Python\financiero\Revaluo_Reaseguros_Tecnico.py&quot;" WorkingDirectory="G:\Archivos\_Python\financiero\"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_3 Publica archivo contable" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:Disabled="True" DTS:DTSID="{52376195-7f46-43ba-8790-e342d9834918}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="15_3 Publica archivo contable" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecuteProcessData Executable="G:\MAC\WPy64-3850\python-3.8.5.amd64\python.exe" Arguments="&quot;G:\Archivos\_Python\financiero\Revaluo_Reaseguros_Contable.py&quot;" WorkingDirectory="G:\Archivos\_Python\financiero\"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_4 Envia correo archivos" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:Disabled="True" DTS:DTSID="{AF202093-AEE3-4280-847E-4A7AFD172132}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_4 Envia correo archivos" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{256332C2-FCE1-4091-9818-B793EF7ADC6C}" SQLTask:SqlStatementSource="declare @email varchar(600) = (select parametro_texto from liberty.ifrs17.parametros where parametro = 'EMAIL Revaluo Reaseguros' )&#10;declare @v_subject varchar(200) = 'REVALUO Reaseguros: Archivo de Validación ' + convert(varchar, (select year(dateadd(dd, -10, getdate())) * 100 + month(dateadd(dd, -10, getdate()))))&#10;&#10;exec msdb.dbo.sp_send_dbmail&#10;&#9;@profile_name = 'Liberty'&#10;&#9;,@recipients = @email&#10;&#9;,@subject = @v_subject&#10;&#9;,@body_format = 'HTML' &#10;&#9;,@body = 'Hola&lt;p&gt;&lt;p&gt;Se publican en la &lt;a href=&quot;https://hdiseguroscom.sharepoint.com/:f:/r/teams/SiniestrosBPMSIRDWHySoporteiaxis-DWH/Shared%20Documents/DWH/_Compartida/Financiero/Revaluo/Reaseguros?csf=1&amp;web=1&amp;e=IOqznJ&quot;&gt;carpeta&lt;/a&gt; los archivos de soporte tecnico para el revaluo del mes.&lt;p&gt;Saludos'&#10;&#10;go&#10;&#10;declare @v_subject varchar(200) = 'REVALUO CONTABLE Reaseguros: Archivo de Validación ' + convert(varchar, (select year(dateadd(dd, -10, getdate())) * 100 + month(dateadd(dd, -10, getdate()))))&#10;declare @email varchar(600) = (select parametro_texto from liberty.ifrs17.parametros where parametro = 'EMAIL Revaluo CONTABLE' )&#10;&#10;exec msdb.dbo.sp_send_dbmail&#10;&#9;@profile_name = 'Liberty'&#10;&#9;,@recipients = @email&#10;&#9;,@subject = @v_subject&#10;&#9;,@body_format = 'HTML' &#10;&#9;,@body = 'Hola&lt;p&gt;&lt;p&gt;Se publican en la &lt;a href=&quot;https://hdiseguroscom.sharepoint.com/:f:/r/teams/SiniestrosBPMSIRDWHySoporteiaxis-DWH/Shared%20Documents/DWH/_Compartida/Financiero/Revaluo/Validacion%20Contable?csf=1&amp;web=1&amp;e=cpHEVU&quot;&gt;carpeta&lt;/a&gt; los archivos de soporte contable para el revaluo del mes.&lt;p&gt;Saludos'&#10;&#10;"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_5 Genera IPA" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:Disabled="True" DTS:DTSID="{895E7F1D-1296-4D94-919D-FBA294D5FEFD}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="15_5 Genera IPA" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>IPA - 15 Revaluo Reaseguros 2 Genera IPA.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{6671FD00-EB88-4B4D-B6F6-E4FBA0DF3CAF}" DTS:From="Package\15_1 Calculo de revaluo de Reaseguros" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\15_2 Publica archivo tecnico"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 1]" DTS:CreationName="" DTS:DTSID="{9D76BC38-81F9-4501-9B4A-D45E78678393}" DTS:From="Package\15_4 Envia correo archivos" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 1" DTS:To="Package\15_5 Genera IPA"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 2]" DTS:CreationName="" DTS:DTSID="{2E2ED3AF-AB6D-4C4C-91E4-950AB021AFB1}" DTS:From="Package\15_2 Publica archivo tecnico" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 2" DTS:To="Package\15_3 Publica archivo contable"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 3]" DTS:CreationName="" DTS:DTSID="{FD22E4DF-8CEB-4213-93C9-954825ABD0D4}" DTS:From="Package\15_3 Publica archivo contable" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 3" DTS:To="Package\15_4 Envia correo archivos"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 4]" DTS:CreationName="" DTS:DTSID="{995FD2FC-9012-48A8-A0B3-B3A497D98571}" DTS:From="Package\15_0 Extrae Data Tecnica" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 4" DTS:To="Package\15_0A Obtener periodo contable"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 5]" DTS:CreationName="" DTS:DTSID="{6D17BA2E-07FD-4A3C-BBCF-F4462EC2A1EE}" DTS:From="Package\15_0A Obtener periodo contable" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 5" DTS:To="Package\15_1A Limpiar STG Revaluo XL"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 6]" DTS:CreationName="" DTS:DTSID="{35525BA9-6842-4081-B7E8-2DF6F08E6300}" DTS:From="Package\15_1A Limpiar STG Revaluo XL" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 6" DTS:To="Package\15_1B Extraer Pagos XL de IAXIS"/>
+  <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 7]" DTS:CreationName="" DTS:DTSID="{F4352AB9-BA0C-4A41-8DA3-D7337159D3CC}" DTS:From="Package\15_1B2 Validar STG Revaluo XL" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 7" DTS:To="Package\15_1C Limpiar STG NP PG Tecnico"/>
+  <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 8]" DTS:CreationName="" DTS:DTSID="{390F6BC4-2D82-4152-A667-FB00F09D3823}" DTS:From="Package\15_1C Limpiar STG NP PG Tecnico" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 8" DTS:To="Package\15_1D Extraer NP PG Tecnico de IAXIS"/>
+  <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 9]" DTS:CreationName="" DTS:DTSID="{86451077-DF63-4AB7-B653-5BCA3D3F7FDF}" DTS:From="Package\15_1D2 Validar STG NP PG Tecnico" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 9" DTS:To="Package\15_1E Limpiar STG NP PG Contable"/>
+  <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 10]" DTS:CreationName="" DTS:DTSID="{FDBF8595-AA34-4AF7-BBBC-5CFEA35DBB13}" DTS:From="Package\15_1E Limpiar STG NP PG Contable" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 10" DTS:To="Package\15_1F Extraer NP PG Contable de IAXIS"/>
+  <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 11]" DTS:CreationName="" DTS:DTSID="{63ED371C-0DE4-4539-B1FF-4C7D89E77E00}" DTS:From="Package\15_1B Extraer Pagos XL de IAXIS" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 11" DTS:To="Package\15_1B1 Cargar STG Revaluo XL" DTS:Value="0" DTS:EvalOp="3" DTS:Expression="@[User::FilasRevaluoXL] &gt; 0"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 12]" DTS:CreationName="" DTS:DTSID="{355C31B1-DCE2-4A37-B60C-91303529EC8E}" DTS:From="Package\15_1B Extraer Pagos XL de IAXIS" DTS:LogicalAnd="False" DTS:ObjectName="Constraint 12" DTS:To="Package\15_1B2 Validar STG Revaluo XL" DTS:Value="0" DTS:EvalOp="3" DTS:Expression="@[User::FilasRevaluoXL] == 0"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 13]" DTS:CreationName="" DTS:DTSID="{D00C7D54-B8E5-40EE-BFE5-7C83E7455EE3}" DTS:From="Package\15_1B1 Cargar STG Revaluo XL" DTS:LogicalAnd="False" DTS:ObjectName="Constraint 13" DTS:To="Package\15_1B2 Validar STG Revaluo XL" DTS:Value="0"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 14]" DTS:CreationName="" DTS:DTSID="{B8C7E238-47F2-47C2-89C2-2E471A9A1B3E}" DTS:From="Package\15_1D Extraer NP PG Tecnico de IAXIS" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 14" DTS:To="Package\15_1D1 Cargar STG NP PG Tecnico" DTS:Value="0" DTS:EvalOp="3" DTS:Expression="@[User::FilasRevaluoNPPGTecnico] &gt; 0"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 15]" DTS:CreationName="" DTS:DTSID="{EFE61BBD-AA3F-4A4C-8AC9-1789B595C0B0}" DTS:From="Package\15_1D Extraer NP PG Tecnico de IAXIS" DTS:LogicalAnd="False" DTS:ObjectName="Constraint 15" DTS:To="Package\15_1D2 Validar STG NP PG Tecnico" DTS:Value="0" DTS:EvalOp="3" DTS:Expression="@[User::FilasRevaluoNPPGTecnico] == 0"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 16]" DTS:CreationName="" DTS:DTSID="{BD3ABDFA-417F-4380-B9D1-705ECB7FB70E}" DTS:From="Package\15_1D1 Cargar STG NP PG Tecnico" DTS:LogicalAnd="False" DTS:ObjectName="Constraint 16" DTS:To="Package\15_1D2 Validar STG NP PG Tecnico" DTS:Value="0"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 17]" DTS:CreationName="" DTS:DTSID="{5EB8F507-CFB5-4DE8-AD39-837DE29282E9}" DTS:From="Package\15_1F Extraer NP PG Contable de IAXIS" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 17" DTS:To="Package\15_1F1 Cargar STG NP PG Contable" DTS:Value="0" DTS:EvalOp="3" DTS:Expression="@[User::FilasRevaluoNPPGContable] &gt; 0"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 18]" DTS:CreationName="" DTS:DTSID="{D61C246D-8170-484D-B97E-C8452EDA914D}" DTS:From="Package\15_1F Extraer NP PG Contable de IAXIS" DTS:LogicalAnd="False" DTS:ObjectName="Constraint 18" DTS:To="Package\15_1F2 Validar STG NP PG Contable" DTS:Value="0" DTS:EvalOp="3" DTS:Expression="@[User::FilasRevaluoNPPGContable] == 0"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 19]" DTS:CreationName="" DTS:DTSID="{9F73B010-9D09-40DC-AEE7-BAC3F14EF733}" DTS:From="Package\15_1F1 Cargar STG NP PG Contable" DTS:LogicalAnd="False" DTS:ObjectName="Constraint 19" DTS:To="Package\15_1F2 Validar STG NP PG Contable" DTS:Value="0"/>
+    </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<Objects Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" Capacity="64">
+        <NodeLayout Size="206,42" Id="Package\15_0 Extrae Data Tecnica" TopLeft="458.12498533167,24.8421075126146"/>
+        <NodeLayout Size="274.666666666667,42" Id="Package\15_1 Calculo de revaluo de Reaseguros" TopLeft="89.2499992735684,141.578947405983"/>
+        <NodeLayout Size="218.666666666667,42" Id="Package\15_2 Publica archivo tecnico" TopLeft="117.125000307336,228.473684293164"/>
+        <NodeLayout Size="226,42" Id="Package\15_3 Publica archivo contable" TopLeft="115.124999897555,314.26315490691"/>
+        <NodeLayout Size="212,42" Id="Package\15_4 Envia correo archivos" TopLeft="126.374999934807,397.157896565599"/>
+        <NodeLayout Size="164,42" Id="Package\15_5 Genera IPA" TopLeft="155.374999934807,469.157896565599"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint]" TopLeft="226.520833123786,183.578947405983">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,44.8947368871808" Start="0,0" End="0,37.3947368871808">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,37.3947368871808"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 1]" TopLeft="234.874999934807,439.157896565599">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,30" Start="0,0" End="0,22.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,22.5"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 2]" TopLeft="227.291666769112,270.473684293164">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,43.7894706137462" Start="0,0" End="0,36.2894706137462">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,36.2894706137462"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 3]" TopLeft="230.249999916181,356.26315490691">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,40.894741658689" Start="0,0" End="0,33.394741658689">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,33.394741658689"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout Size="233.333333333334,42.6666666666667" Id="Package\15_0A Obtener periodo contable" TopLeft="440.624980302528,102.105262256395"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 4]" TopLeft="559.208316150432,66.8421075126146">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,35.2631547437806" Start="0,0" End="0,27.7631547437806">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,27.7631547437806"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout Size="230.666666666667,42.6666666666667" Id="Package\15_1A Limpiar STG Revaluo XL" TopLeft="443.74998016283,181.315787482873"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 5]" TopLeft="558.187480232679,144.771928923062">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,36.5438585598108" Start="0,0" End="0,29.0438585598108">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,29.0438585598108"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout Size="241.333333333334,42.6666666666667" Id="Package\15_1B Extraer Pagos XL de IAXIS" TopLeft="435.624980,267"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 6]" TopLeft="557.687480344438,223.982454149539">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,43.0175431384495" Start="0,0" End="0,35.5175431384495">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,35.5175431384495"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <NodeLayout Size="270,42.6666666666667" Id="Package\15_1C Limpiar STG NP PG Tecnico" TopLeft="421.291647,522"/>
+        <NodeLayout Size="300,42.6666666666667" Id="Package\15_1D Extraer NP PG Tecnico de IAXIS" TopLeft="406.291647,607"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 7]" TopLeft="556.291647,479.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,42.333333" Start="0,0" End="0.000000,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 8]" TopLeft="556.291647,564.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,42.333333" Start="0,0" End="0.000000,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <NodeLayout Size="270,42.6666666666667" Id="Package\15_1E Limpiar STG NP PG Contable" TopLeft="421.291647,862"/>
+        <NodeLayout Size="300,42.6666666666667" Id="Package\15_1F Extraer NP PG Contable de IAXIS" TopLeft="406.291647,947"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 9]" TopLeft="556.291647,819.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,42.333333" Start="0,0" End="0.000000,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 10]" TopLeft="556.291647,904.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,42.333333" Start="0,0" End="0.000000,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <NodeLayout Size="280,42.6666666666667" Id="Package\15_1B1 Cargar STG Revaluo XL" TopLeft="767.000000,352"/>
+        <NodeLayout Size="290,42.6666666666667" Id="Package\15_1B2 Validar STG Revaluo XL" TopLeft="411.291647,437"/>
+        <NodeLayout Size="280,42.6666666666667" Id="Package\15_1D1 Cargar STG NP PG Tecnico" TopLeft="767.000000,692"/>
+        <NodeLayout Size="290,42.6666666666667" Id="Package\15_1D2 Validar STG NP PG Tecnico" TopLeft="411.291647,777"/>
+        <NodeLayout Size="280,42.6666666666667" Id="Package\15_1F1 Cargar STG NP PG Contable" TopLeft="767.000000,1032"/>
+        <NodeLayout Size="290,42.6666666666667" Id="Package\15_1F2 Validar STG NP PG Contable" TopLeft="411.291647,1117"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 11]" TopLeft="556.291647,309.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="350.708353,42.333333" Start="0,0" End="350.708353,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,21.166667"/><mssgle:LineSegment End="350.708353,21.166667"/><mssgle:LineSegment End="350.708353,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 12]" TopLeft="556.291647,309.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,127.333333" Start="0,0" End="0.000000,119.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,119.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 13]" TopLeft="907.000000,394.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-350.708353,42.333333" Start="0,0" End="-350.708353,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,21.166667"/><mssgle:LineSegment End="-350.708353,21.166667"/><mssgle:LineSegment End="-350.708353,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 14]" TopLeft="556.291647,649.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="350.708353,42.333333" Start="0,0" End="350.708353,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,21.166667"/><mssgle:LineSegment End="350.708353,21.166667"/><mssgle:LineSegment End="350.708353,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 15]" TopLeft="556.291647,649.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,127.333333" Start="0,0" End="0.000000,119.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,119.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 16]" TopLeft="907.000000,734.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-350.708353,42.333333" Start="0,0" End="-350.708353,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,21.166667"/><mssgle:LineSegment End="-350.708353,21.166667"/><mssgle:LineSegment End="-350.708353,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 17]" TopLeft="556.291647,989.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="350.708353,42.333333" Start="0,0" End="350.708353,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,21.166667"/><mssgle:LineSegment End="350.708353,21.166667"/><mssgle:LineSegment End="350.708353,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 18]" TopLeft="556.291647,989.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,127.333333" Start="0,0" End="0.000000,119.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,119.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 19]" TopLeft="907.000000,1074.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-350.708353,42.333333" Start="0,0" End="-350.708353,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,21.166667"/><mssgle:LineSegment End="-350.708353,21.166667"/><mssgle:LineSegment End="-350.708353,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost design-time-name="Package\15_1B Extraer Pagos XL de IAXIS">
+    <LayoutInfo>
+      <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" Capacity="8">
+        <NodeLayout Size="180,42.6666666666667" Id="Package\15_1B Extraer Pagos XL de IAXIS\Contar filas extraidas" TopLeft="37.5,108.166666666667"/>
+        <NodeLayout Size="244,42.6666666666667" Id="Package\15_1B Extraer Pagos XL de IAXIS\Consulta Pagos XL de IAXIS" TopLeft="5.50000000000001,5.50000000000004"/>
+        <NodeLayout Size="160,42.6666666666667" Id="Package\15_1B Extraer Pagos XL de IAXIS\Archivo de carga" TopLeft="47.5,210.833333333334"/>
+        <EdgeLayout Id="Package\15_1B Extraer Pagos XL de IAXIS.Paths[Row Count Output 1]" TopLeft="127.5,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,60.0000000000001" Start="0,0" End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,52.5000000000001"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package\15_1B Extraer Pagos XL de IAXIS.Paths[ADO NET Source Output]" TopLeft="127.5,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,60.0000000000001" Start="0,0" End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,52.5000000000001"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+<TaskHost design-time-name="Package\15_1D Extraer NP PG Tecnico de IAXIS">
+    <LayoutInfo>
+      <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" Capacity="8">
+        <NodeLayout Size="180,42.6666666666667" Id="Package\15_1D Extraer NP PG Tecnico de IAXIS\Contar filas extraidas" TopLeft="37.5,108.166666666667"/>
+        <NodeLayout Size="244,42.6666666666667" Id="Package\15_1D Extraer NP PG Tecnico de IAXIS\Consulta NP PG Tecnico de IAXIS" TopLeft="5.50000000000001,5.50000000000004"/>
+        <NodeLayout Size="160,42.6666666666667" Id="Package\15_1D Extraer NP PG Tecnico de IAXIS\Archivo de carga" TopLeft="47.5,210.833333333334"/>
+        <EdgeLayout Id="Package\15_1D Extraer NP PG Tecnico de IAXIS.Paths[Row Count Output 1]" TopLeft="127.5,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,60.0000000000001" Start="0,0" End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,52.5000000000001"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package\15_1D Extraer NP PG Tecnico de IAXIS.Paths[ADO NET Source Output]" TopLeft="127.5,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,60.0000000000001" Start="0,0" End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,52.5000000000001"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+<TaskHost design-time-name="Package\15_1F Extraer NP PG Contable de IAXIS">
+    <LayoutInfo>
+      <GraphLayout xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" Capacity="8">
+        <NodeLayout Size="180,42.6666666666667" Id="Package\15_1F Extraer NP PG Contable de IAXIS\Contar filas extraidas" TopLeft="37.5,108.166666666667"/>
+        <NodeLayout Size="244,42.6666666666667" Id="Package\15_1F Extraer NP PG Contable de IAXIS\Consulta NP PG Contable de IAXIS" TopLeft="5.50000000000001,5.50000000000004"/>
+        <NodeLayout Size="160,42.6666666666667" Id="Package\15_1F Extraer NP PG Contable de IAXIS\Archivo de carga" TopLeft="47.5,210.833333333334"/>
+        <EdgeLayout Id="Package\15_1F Extraer NP PG Contable de IAXIS.Paths[Row Count Output 1]" TopLeft="127.5,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,60.0000000000001" Start="0,0" End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,52.5000000000001"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package\15_1F Extraer NP PG Contable de IAXIS.Paths[ADO NET Source Output]" TopLeft="127.5,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,60.0000000000001" Start="0,0" End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,52.5000000000001"/>
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
