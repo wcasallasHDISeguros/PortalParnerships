@@ -423,6 +423,13 @@ select a.ramo_contable as mdrc
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_0B Limpiar control extracciones" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{E17537D8-FD2C-4615-A162-34FAB0ACE1B8}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_0B Limpiar control extracciones" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True" DTS:DelayValidation="True">
+      <DTS:Variables/>
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"DELETE FROM stg_liberty.middleware.revaluo_reaseguro_control_extraccion WHERE periodo_carga = " + (DT_WSTR,6)@[User::PeriodoContable] + ";"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="DELETE FROM stg_liberty.middleware.revaluo_reaseguro_control_extraccion WHERE periodo_carga = 0;"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
     <DTS:Executable DTS:refId="Package\15_1 Calculo de revaluo de Reaseguros" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:Disabled="True" DTS:DTSID="{3E8D2BED-D224-4816-B7F3-D28B3A628225}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_1 Calculo de revaluo de Reaseguros" DTS:ThreadHint="0">
       <DTS:Variables/>
       <DTS:ObjectData>
@@ -1043,6 +1050,13 @@ select a.ramo_contable as mdrc
         <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="SELECT 1 / (CASE WHEN COUNT(*) = 0 AND COUNT(*) = COUNT(CASE WHEN periodo_carga = 0 AND mdpek = 0 THEN 1 END) THEN 1 ELSE 0 END) AS carga_ok FROM stg_liberty.middleware.revaluo_reaseguro_np_pg_contable"/>
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\15_1G Registrar control extracciones" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{CE849394-5088-4146-AC8B-ED30D108BC1C}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="15_1G Registrar control extracciones" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:FailPackageOnFailure="True" DTS:DelayValidation="True">
+      <DTS:Variables/>
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"INSERT INTO stg_liberty.middleware.revaluo_reaseguro_control_extraccion (periodo_carga, filas_xl, filas_np_pg_tecnico, filas_np_pg_contable, fecha_cargue) SELECT " + (DT_WSTR,6)@[User::PeriodoContable] + ", " + (DT_WSTR,12)@[User::FilasRevaluoXL] + ", " + (DT_WSTR,12)@[User::FilasRevaluoNPPGTecnico] + ", " + (DT_WSTR,12)@[User::FilasRevaluoNPPGContable] + ", (GETDATE()::TIMESTAMPTZ AT TIME ZONE 'America/Bogota');"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{1F310C24-E9A3-4282-A9BA-A7184B93D0EA}" SQLTask:SqlStatementSource="INSERT INTO stg_liberty.middleware.revaluo_reaseguro_control_extraccion (periodo_carga, filas_xl, filas_np_pg_tecnico, filas_np_pg_contable, fecha_cargue) SELECT 0, 0, 0, 0, (GETDATE()::TIMESTAMPTZ AT TIME ZONE 'America/Bogota');"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
     <DTS:Executable DTS:refId="Package\15_2 Publica archivo tecnico" DTS:CreationName="Microsoft.ExecuteProcess" DTS:Description="Execute Process Task" DTS:Disabled="True" DTS:DTSID="{E03C52E8-33D4-4EFD-A9BE-FC39184FCF04}" DTS:ExecutableType="Microsoft.ExecuteProcess" DTS:LocaleID="-1" DTS:ObjectName="15_2 Publica archivo tecnico" DTS:ThreadHint="0">
       <DTS:Variables/>
       <DTS:ObjectData>
@@ -1077,7 +1091,7 @@ select a.ramo_contable as mdrc
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 2]" DTS:CreationName="" DTS:DTSID="{2E2ED3AF-AB6D-4C4C-91E4-950AB021AFB1}" DTS:From="Package\15_2 Publica archivo tecnico" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 2" DTS:To="Package\15_3 Publica archivo contable"/>
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 3]" DTS:CreationName="" DTS:DTSID="{FD22E4DF-8CEB-4213-93C9-954825ABD0D4}" DTS:From="Package\15_3 Publica archivo contable" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 3" DTS:To="Package\15_4 Envia correo archivos"/>
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 4]" DTS:CreationName="" DTS:DTSID="{995FD2FC-9012-48A8-A0B3-B3A497D98571}" DTS:From="Package\15_0 Extrae Data Tecnica" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 4" DTS:To="Package\15_0A Obtener periodo contable"/>
-    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 5]" DTS:CreationName="" DTS:DTSID="{6D17BA2E-07FD-4A3C-BBCF-F4462EC2A1EE}" DTS:From="Package\15_0A Obtener periodo contable" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 5" DTS:To="Package\15_1A Limpiar STG Revaluo XL"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 5]" DTS:CreationName="" DTS:DTSID="{6D17BA2E-07FD-4A3C-BBCF-F4462EC2A1EE}" DTS:From="Package\15_0A Obtener periodo contable" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 5" DTS:To="Package\15_0B Limpiar control extracciones"/>
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 6]" DTS:CreationName="" DTS:DTSID="{35525BA9-6842-4081-B7E8-2DF6F08E6300}" DTS:From="Package\15_1A Limpiar STG Revaluo XL" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 6" DTS:To="Package\15_1B Extraer Pagos XL de IAXIS"/>
   <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 7]" DTS:CreationName="" DTS:DTSID="{F4352AB9-BA0C-4A41-8DA3-D7337159D3CC}" DTS:From="Package\15_1B2 Validar STG Revaluo XL" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 7" DTS:To="Package\15_1C Limpiar STG NP PG Tecnico"/>
   <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 8]" DTS:CreationName="" DTS:DTSID="{390F6BC4-2D82-4152-A667-FB00F09D3823}" DTS:From="Package\15_1C Limpiar STG NP PG Tecnico" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 8" DTS:To="Package\15_1D Extraer NP PG Tecnico de IAXIS"/>
@@ -1092,6 +1106,8 @@ select a.ramo_contable as mdrc
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 17]" DTS:CreationName="" DTS:DTSID="{5EB8F507-CFB5-4DE8-AD39-837DE29282E9}" DTS:From="Package\15_1F Extraer NP PG Contable de IAXIS" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 17" DTS:To="Package\15_1F1 Cargar STG NP PG Contable" DTS:Value="0" DTS:EvalOp="3" DTS:Expression="@[User::FilasRevaluoNPPGContable] &gt; 0"/>
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 18]" DTS:CreationName="" DTS:DTSID="{D61C246D-8170-484D-B97E-C8452EDA914D}" DTS:From="Package\15_1F Extraer NP PG Contable de IAXIS" DTS:LogicalAnd="False" DTS:ObjectName="Constraint 18" DTS:To="Package\15_1F2 Validar STG NP PG Contable" DTS:Value="0" DTS:EvalOp="3" DTS:Expression="@[User::FilasRevaluoNPPGContable] == 0"/>
     <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 19]" DTS:CreationName="" DTS:DTSID="{9F73B010-9D09-40DC-AEE7-BAC3F14EF733}" DTS:From="Package\15_1F1 Cargar STG NP PG Contable" DTS:LogicalAnd="False" DTS:ObjectName="Constraint 19" DTS:To="Package\15_1F2 Validar STG NP PG Contable" DTS:Value="0"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 20]" DTS:CreationName="" DTS:DTSID="{870C5402-0C6A-49C9-9642-6D78FE2A3D81}" DTS:From="Package\15_0B Limpiar control extracciones" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 20" DTS:To="Package\15_1A Limpiar STG Revaluo XL" DTS:Value="0"/>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 21]" DTS:CreationName="" DTS:DTSID="{891E192A-B133-494C-BCC2-9AE03982EB62}" DTS:From="Package\15_1F2 Validar STG NP PG Contable" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 21" DTS:To="Package\15_1G Registrar control extracciones" DTS:Value="0"/>
     </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <Objects Version="8">
@@ -1176,7 +1192,7 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout Size="230.666666666667,42.6666666666667" Id="Package\15_1A Limpiar STG Revaluo XL" TopLeft="443.74998016283,181.315787482873"/>
+        <NodeLayout Size="230.666666666667,42.6666666666667" Id="Package\15_1A Limpiar STG Revaluo XL" TopLeft="443.749980,266.315787"/>
         <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 5]" TopLeft="558.187480232679,144.771928923062">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,36.5438585598108" Start="0,0" End="0,29.0438585598108">
@@ -1191,8 +1207,8 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout Size="241.333333333334,42.6666666666667" Id="Package\15_1B Extraer Pagos XL de IAXIS" TopLeft="435.624980,267"/>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 6]" TopLeft="557.687480344438,223.982454149539">
+        <NodeLayout Size="241.333333333334,42.6666666666667" Id="Package\15_1B Extraer Pagos XL de IAXIS" TopLeft="435.624980,352.000000"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 6]" TopLeft="557.687480,308.982454">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,43.0175431384495" Start="0,0" End="0,35.5175431384495">
               <mssgle:Curve.Segments>
@@ -1206,9 +1222,9 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <NodeLayout Size="270,42.6666666666667" Id="Package\15_1C Limpiar STG NP PG Tecnico" TopLeft="421.291647,522"/>
-        <NodeLayout Size="300,42.6666666666667" Id="Package\15_1D Extraer NP PG Tecnico de IAXIS" TopLeft="406.291647,607"/>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 7]" TopLeft="556.291647,479.666667">
+      <NodeLayout Size="270,42.6666666666667" Id="Package\15_1C Limpiar STG NP PG Tecnico" TopLeft="421.291647,607.000000"/>
+        <NodeLayout Size="300,42.6666666666667" Id="Package\15_1D Extraer NP PG Tecnico de IAXIS" TopLeft="406.291647,692.000000"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 7]" TopLeft="556.291647,564.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,42.333333" Start="0,0" End="0.000000,34.833333">
               <mssgle:Curve.Segments>
@@ -1221,7 +1237,7 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 8]" TopLeft="556.291647,564.666667">
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 8]" TopLeft="556.291647,649.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,42.333333" Start="0,0" End="0.000000,34.833333">
               <mssgle:Curve.Segments>
@@ -1234,9 +1250,9 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <NodeLayout Size="270,42.6666666666667" Id="Package\15_1E Limpiar STG NP PG Contable" TopLeft="421.291647,862"/>
-        <NodeLayout Size="300,42.6666666666667" Id="Package\15_1F Extraer NP PG Contable de IAXIS" TopLeft="406.291647,947"/>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 9]" TopLeft="556.291647,819.666667">
+      <NodeLayout Size="270,42.6666666666667" Id="Package\15_1E Limpiar STG NP PG Contable" TopLeft="421.291647,947.000000"/>
+        <NodeLayout Size="300,42.6666666666667" Id="Package\15_1F Extraer NP PG Contable de IAXIS" TopLeft="406.291647,1032.000000"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 9]" TopLeft="556.291647,904.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,42.333333" Start="0,0" End="0.000000,34.833333">
               <mssgle:Curve.Segments>
@@ -1249,7 +1265,7 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 10]" TopLeft="556.291647,904.666667">
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 10]" TopLeft="556.291647,989.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,42.333333" Start="0,0" End="0.000000,34.833333">
               <mssgle:Curve.Segments>
@@ -1262,13 +1278,13 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <NodeLayout Size="280,42.6666666666667" Id="Package\15_1B1 Cargar STG Revaluo XL" TopLeft="767.000000,352"/>
-        <NodeLayout Size="290,42.6666666666667" Id="Package\15_1B2 Validar STG Revaluo XL" TopLeft="411.291647,437"/>
-        <NodeLayout Size="280,42.6666666666667" Id="Package\15_1D1 Cargar STG NP PG Tecnico" TopLeft="767.000000,692"/>
-        <NodeLayout Size="290,42.6666666666667" Id="Package\15_1D2 Validar STG NP PG Tecnico" TopLeft="411.291647,777"/>
-        <NodeLayout Size="280,42.6666666666667" Id="Package\15_1F1 Cargar STG NP PG Contable" TopLeft="767.000000,1032"/>
-        <NodeLayout Size="290,42.6666666666667" Id="Package\15_1F2 Validar STG NP PG Contable" TopLeft="411.291647,1117"/>
-        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 11]" TopLeft="556.291647,309.666667">
+      <NodeLayout Size="280,42.6666666666667" Id="Package\15_1B1 Cargar STG Revaluo XL" TopLeft="767.000000,437.000000"/>
+        <NodeLayout Size="290,42.6666666666667" Id="Package\15_1B2 Validar STG Revaluo XL" TopLeft="411.291647,522.000000"/>
+        <NodeLayout Size="280,42.6666666666667" Id="Package\15_1D1 Cargar STG NP PG Tecnico" TopLeft="767.000000,777.000000"/>
+        <NodeLayout Size="290,42.6666666666667" Id="Package\15_1D2 Validar STG NP PG Tecnico" TopLeft="411.291647,862.000000"/>
+        <NodeLayout Size="280,42.6666666666667" Id="Package\15_1F1 Cargar STG NP PG Contable" TopLeft="767.000000,1117.000000"/>
+        <NodeLayout Size="290,42.6666666666667" Id="Package\15_1F2 Validar STG NP PG Contable" TopLeft="411.291647,1202.000000"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 11]" TopLeft="556.291647,394.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="350.708353,42.333333" Start="0,0" End="350.708353,34.833333">
               <mssgle:Curve.Segments>
@@ -1281,7 +1297,7 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 12]" TopLeft="556.291647,309.666667">
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 12]" TopLeft="556.291647,394.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,127.333333" Start="0,0" End="0.000000,119.833333">
               <mssgle:Curve.Segments>
@@ -1294,7 +1310,7 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 13]" TopLeft="907.000000,394.666667">
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 13]" TopLeft="907.000000,479.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-350.708353,42.333333" Start="0,0" End="-350.708353,34.833333">
               <mssgle:Curve.Segments>
@@ -1307,7 +1323,7 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 14]" TopLeft="556.291647,649.666667">
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 14]" TopLeft="556.291647,734.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="350.708353,42.333333" Start="0,0" End="350.708353,34.833333">
               <mssgle:Curve.Segments>
@@ -1320,7 +1336,7 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 15]" TopLeft="556.291647,649.666667">
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 15]" TopLeft="556.291647,734.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,127.333333" Start="0,0" End="0.000000,119.833333">
               <mssgle:Curve.Segments>
@@ -1333,7 +1349,7 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 16]" TopLeft="907.000000,734.666667">
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 16]" TopLeft="907.000000,819.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-350.708353,42.333333" Start="0,0" End="-350.708353,34.833333">
               <mssgle:Curve.Segments>
@@ -1346,7 +1362,7 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 17]" TopLeft="556.291647,989.666667">
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 17]" TopLeft="556.291647,1074.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="350.708353,42.333333" Start="0,0" End="350.708353,34.833333">
               <mssgle:Curve.Segments>
@@ -1359,7 +1375,7 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 18]" TopLeft="556.291647,989.666667">
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 18]" TopLeft="556.291647,1074.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,127.333333" Start="0,0" End="0.000000,119.833333">
               <mssgle:Curve.Segments>
@@ -1372,12 +1388,40 @@ select a.ramo_contable as mdrc
             <EdgeLabelCollection/>
           </EdgeLayout.Labels>
         </EdgeLayout>
-      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 19]" TopLeft="907.000000,1074.666667">
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 19]" TopLeft="907.000000,1159.666667">
           <EdgeLayout.Curve>
             <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-350.708353,42.333333" Start="0,0" End="-350.708353,34.833333">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection Capacity="5">
                   <mssgle:LineSegment End="0.000000,21.166667"/><mssgle:LineSegment End="-350.708353,21.166667"/><mssgle:LineSegment End="-350.708353,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <NodeLayout Size="290,42.6666666666667" Id="Package\15_0B Limpiar control extracciones" TopLeft="414.083313,181.315787"/>
+        <NodeLayout Size="300,42.6666666666667" Id="Package\15_1G Registrar control extracciones" TopLeft="406.291647,1287.000000"/>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 20]" TopLeft="559.083313,223.982454">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,42.333333" Start="0,0" End="0.000000,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,34.833333"/></mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection/>
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      <EdgeLayout Id="Package.PrecedenceConstraints[Constraint 21]" TopLeft="556.291647,1244.666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0.000000,42.333333" Start="0,0" End="0.000000,34.833333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0.000000,34.833333"/></mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
