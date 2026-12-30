@@ -948,35 +948,73 @@ FROM stg_liberty.middleware.reaseguro_iaxis
 WHERE mdpek IS NOT NULL
 HAVING COUNT(DISTINCT CAST(mdpek AS INTEGER)) = 1;
 
-
-
-"SELECT "
-+ "CAST('" + (DT_WSTR,6)@[User::PeriodoContable] + "' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA, "
-+ "CAST('PAGOS_SIN_XL' AS VARCHAR2(50 BYTE)) AS CONCEPTO, "
-+ "CAST('" + (DT_WSTR,6)@[User::PeriodoContable] + "' AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE_ANALISIS, "
-+ "CAST(TO_CHAR(p.fcierre, 'YYYYMM') AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE, "
-+ "CAST(TO_CHAR(p.ccompani) AS VARCHAR2(20 BYTE)) AS COD_REASEGURADOR, "
-+ "CAST(c.tcompani AS VARCHAR2(100 BYTE)) AS REASEGURADOR, "
-+ "CAST(TO_CHAR(a.sproduc) AS VARCHAR2(20 BYTE)) AS RAMO_PROD, "
-+ "CAST(TO_CHAR(p.scontra) AS VARCHAR2(20 BYTE)) AS CONTRATO, "
-+ "CAST(TO_CHAR(ROUND(SUM(p.iliqrea),6), "
-+ "'FM9999999999999999999999999990D000000', "
-+ "'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR, "
-+ "CAST(TO_CHAR(ROUND(SUM(p.iliqrea_moncon),2), "
-+ "'FM99999999999999999999999999999990D00', "
-+ "'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR_PESOS, "
-+ "CAST(TO_CHAR(ROUND(SUM(p.iliqrea_moncon)/SUM(p.iliqrea),2), "
-+ "'FM99999999999999999999999999999990D00', "
-+ "'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS TRM_EMISION "
-+ "FROM axis.pagosreaxl p "
-+ "INNER JOIN axis.companias c ON p.ccompani = c.ccompani "
-+ "INNER JOIN axis.agr_contratos ag ON p.scontra = ag.scontra "
-+ "INNER JOIN axis.codicontratos ct ON ct.scontra = ag.scontra "
-+ "INNER JOIN axis.productos a ON a.cramo = ag.cramo "
-+ "WHERE TO_CHAR(p.fcierre,'YYYYMM') BETWEEN '202603' AND '"
-+ (DT_WSTR,6)@[User::PeriodoContable] + "' "
-+ "AND a.sproduc NOT IN (6006,6008,800012,900804,900807) "
-+ "AND a.cdivisa = 6 "
-+ "AND ct.ctiprea = 3 "
-+ "GROUP BY TO_CHAR(p.fcierre,'YYYYMM'), "
-+ "p.ccompani, c.tcompani, a.sproduc, p.scontra"
+SELECT
+      CAST('202611' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA
+    , CAST(TO_CHAR(q.mdrc) AS VARCHAR2(20 BYTE)) AS MDRC
+    , CAST(TO_CHAR(q.mdsul) AS VARCHAR2(20 BYTE)) AS MDSUL
+    , CAST(TO_CHAR(q.mdsuc) AS VARCHAR2(20 BYTE)) AS MDSUC
+    , CAST(TO_CHAR(q.mdco) AS VARCHAR2(20 BYTE)) AS MDCO
+    , CAST(q.mdobj AS VARCHAR2(10 BYTE)) AS MDOBJ
+    , CAST(q.mdsct AS VARCHAR2(10 BYTE)) AS MDSCT
+    , CAST(TO_CHAR(q.mdtco) AS VARCHAR2(20 BYTE)) AS MDTCO
+    , CAST(q.mdpek AS VARCHAR2(6 BYTE)) AS MDPEK
+    , CAST(
+        TO_CHAR(
+            ROUND(q.mdaag, 0),
+            'FM999999999999999990',
+            'NLS_NUMERIC_CHARACTERS=''.,'''
+        ) AS VARCHAR2(20 BYTE)
+      ) AS MDAAG
+    , CAST(TO_CHAR(q.llave) AS VARCHAR2(20 BYTE)) AS LLAVE
+FROM (
+    SELECT
+          a.ramo_contable AS mdrc
+        , a.sucursal AS mdsul
+        , a.sucursal AS mdsuc
+        , a.compania AS mdco
+        , '235000' AS mdobj
+        , '0101' AS mdsct
+        , a.ctramo AS mdtco
+        , b.mdpek
+        , SUM(iapunte) AS mdaag
+        , CASE
+            WHEN b.ctipo = 'P' AND a.ctramo = 1 THEN 8
+            WHEN b.ctipo = 'I' AND a.ctramo = 1 THEN 9
+            WHEN b.ctipo = 'P' AND a.ctramo = 5 THEN 10
+            WHEN b.ctipo = 'I' AND a.ctramo = 5 THEN 11
+            ELSE 99
+          END AS llave
+    FROM axis.detalle_contable_realiq a
+    INNER JOIN (
+        SELECT DISTINCT
+              a.nnumliq
+            , a.scontra
+            , a.sproduc
+            , a.ccompani
+            , b.ctipo
+            , TO_CHAR(a.fliquid, 'YYYYMM') AS mdpek
+        FROM axis.movctatecnica a
+        INNER JOIN axis.liquidaciones_rea b
+            ON a.nnumliq = b.nnumliq
+        WHERE a.cestado = 0
+          AND a.cconcep = 10
+          AND b.ctipo IN ('P', 'I')
+          AND TO_CHAR(a.fliquid, 'YYYYMM') = '202611'
+    ) b
+        ON a.nnumliq = b.nnumliq
+       AND a.scontra = b.scontra
+       AND a.ccompani = b.ccompani
+    GROUP BY
+          a.compania
+        , a.ramo_contable
+        , a.sucursal
+        , a.ctramo
+        , b.mdpek
+        , CASE
+            WHEN b.ctipo = 'P' AND a.ctramo = 1 THEN 8
+            WHEN b.ctipo = 'I' AND a.ctramo = 1 THEN 9
+            WHEN b.ctipo = 'P' AND a.ctramo = 5 THEN 10
+            WHEN b.ctipo = 'I' AND a.ctramo = 5 THEN 11
+            ELSE 99
+          END
+) q;
