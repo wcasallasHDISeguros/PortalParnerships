@@ -947,3 +947,36 @@ SELECT MIN(CAST(mdpek AS INTEGER)) AS periodo_contable
 FROM stg_liberty.middleware.reaseguro_iaxis
 WHERE mdpek IS NOT NULL
 HAVING COUNT(DISTINCT CAST(mdpek AS INTEGER)) = 1;
+
+
+
+"SELECT "
++ "CAST('" + (DT_WSTR,6)@[User::PeriodoContable] + "' AS VARCHAR2(6 BYTE)) AS PERIODO_CARGA, "
++ "CAST('PAGOS_SIN_XL' AS VARCHAR2(50 BYTE)) AS CONCEPTO, "
++ "CAST('" + (DT_WSTR,6)@[User::PeriodoContable] + "' AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE_ANALISIS, "
++ "CAST(TO_CHAR(p.fcierre, 'YYYYMM') AS VARCHAR2(6 BYTE)) AS PERIODO_CONTABLE, "
++ "CAST(TO_CHAR(p.ccompani) AS VARCHAR2(20 BYTE)) AS COD_REASEGURADOR, "
++ "CAST(c.tcompani AS VARCHAR2(100 BYTE)) AS REASEGURADOR, "
++ "CAST(TO_CHAR(a.sproduc) AS VARCHAR2(20 BYTE)) AS RAMO_PROD, "
++ "CAST(TO_CHAR(p.scontra) AS VARCHAR2(20 BYTE)) AS CONTRATO, "
++ "CAST(TO_CHAR(ROUND(SUM(p.iliqrea),6), "
++ "'FM9999999999999999999999999990D000000', "
++ "'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR, "
++ "CAST(TO_CHAR(ROUND(SUM(p.iliqrea_moncon),2), "
++ "'FM99999999999999999999999999999990D00', "
++ "'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS VALOR_PESOS, "
++ "CAST(TO_CHAR(ROUND(SUM(p.iliqrea_moncon)/SUM(p.iliqrea),2), "
++ "'FM99999999999999999999999999999990D00', "
++ "'NLS_NUMERIC_CHARACTERS=''.,''') AS VARCHAR2(36 BYTE)) AS TRM_EMISION "
++ "FROM axis.pagosreaxl p "
++ "INNER JOIN axis.companias c ON p.ccompani = c.ccompani "
++ "INNER JOIN axis.agr_contratos ag ON p.scontra = ag.scontra "
++ "INNER JOIN axis.codicontratos ct ON ct.scontra = ag.scontra "
++ "INNER JOIN axis.productos a ON a.cramo = ag.cramo "
++ "WHERE TO_CHAR(p.fcierre,'YYYYMM') BETWEEN '202603' AND '"
++ (DT_WSTR,6)@[User::PeriodoContable] + "' "
++ "AND a.sproduc NOT IN (6006,6008,800012,900804,900807) "
++ "AND a.cdivisa = 6 "
++ "AND ct.ctiprea = 3 "
++ "GROUP BY TO_CHAR(p.fcierre,'YYYYMM'), "
++ "p.ccompani, c.tcompani, a.sproduc, p.scontra"
